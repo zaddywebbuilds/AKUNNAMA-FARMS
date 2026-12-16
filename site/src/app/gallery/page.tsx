@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
+import { Section, SectionHead } from "@/components/Section";
+import { Gallery, type GalleryItem } from "@/components/Gallery";
+import { Button, WhatsAppIcon } from "@/components/Button";
+import { allImages, allVideos } from "@/content/media";
+import { placements, usedMedia } from "@/content/placements";
+import { waLink } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "Gallery | Photographs & Video from Akunnama Farms",
+  description:
+    "Photographs and video from Akunnama Farms in Abia State — cattle, goats, pigs, the farm and the people who run it. All original media from the farm.",
+  alternates: { canonical: "/gallery" },
+};
+
+const imageFilter: Record<string, string> = {
+  cattle: "cattle",
+  market: "cattle",
+  goats: "goats",
+  pigs: "pigs",
+  founder: "people",
+  team: "people",
+  herd: "farm",
+  brand: "people",
+};
+
+function videoFilter(v: { id: string; context: string }) {
+  if (v.id.includes("pig")) return "pigs";
+  if (v.context === "market") return "cattle";
+  return "farm";
+}
+
+/**
+ * The gallery is assembled from media that is NOT placed anywhere else on the
+ * website. That is what guarantees gallery photographs never duplicate the
+ * ones used in other sections.
+ */
+export default function GalleryPage() {
+  const used = new Set(usedMedia);
+
+  const images: GalleryItem[] = allImages()
+    .filter((m) => !used.has(m.id))
+    .map((m) => ({
+      id: m.id,
+      kind: "image" as const,
+      src: m.src,
+      srcSet: m.srcSet,
+      alt: m.alt,
+      caption: m.alt,
+      filter: imageFilter[m.category] ?? "farm",
+      w: m.w,
+      h: m.h,
+    }));
+
+  const videos: GalleryItem[] = allVideos()
+    .filter((v) => !used.has(v.id))
+    .map((v) => ({
+      id: v.id,
+      kind: "video" as const,
+      src: v.src,
+      poster: v.poster,
+      alt: v.alt,
+      caption: v.alt,
+      filter: videoFilter(v),
+      w: v.w,
+      h: v.h,
+    }));
+
+  // Interleave so the grid does not open with a block of one subject
+  const items: GalleryItem[] = [];
+  const pools = [
+    images.filter((i) => i.filter === "cattle"),
+    images.filter((i) => i.filter === "goats"),
+    images.filter((i) => i.filter === "pigs"),
+    images.filter((i) => i.filter === "people" || i.filter === "farm"),
+    videos,
+  ];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const pool of pools) {
+      const next = pool.shift();
+      if (next) {
+        items.push(next);
+        added = true;
+      }
+    }
+  }
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Gallery"
+        title="A Closer Look at Our Farm"
+        lede="Every photograph and video here was taken at Akunnama Farms or at the markets where we select stock. Tap any image to open it full size."
+        imageId={placements.gallery.hero}
+        crumbs={[{ name: "Gallery", href: "/gallery" }]}
+        actions={
+          <Button href={waLink("general")} variant="primary" external>
+            <WhatsAppIcon />
+            Ask about any animal
+          </Button>
+        }
+      />
+
+      <Section tone="soft" className="py-12 md:py-10">
+        <div className="wrap">
+          <SectionHead
+            eyebrow={`${items.length} items`}
+            title="Browse the Collection"
+            lede="Filter by what you want to see. Images load as you scroll, so the page stays light on mobile data."
+          />
+          <div className="mt-12">
+            <Gallery items={items} />
+          </div>
+        </div>
+      </Section>
+    </>
+  );
+}

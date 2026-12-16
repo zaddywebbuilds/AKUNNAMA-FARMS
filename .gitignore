@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+
+# Original media supplied by the client.
+# These stay on disk (and in the client's own OneDrive); only the optimised
+# production copies in site/public/assets are tracked here.
+_source/
+*.zip
+WhatsApp Image*.jpeg
+WhatsApp Video*.mp4
+
+# Local env / editor
+.env*
+.DS_Store
+*.tsbuildinfo

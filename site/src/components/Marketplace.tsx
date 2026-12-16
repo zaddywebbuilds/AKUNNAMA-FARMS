@@ -1,0 +1,123 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Img } from "./Img";
+import { WhatsAppIcon, ArrowRight } from "./Button";
+import { contact } from "@/config/site";
+
+export type Listing = {
+  id: string;
+  imageId: string;
+  category: "Cattle" | "Goats" | "Pigs";
+  slug: "cattle" | "goats" | "pigs";
+  title: string;
+  note: string;
+};
+
+const FILTERS = ["All", "Cattle", "Goats", "Pigs"] as const;
+
+/**
+ * Enquiry-driven marketplace.
+ *
+ * There is no confirmed inventory data, so this does not pretend to be a
+ * stock list: no counts, no prices, no countdowns. Each card represents a
+ * type of animal we keep and opens a WhatsApp conversation about it.
+ */
+export function Marketplace({ listings }: { listings: Listing[] }) {
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const shown =
+    filter === "All" ? listings : listings.filter((l) => l.category === filter);
+
+  return (
+    <div>
+      <div className="mb-10 flex flex-wrap items-center gap-2" role="group" aria-label="Filter livestock">
+        {FILTERS.map((f) => {
+          const on = filter === f;
+          return (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setFilter(f)}
+              className={`min-h-11 rounded-full px-5 py-2.5 font-display text-[0.9rem] font-bold transition-colors ${
+                on
+                  ? "bg-forest text-ivory"
+                  : "border-2 border-forest/15 bg-white text-forest hover:border-forest/40"
+              }`}
+            >
+              {f}
+            </button>
+          );
+        })}
+        <p className="ml-auto text-[0.85rem] text-deep/55">
+          Showing {shown.length} of {listings.length}
+        </p>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {shown.map((l) => (
+          <article
+            key={l.id}
+            className="group flex flex-col overflow-hidden rounded-card border border-forest/12 bg-white shadow-lift transition-transform duration-500 hover:-translate-y-1.5"
+          >
+            <div className="relative overflow-hidden">
+              <Img
+                id={l.imageId}
+                ratio="4 / 3.3"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                imgClassName="transition-transform duration-[900ms] group-hover:scale-[1.07]"
+              />
+              <span className="absolute left-4 top-4 rounded-full bg-forest/92 px-3.5 py-1.5 font-display text-[0.75rem] font-bold uppercase tracking-wider text-gold">
+                {l.category}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="font-display text-[1.15rem] font-bold text-forest">
+                {l.title}
+              </h3>
+              <p className="mt-2 flex-1 text-[0.92rem] leading-relaxed text-deep/70">
+                {l.note}
+              </p>
+
+              <dl className="mt-5 space-y-2 border-t border-forest/10 pt-4 text-[0.85rem]">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-deep/55">Price</dt>
+                  <dd className="font-semibold text-forest">On enquiry</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-deep/55">Availability</dt>
+                  <dd className="font-semibold text-forest">Ask the farm</dd>
+                </div>
+              </dl>
+
+              <div className="mt-6 flex flex-col gap-2.5">
+                <a
+                  href={`https://wa.me/${contact.whatsapp.e164}?text=${encodeURIComponent(
+                    `Hello Akunnama Farms, I saw "${l.title}" (reference ${l.id}) on your website. Please tell me what you have available and the price.`,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-5 py-2.5 font-display text-[0.88rem] font-bold text-white transition-colors hover:bg-[#19793f]"
+                >
+                  <WhatsAppIcon />
+                  Enquire about this
+                </a>
+                <Link
+                  href={`/livestock/${l.slug}`}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-forest/15 px-5 py-2.5 font-display text-[0.88rem] font-bold text-forest transition-colors hover:border-forest/45"
+                >
+                  More about {l.category.toLowerCase()}
+                  <ArrowRight />
+                </Link>
+              </div>
+              <p className="mt-3 text-center text-[0.72rem] text-deep/45">
+                Reference {l.id}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

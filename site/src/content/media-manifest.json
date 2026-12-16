@@ -1,0 +1,2054 @@
+[
+ {
+  "id": "cattle-01",
+  "category": "cattle",
+  "source": "i001.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-01-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-01-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-01-780.webp"
+ },
+ {
+  "id": "cattle-02",
+  "category": "cattle",
+  "source": "i002.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-02-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-02-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-02-780.webp"
+ },
+ {
+  "id": "cattle-03",
+  "category": "cattle",
+  "source": "i003.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-03-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-03-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-03-780.webp"
+ },
+ {
+  "id": "cattle-04",
+  "category": "cattle",
+  "source": "i004.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-04-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-04-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-04-780.webp"
+ },
+ {
+  "id": "cattle-05",
+  "category": "cattle",
+  "source": "i005.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-05-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-05-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-05-780.webp"
+ },
+ {
+  "id": "cattle-06",
+  "category": "cattle",
+  "source": "i006.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-06-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-06-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-06-780.webp"
+ },
+ {
+  "id": "cattle-07",
+  "category": "cattle",
+  "source": "i007.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-07-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-07-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-07-563.webp"
+ },
+ {
+  "id": "cattle-08",
+  "category": "cattle",
+  "source": "i008.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-08-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-08-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-08-563.webp"
+ },
+ {
+  "id": "cattle-09",
+  "category": "cattle",
+  "source": "i024.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-09-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-09-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-09-780.webp"
+ },
+ {
+  "id": "cattle-10",
+  "category": "cattle",
+  "source": "i025.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-10-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-10-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-10-780.webp"
+ },
+ {
+  "id": "cattle-11",
+  "category": "cattle",
+  "source": "i026.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-11-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-11-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-11-780.webp"
+ },
+ {
+  "id": "cattle-12",
+  "category": "cattle",
+  "source": "i027.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-12-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-12-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-12-780.webp"
+ },
+ {
+  "id": "cattle-13",
+  "category": "cattle",
+  "source": "i028.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-13-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-13-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-13-780.webp"
+ },
+ {
+  "id": "cattle-14",
+  "category": "cattle",
+  "source": "i029.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-14-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-14-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-14-780.webp"
+ },
+ {
+  "id": "cattle-15",
+  "category": "cattle",
+  "source": "i030.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-15-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-15-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-15-780.webp"
+ },
+ {
+  "id": "cattle-16",
+  "category": "cattle",
+  "source": "i031.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-16-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-16-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-16-780.webp"
+ },
+ {
+  "id": "cattle-17",
+  "category": "cattle",
+  "source": "i032.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-17-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-17-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-17-780.webp"
+ },
+ {
+  "id": "cattle-18",
+  "category": "cattle",
+  "source": "i033.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-18-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-18-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-18-780.webp"
+ },
+ {
+  "id": "cattle-19",
+  "category": "cattle",
+  "source": "i034.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-19-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-19-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-19-780.webp"
+ },
+ {
+  "id": "cattle-20",
+  "category": "cattle",
+  "source": "i035.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-20-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-20-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-20-780.webp"
+ },
+ {
+  "id": "cattle-21",
+  "category": "cattle",
+  "source": "i036.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-21-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-21-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-21-780.webp"
+ },
+ {
+  "id": "cattle-22",
+  "category": "cattle",
+  "source": "i037.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-22-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-22-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-22-780.webp"
+ },
+ {
+  "id": "cattle-23",
+  "category": "cattle",
+  "source": "i038.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-23-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-23-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-23-780.webp"
+ },
+ {
+  "id": "cattle-24",
+  "category": "cattle",
+  "source": "i039.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-24-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-24-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-24-780.webp"
+ },
+ {
+  "id": "cattle-25",
+  "category": "cattle",
+  "source": "i040.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-25-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-25-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-25-780.webp"
+ },
+ {
+  "id": "cattle-26",
+  "category": "cattle",
+  "source": "i041.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-26-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-26-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-26-780.webp"
+ },
+ {
+  "id": "cattle-27",
+  "category": "cattle",
+  "source": "i042.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-27-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-27-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-27-780.webp"
+ },
+ {
+  "id": "cattle-28",
+  "category": "cattle",
+  "source": "i043.jpg",
+  "w": 720,
+  "h": 971,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-28-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 971,
+    "file": "/assets/cattle/cattle-28-720.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-28-720.webp"
+ },
+ {
+  "id": "cattle-29",
+  "category": "cattle",
+  "source": "i044.jpg",
+  "w": 780,
+  "h": 1052,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 647,
+    "file": "/assets/cattle/cattle-29-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1052,
+    "file": "/assets/cattle/cattle-29-780.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-29-780.webp"
+ },
+ {
+  "id": "cattle-30",
+  "category": "cattle",
+  "source": "i045.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-30-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-30-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-30-563.webp"
+ },
+ {
+  "id": "cattle-31",
+  "category": "cattle",
+  "source": "i046.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/cattle/cattle-31-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/cattle/cattle-31-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/cattle/cattle-31-1280.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-31-1280.webp"
+ },
+ {
+  "id": "cattle-32",
+  "category": "cattle",
+  "source": "i069.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-32-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-32-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-32-563.webp"
+ },
+ {
+  "id": "cattle-33",
+  "category": "cattle",
+  "source": "i070.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-33-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-33-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-33-563.webp"
+ },
+ {
+  "id": "cattle-34",
+  "category": "cattle",
+  "source": "i071.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/cattle/cattle-34-480.webp"
+   },
+   {
+    "w": 563,
+    "h": 1000,
+    "file": "/assets/cattle/cattle-34-563.webp"
+   }
+  ],
+  "src": "/assets/cattle/cattle-34-563.webp"
+ },
+ {
+  "id": "market-01",
+  "category": "market",
+  "source": "i009.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-01-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-01-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-01-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-01-1280.webp"
+ },
+ {
+  "id": "market-02",
+  "category": "market",
+  "source": "i019.jpg",
+  "w": 1080,
+  "h": 810,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-02-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-02-960.webp"
+   },
+   {
+    "w": 1080,
+    "h": 810,
+    "file": "/assets/market/market-02-1080.webp"
+   }
+  ],
+  "src": "/assets/market/market-02-1080.webp"
+ },
+ {
+  "id": "market-03",
+  "category": "market",
+  "source": "i020.jpg",
+  "w": 1080,
+  "h": 810,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-03-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-03-960.webp"
+   },
+   {
+    "w": 1080,
+    "h": 810,
+    "file": "/assets/market/market-03-1080.webp"
+   }
+  ],
+  "src": "/assets/market/market-03-1080.webp"
+ },
+ {
+  "id": "market-04",
+  "category": "market",
+  "source": "i021.jpg",
+  "w": 1080,
+  "h": 608,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-04-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-04-960.webp"
+   },
+   {
+    "w": 1080,
+    "h": 608,
+    "file": "/assets/market/market-04-1080.webp"
+   }
+  ],
+  "src": "/assets/market/market-04-1080.webp"
+ },
+ {
+  "id": "market-05",
+  "category": "market",
+  "source": "i047.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-05-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-05-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-05-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-05-1280.webp"
+ },
+ {
+  "id": "market-06",
+  "category": "market",
+  "source": "i048.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-06-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-06-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-06-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-06-1280.webp"
+ },
+ {
+  "id": "market-07",
+  "category": "market",
+  "source": "i049.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-07-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-07-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-07-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-07-1280.webp"
+ },
+ {
+  "id": "market-08",
+  "category": "market",
+  "source": "i050.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-08-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-08-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-08-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-08-1280.webp"
+ },
+ {
+  "id": "market-09",
+  "category": "market",
+  "source": "i051.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-09-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-09-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-09-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-09-1280.webp"
+ },
+ {
+  "id": "market-10",
+  "category": "market",
+  "source": "i052.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-10-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-10-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-10-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-10-1280.webp"
+ },
+ {
+  "id": "market-11",
+  "category": "market",
+  "source": "i053.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-11-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-11-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-11-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-11-1280.webp"
+ },
+ {
+  "id": "market-12",
+  "category": "market",
+  "source": "i054.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-12-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-12-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-12-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-12-1280.webp"
+ },
+ {
+  "id": "market-13",
+  "category": "market",
+  "source": "i055.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-13-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-13-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-13-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-13-1280.webp"
+ },
+ {
+  "id": "market-14",
+  "category": "market",
+  "source": "i056.jpg",
+  "w": 1280,
+  "h": 960,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 360,
+    "file": "/assets/market/market-14-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 720,
+    "file": "/assets/market/market-14-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 960,
+    "file": "/assets/market/market-14-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-14-1280.webp"
+ },
+ {
+  "id": "market-15",
+  "category": "market",
+  "source": "i057.jpg",
+  "w": 1280,
+  "h": 720,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-15-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-15-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "file": "/assets/market/market-15-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-15-1280.webp"
+ },
+ {
+  "id": "market-16",
+  "category": "market",
+  "source": "i058.jpg",
+  "w": 1280,
+  "h": 720,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-16-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-16-960.webp"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "file": "/assets/market/market-16-1280.webp"
+   }
+  ],
+  "src": "/assets/market/market-16-1280.webp"
+ },
+ {
+  "id": "market-17",
+  "category": "market",
+  "source": "i060.jpg",
+  "w": 1000,
+  "h": 563,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-17-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-17-960.webp"
+   },
+   {
+    "w": 1000,
+    "h": 563,
+    "file": "/assets/market/market-17-1000.webp"
+   }
+  ],
+  "src": "/assets/market/market-17-1000.webp"
+ },
+ {
+  "id": "market-18",
+  "category": "market",
+  "source": "i061.jpg",
+  "w": 1000,
+  "h": 563,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-18-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-18-960.webp"
+   },
+   {
+    "w": 1000,
+    "h": 563,
+    "file": "/assets/market/market-18-1000.webp"
+   }
+  ],
+  "src": "/assets/market/market-18-1000.webp"
+ },
+ {
+  "id": "market-19",
+  "category": "market",
+  "source": "i062.jpg",
+  "w": 1000,
+  "h": 563,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-19-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-19-960.webp"
+   },
+   {
+    "w": 1000,
+    "h": 563,
+    "file": "/assets/market/market-19-1000.webp"
+   }
+  ],
+  "src": "/assets/market/market-19-1000.webp"
+ },
+ {
+  "id": "market-20",
+  "category": "market",
+  "source": "i063.jpg",
+  "w": 1000,
+  "h": 563,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 270,
+    "file": "/assets/market/market-20-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 540,
+    "file": "/assets/market/market-20-960.webp"
+   },
+   {
+    "w": 1000,
+    "h": 563,
+    "file": "/assets/market/market-20-1000.webp"
+   }
+  ],
+  "src": "/assets/market/market-20-1000.webp"
+ },
+ {
+  "id": "goat-01",
+  "category": "goats",
+  "source": "i022.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-01-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-01-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-01-720.webp"
+ },
+ {
+  "id": "goat-02",
+  "category": "goats",
+  "source": "i023.jpg",
+  "w": 720,
+  "h": 984,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 656,
+    "file": "/assets/goats/goat-02-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 984,
+    "file": "/assets/goats/goat-02-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-02-720.webp"
+ },
+ {
+  "id": "goat-03",
+  "category": "goats",
+  "source": "i064.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-03-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-03-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-03-720.webp"
+ },
+ {
+  "id": "goat-04",
+  "category": "goats",
+  "source": "i065.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-04-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-04-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-04-720.webp"
+ },
+ {
+  "id": "goat-05",
+  "category": "goats",
+  "source": "i066.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-05-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-05-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-05-720.webp"
+ },
+ {
+  "id": "goat-06",
+  "category": "goats",
+  "source": "i067.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-06-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-06-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-06-720.webp"
+ },
+ {
+  "id": "goat-07",
+  "category": "goats",
+  "source": "i068.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-07-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-07-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-07-720.webp"
+ },
+ {
+  "id": "goat-08",
+  "category": "goats",
+  "source": "i072.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-08-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-08-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-08-720.webp"
+ },
+ {
+  "id": "goat-09",
+  "category": "goats",
+  "source": "i074.jpg",
+  "w": 780,
+  "h": 1040,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/goats/goat-09-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1040,
+    "file": "/assets/goats/goat-09-780.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-09-780.webp"
+ },
+ {
+  "id": "goat-10",
+  "category": "goats",
+  "source": "i075.jpg",
+  "w": 540,
+  "h": 960,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-10-480.webp"
+   },
+   {
+    "w": 540,
+    "h": 960,
+    "file": "/assets/goats/goat-10-540.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-10-540.webp"
+ },
+ {
+  "id": "goat-11",
+  "category": "goats",
+  "source": "i076.jpg",
+  "w": 780,
+  "h": 1040,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/goats/goat-11-480.webp"
+   },
+   {
+    "w": 780,
+    "h": 1040,
+    "file": "/assets/goats/goat-11-780.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-11-780.webp"
+ },
+ {
+  "id": "goat-12",
+  "category": "goats",
+  "source": "i077.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-12-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-12-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-12-720.webp"
+ },
+ {
+  "id": "goat-13",
+  "category": "goats",
+  "source": "i078.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-13-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-13-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-13-720.webp"
+ },
+ {
+  "id": "goat-14",
+  "category": "goats",
+  "source": "i079.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-14-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-14-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-14-720.webp"
+ },
+ {
+  "id": "goat-15",
+  "category": "goats",
+  "source": "i080.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-15-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-15-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-15-720.webp"
+ },
+ {
+  "id": "goat-16",
+  "category": "goats",
+  "source": "i081.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-16-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-16-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-16-720.webp"
+ },
+ {
+  "id": "goat-17",
+  "category": "goats",
+  "source": "i082.jpg",
+  "w": 720,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/goats/goat-17-480.webp"
+   },
+   {
+    "w": 720,
+    "h": 1280,
+    "file": "/assets/goats/goat-17-720.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-17-720.webp"
+ },
+ {
+  "id": "founder-01",
+  "category": "founder",
+  "source": "i012.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/founder/founder-01-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/founder/founder-01-810.webp"
+   }
+  ],
+  "src": "/assets/founder/founder-01-810.webp"
+ },
+ {
+  "id": "founder-02",
+  "category": "founder",
+  "source": "i014.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/founder/founder-02-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/founder/founder-02-810.webp"
+   }
+  ],
+  "src": "/assets/founder/founder-02-810.webp"
+ },
+ {
+  "id": "founder-03",
+  "category": "founder",
+  "source": "i016.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/founder/founder-03-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/founder/founder-03-810.webp"
+   }
+  ],
+  "src": "/assets/founder/founder-03-810.webp"
+ },
+ {
+  "id": "team-01",
+  "category": "team",
+  "source": "i013.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/team/team-01-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/team/team-01-810.webp"
+   }
+  ],
+  "src": "/assets/team/team-01-810.webp"
+ },
+ {
+  "id": "team-02",
+  "category": "team",
+  "source": "i017.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/team/team-02-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/team/team-02-810.webp"
+   }
+  ],
+  "src": "/assets/team/team-02-810.webp"
+ },
+ {
+  "id": "team-03",
+  "category": "team",
+  "source": "i018.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/team/team-03-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/team/team-03-810.webp"
+   }
+  ],
+  "src": "/assets/team/team-03-810.webp"
+ },
+ {
+  "id": "herd-01",
+  "category": "herd",
+  "source": "i015.jpg",
+  "w": 810,
+  "h": 1080,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/herd/herd-01-480.webp"
+   },
+   {
+    "w": 810,
+    "h": 1080,
+    "file": "/assets/herd/herd-01-810.webp"
+   }
+  ],
+  "src": "/assets/herd/herd-01-810.webp"
+ },
+ {
+  "id": "pig-01",
+  "category": "pigs",
+  "source": "v051.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-01-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-01-480.webp"
+ },
+ {
+  "id": "pig-02",
+  "category": "pigs",
+  "source": "v052.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-02-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-02-480.webp"
+ },
+ {
+  "id": "pig-03",
+  "category": "pigs",
+  "source": "v053.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-03-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-03-480.webp"
+ },
+ {
+  "id": "pig-04",
+  "category": "pigs",
+  "source": "v054.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-04-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-04-480.webp"
+ },
+ {
+  "id": "pig-05",
+  "category": "pigs",
+  "source": "v008.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-05-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-05-480.webp"
+ },
+ {
+  "id": "pig-06",
+  "category": "pigs",
+  "source": "v009.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-06-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-06-480.webp"
+ },
+ {
+  "id": "pig-07",
+  "category": "pigs",
+  "source": "v051.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-07-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-07-480.webp"
+ },
+ {
+  "id": "pig-08",
+  "category": "pigs",
+  "source": "v053.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-08-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-08-480.webp"
+ },
+ {
+  "id": "pig-09",
+  "category": "pigs",
+  "source": "v054.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-09-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-09-480.webp"
+ },
+ {
+  "id": "pig-10",
+  "category": "pigs",
+  "source": "v052.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-10-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-10-480.webp"
+ },
+ {
+  "id": "pig-11",
+  "category": "pigs",
+  "source": "v051.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-11-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-11-480.webp"
+ },
+ {
+  "id": "pig-12",
+  "category": "pigs",
+  "source": "v052.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-12-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-12-480.webp"
+ },
+ {
+  "id": "pig-13",
+  "category": "pigs",
+  "source": "v053.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-13-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-13-480.webp"
+ },
+ {
+  "id": "pig-14",
+  "category": "pigs",
+  "source": "v054.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-14-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-14-480.webp"
+ },
+ {
+  "id": "team-04",
+  "category": "team",
+  "source": "v022.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-04-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-04-480.webp"
+ },
+ {
+  "id": "team-05",
+  "category": "team",
+  "source": "v021.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-05-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-05-480.webp"
+ },
+ {
+  "id": "team-06",
+  "category": "team",
+  "source": "v031.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-06-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-06-480.webp"
+ },
+ {
+  "id": "market-21",
+  "category": "market",
+  "source": "i059.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/market/market-21-480.webp"
+   }
+  ],
+  "src": "/assets/market/market-21-480.webp"
+ },
+ {
+  "id": "brand-flyer",
+  "category": "brand",
+  "source": "i011.jpg",
+  "w": 1080,
+  "h": 1080,
+  "orientation": "square",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 480,
+    "file": "/assets/brand/brand-flyer-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 960,
+    "file": "/assets/brand/brand-flyer-960.webp"
+   }
+  ],
+  "src": "/assets/brand/brand-flyer-960.webp"
+ }
+]

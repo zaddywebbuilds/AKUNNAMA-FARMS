@@ -9,6 +9,7 @@ import {
   waLink,
 } from "@/config/site";
 import { WhatsAppIcon } from "./Button";
+import { asset } from "@/lib/asset";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -18,7 +19,7 @@ export function Footer() {
         <div className="lg:col-span-1">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/brand/logo-320.webp"
+              src={asset("/assets/brand/logo-320.webp")}
               width={320}
               height={320}
               alt=""

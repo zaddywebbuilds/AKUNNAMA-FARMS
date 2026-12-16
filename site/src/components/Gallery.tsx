@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { asset, assetSrcSet } from "@/lib/asset";
 
 export type GalleryItem = {
   id: string;
@@ -115,8 +116,10 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
           >
             <span className="relative block">
               <img
-                src={item.kind === "video" ? (item.poster as string) : item.src}
-                srcSet={item.kind === "video" ? undefined : item.srcSet}
+                src={asset(item.kind === "video" ? (item.poster as string) : item.src)}
+                srcSet={
+                  item.kind === "video" ? undefined : assetSrcSet(item.srcSet ?? "")
+                }
                 sizes="(max-width: 768px) 50vw, 25vw"
                 width={item.w}
                 height={item.h}
@@ -199,8 +202,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             {active.kind === "video" ? (
               <video
                 key={active.id}
-                src={active.src}
-                poster={active.poster}
+                src={asset(active.src)}
+                poster={asset(active.poster ?? "")}
                 controls
                 autoPlay
                 muted
@@ -211,8 +214,8 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
             ) : (
               <img
                 key={active.id}
-                src={active.src}
-                srcSet={active.srcSet}
+                src={asset(active.src)}
+                srcSet={assetSrcSet(active.srcSet ?? "")}
                 sizes="92vw"
                 alt={active.alt}
                 className="max-h-[72svh] w-auto max-w-full rounded-xl object-contain"

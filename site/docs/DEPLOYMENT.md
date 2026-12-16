@@ -12,10 +12,21 @@ export const site = { url: "https://your-domain.com", ... }
 That value is used for canonical URLs, the sitemap and social sharing previews, so
 getting it right matters for SEO.
 
-## Option A — GitHub Pages
+## Option A — GitHub Pages (already set up)
 
-1. Push this `site/` folder to a GitHub repository.
-2. Add `.github/workflows/deploy.yml`:
+The workflow at `.github/workflows/deploy.yml` builds and deploys on every push
+to `main`. **One manual step is needed once:** in the repository settings, set
+**Pages → Source** to *GitHub Actions*. The first deploy runs automatically
+after that.
+
+The workflow builds with `NEXT_PUBLIC_BASE_PATH=/AKUNNAMA-FARMS`, because a
+project page is served from a sub-folder. When a custom domain is connected,
+delete both `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` from the
+workflow's `env:` block, add the domain under Pages, and point its DNS at
+GitHub.
+
+<details>
+<summary>The workflow, for reference</summary>
 
 ```yaml
 name: Deploy
@@ -53,12 +64,14 @@ jobs:
       - uses: actions/deploy-pages@v4
 ```
 
-3. In the repository settings, set **Pages → Source** to *GitHub Actions*.
-4. Add the custom domain under Pages, and point the domain's DNS at GitHub.
+</details>
 
-> If the site is served from a sub-path such as `username.github.io/akunnama/` rather
-> than its own domain, add `basePath: "/akunnama"` and `assetPrefix: "/akunnama/"` to
-> `next.config.ts`. On a custom domain, no change is needed.
+### Serving from a sub-folder
+
+Raw `<img>` and `<video>` tags are not rewritten by Next.js, so the site reads
+`NEXT_PUBLIC_BASE_PATH` through `src/lib/asset.ts` and prefixes every media URL
+itself. Set that variable and everything — pages, images, video, posters and the
+sitemap — lines up. Leave it unset for a custom domain or a root deployment.
 
 ## Option B — Netlify or Cloudflare Pages
 

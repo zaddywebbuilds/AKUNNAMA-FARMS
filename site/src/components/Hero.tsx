@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Button, ArrowRight, WhatsAppIcon } from "./Button";
 import { location, waLink } from "@/config/site";
+import { asset } from "@/lib/asset";
 
 /**
  * Homepage hero.
@@ -237,7 +238,7 @@ function AnimalLayer({
         className={`absolute rounded-[50%] bg-deep/30 blur-xl ${shadow}`}
       />
       <img
-        src={src}
+        src={asset(src)}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}

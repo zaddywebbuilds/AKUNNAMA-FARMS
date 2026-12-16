@@ -1,4 +1,5 @@
 import { img } from "@/content/media";
+import { asset, assetSrcSet } from "@/lib/asset";
 
 type Props = {
   id: string;
@@ -33,8 +34,8 @@ export function Img({
       {...(rise ? { "data-reveal": "img" } : {})}
     >
       <img
-        src={m.src}
-        srcSet={m.srcSet}
+        src={asset(m.src)}
+        srcSet={assetSrcSet(m.srcSet)}
         sizes={sizes}
         width={m.w}
         height={m.h}

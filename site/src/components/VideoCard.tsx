@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { video, videoContext } from "@/content/media";
+import { asset } from "@/lib/asset";
 
 /**
  * Documentary-style video card. The poster image loads first and the video
@@ -37,8 +38,8 @@ export function VideoCard({
         {playing ? (
           <video
             ref={ref}
-            src={v.src}
-            poster={v.poster}
+            src={asset(v.src)}
+            poster={asset(v.poster)}
             controls
             muted
             playsInline
@@ -54,7 +55,7 @@ export function VideoCard({
             aria-label={`Play video: ${v.alt}`}
           >
             <img
-              src={v.poster}
+              src={asset(v.poster)}
               alt=""
               loading="lazy"
               decoding="async"

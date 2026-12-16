@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, location, site, waLink } from "@/config/site";
 import { WhatsAppIcon } from "./Button";
+import { asset } from "@/lib/asset";
 
 export function Header() {
   const pathname = usePathname();
@@ -65,7 +66,7 @@ export function Header() {
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <img
-            src="/assets/brand/logo-320.webp"
+            src={asset("/assets/brand/logo-320.webp")}
             width={320}
             height={320}
             alt=""

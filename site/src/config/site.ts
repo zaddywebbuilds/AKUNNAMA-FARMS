@@ -13,8 +13,12 @@ export const site = {
   legalName: "Akunnama Farms",
   tagline: "Quality Livestock, Greater Value",
   strapline: "Your Trusted Livestock Plug",
-  /** Used for canonical URLs, sitemap and Open Graph. Change at deploy time. */
-  url: "https://akunnamafarms.com",
+  /**
+   * Used for canonical URLs, the sitemap and Open Graph.
+   * Override at build time with NEXT_PUBLIC_SITE_URL; change the fallback here
+   * once the farm's real domain is confirmed.
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akunnamafarms.com",
   locale: "en_NG",
   description:
     "Buy cattle, goats and pigs direct from Akunnama Farms in Isiala Ngwa South, Abia State. Single animals, bulk orders, ceremonies and business supply.",

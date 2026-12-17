@@ -7,7 +7,12 @@ import { basePath } from "./asset";
  * which animal the customer is asking about.
  */
 export function absoluteUrl(path: string): string {
-  const root = site.url.replace(/\/$/, "");
+  let root = site.url.replace(/\/$/, "");
+  // The configured site URL may already include the deployment sub-folder,
+  // so only add the base path when it is not there already.
+  if (basePath && root.endsWith(basePath)) {
+    root = root.slice(0, -basePath.length);
+  }
   return `${root}${basePath}${path}`;
 }
 

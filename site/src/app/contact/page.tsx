@@ -135,7 +135,6 @@ export default function ContactPage() {
                     "Home delivery",
                     "Bulk order",
                     "Visiting the farm",
-                    "Investment opportunities",
                   ],
                 },
                 {

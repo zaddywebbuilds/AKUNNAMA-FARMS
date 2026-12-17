@@ -17,6 +17,8 @@ export type Category = {
   buyers: string[];
   waKey: "cattle" | "goats" | "pigs";
   heroImage: string;
+  /** Framing for the page hero photograph. */
+  heroFocal: string;
   introImage: string;
   gallery: string[];
   videos: string[];
@@ -51,6 +53,7 @@ export const categories: Category[] = [
     ],
     waKey: "cattle",
     heroImage: placements.cattle.hero,
+    heroFocal: "object-[50%_40%]",
     introImage: placements.cattle.intro,
     gallery: [...placements.cattle.gallery],
     videos: [...placements.cattle.videos],
@@ -100,6 +103,7 @@ export const categories: Category[] = [
     ],
     waKey: "goats",
     heroImage: placements.goats.hero,
+    heroFocal: "object-[50%_18%]",
     introImage: placements.goats.intro,
     gallery: [...placements.goats.gallery],
     videos: [...placements.goats.videos],
@@ -149,6 +153,7 @@ export const categories: Category[] = [
     ],
     waKey: "pigs",
     heroImage: placements.pigs.hero,
+    heroFocal: "object-[50%_45%]",
     introImage: placements.pigs.intro,
     gallery: [...placements.pigs.gallery],
     videos: [...placements.pigs.videos],

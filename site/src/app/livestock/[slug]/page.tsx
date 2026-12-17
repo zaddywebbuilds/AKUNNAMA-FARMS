@@ -67,6 +67,7 @@ export default async function CategoryPage({
         title={c.headline}
         lede={c.lede}
         imageId={c.heroImage}
+        focal={c.heroFocal}
         crumbs={[
           { name: "Livestock", href: "/livestock" },
           { name: c.name, href: `/livestock/${c.slug}` },

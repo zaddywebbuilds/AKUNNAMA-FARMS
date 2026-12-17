@@ -13,9 +13,12 @@ export function WhatsAppFloat() {
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 420);
-    onScroll();
+    const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (

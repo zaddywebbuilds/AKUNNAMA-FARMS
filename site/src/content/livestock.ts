@@ -22,6 +22,10 @@ export type Category = {
   videos: string[];
   cardImage: string;
   cardCopy: string;
+  /** Gold livestock mark from the approved design. */
+  icon: string;
+  /** Focal point for the card photograph, so the animal is framed well. */
+  cardFocal: string;
   evidence: string;
   faqs: { q: string; a: string }[];
 };
@@ -50,6 +54,8 @@ export const categories: Category[] = [
     introImage: placements.cattle.intro,
     gallery: [...placements.cattle.gallery],
     videos: [...placements.cattle.videos],
+    icon: "/assets/ui/icon-cattle.png",
+    cardFocal: "object-[38%_42%]",
     cardImage: placements.home.categoryCattle,
     cardCopy:
       "Cows and bulls for individuals, businesses and special occasions.",
@@ -97,6 +103,8 @@ export const categories: Category[] = [
     introImage: placements.goats.intro,
     gallery: [...placements.goats.gallery],
     videos: [...placements.goats.videos],
+    icon: "/assets/ui/icon-goats.png",
+    cardFocal: "object-[50%_45%]",
     cardImage: placements.home.categoryGoats,
     cardCopy:
       "Goats and rams for your household, your ceremony or your business.",
@@ -144,6 +152,8 @@ export const categories: Category[] = [
     introImage: placements.pigs.intro,
     gallery: [...placements.pigs.gallery],
     videos: [...placements.pigs.videos],
+    icon: "/assets/ui/icon-pigs.png",
+    cardFocal: "object-[55%_72%]",
     cardImage: placements.home.categoryPigs,
     cardCopy: "Pigs and piglets raised in our own pens at the farm.",
     evidence:

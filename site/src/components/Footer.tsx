@@ -46,7 +46,11 @@ export function Footer() {
             Quick links
           </h2>
           <ul className="mt-5 space-y-2.5">
-            {nav.map((item) => (
+            {[
+              ...nav,
+              { label: "Bulk Supply", href: "/bulk-supply" },
+              { label: "Farm Life", href: "/farm-life" },
+            ].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

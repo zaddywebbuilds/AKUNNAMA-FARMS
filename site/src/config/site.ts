@@ -113,7 +113,6 @@ export const nav = [
     ],
   },
   { label: "Marketplace", href: "/marketplace" },
-  { label: "Farm Life", href: "/farm-life" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ] as const;

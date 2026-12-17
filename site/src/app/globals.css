@@ -9,6 +9,9 @@
   --color-ivory: #fbf3e3;
   --color-natural: #85a64c;
   --color-neutral-soft: #f5f0e6;
+  /* Sampled from the approved design */
+  --color-card: #faf8eb;
+  --color-strip: #e5efcb;
   --color-bark: #3a2a18;
 
   --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -79,6 +82,21 @@
   @media (min-width: 768px) {
     .wrap {
       padding-inline: 2rem;
+    }
+  }
+
+  /* Matches the proportions of the approved design, where the card row and
+     service bar run close to the full width of the page. */
+  .wrap-wide {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap-wide {
+      padding-inline: 2.25rem;
     }
   }
 

@@ -15,7 +15,7 @@ export const placements = {
   home: {
     categoryCattle: "cattle-12",
     categoryGoats: "goat-11",
-    categoryPigs: "pig-01",
+    categoryPigs: "pig-03",
     intro: "cattle-19",
     introVideo: "farm-herd-palms",
     marketplace: ["cattle-09", "cattle-20", "goat-05", "goat-13", "pig-02", "cattle-22"],
@@ -37,7 +37,7 @@ export const placements = {
   },
   livestock: {
     hero: "cattle-27",
-    cards: ["cattle-13", "goat-06", "pig-03"],
+    cards: ["cattle-13", "goat-06", "pig-01"],
   },
   cattle: {
     hero: "market-10",

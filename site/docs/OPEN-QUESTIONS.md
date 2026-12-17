@@ -50,7 +50,16 @@ wording can become a firm, selling commitment.
 | 21 | **A clean side-on pig photograph.** | All pig footage is shot from above the pen wall. |
 | 22 | **Photographs of completed sales or deliveries** (with the customer's permission). | Would be the strongest trust evidence on the site. |
 
-## 5. A note on the market photographs
+## 5. A note on the hero image
+
+The livestock composition in the homepage hero is illustrated artwork from the
+approved design, not a photograph of this farm's animals. The client asked for it
+to be kept, and it is the only illustrated image on the site. It is used purely as
+a banner: it is never captioned or presented as a picture of the farm, and no claim
+about the farm's facilities or stock rests on it. If you would prefer a real
+photograph there instead, it is a one-line change in `src/components/Hero.tsx`.
+
+## 6. A note on the market photographs
 
 Roughly twenty supplied photographs are of cattle at a large livestock market, not at the
 farm. They are used on the site as **sourcing and trading** imagery and are never described

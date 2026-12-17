@@ -1,9 +1,14 @@
 # Media inventory and usage manifest
 
-Every photograph and video on this website is original material supplied by Akunnama Farms.
-Nothing is stock and nothing is AI-generated. The hero animals are the farm's own photographs
-with their backgrounds removed. Pig stills are frames from the farm's own pig videos, because no
-pig photographs were supplied.
+Every photograph and video on this website is original material supplied by Akunnama Farms,
+with one deliberate exception: the livestock composition in the homepage hero, which is taken
+from the design the client approved and is the only illustrated image on the site. Pig stills
+are frames from the farm's own pig videos, because no pig photographs were supplied.
+
+| File | What it is |
+|---|---|
+| `/assets/hero/hero-scene-*.webp` | The approved design's livestock composition, used in the homepage hero only. Illustrated, not a photograph of the farm. |
+| `/assets/ui/icon-*.png`, `ornament-leaf.png` | The gold livestock marks and service icons from the approved design. |
 
 - Unique images in production: **97**
 - Unique video clips in production: **54** (every clip supplied)

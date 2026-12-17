@@ -5,6 +5,7 @@ import { Img } from "@/components/Img";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
 import { Section, SectionHead, Curve } from "@/components/Section";
 import { CategoryCard } from "@/components/CategoryCard";
+import { ServiceStrip } from "@/components/ServiceStrip";
 import { VideoCard } from "@/components/VideoCard";
 import { Faq } from "@/components/Faq";
 import { FaqSchema } from "@/components/Schema";
@@ -16,7 +17,6 @@ import {
   contact,
   founder,
   location,
-  services,
   site,
   telLink,
   waLink,
@@ -38,18 +38,24 @@ export default function HomePage() {
 
       {/* A — Hero */}
       <Hero />
-      <Curve from="var(--color-neutral-soft)" />
+      <Curve from="var(--color-ivory)" />
 
-      {/* B — Explore our livestock */}
-      <Section tone="soft" className="pb-12 pt-4 md:pb-16">
-        <div className="wrap">
-          <SectionHead
-            align="center"
-            eyebrow="Explore our livestock"
-            title="Find Exactly What You Need"
-            lede="Whether you're buying for your household, a ceremony, resale or your business, choose a category and speak directly with our farm about what you need."
-          />
-          <div className="mt-9 grid gap-6 md:grid-cols-3">
+      {/* B — Explore our livestock, and C — service bar */}
+      <Section tone="ivory" className="pb-12 pt-8 md:pb-16">
+        <div className="wrap-wide">
+          <div className="flex items-center justify-center gap-4 md:gap-6">
+            <span aria-hidden="true" className="h-px max-w-[9rem] flex-1 bg-gold/60" />
+            <h2 className="text-center font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-none text-forest">
+              Explore Our Livestock
+            </h2>
+            <span aria-hidden="true" className="h-px max-w-[9rem] flex-1 bg-gold/60" />
+          </div>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-[0.98rem] leading-relaxed text-deep/70">
+            Whether you&apos;re buying for your household, a ceremony, resale or
+            your business, choose a category and speak directly with our farm.
+          </p>
+
+          <div className="mt-8 grid gap-5 md:mt-10 lg:grid-cols-3">
             {categories.map((c) => (
               <div key={c.slug} className="reveal">
                 <CategoryCard
@@ -57,35 +63,15 @@ export default function HomePage() {
                   copy={c.cardCopy}
                   href={`/livestock/${c.slug}`}
                   imageId={c.cardImage}
-                  label={`Explore ${c.name}`}
+                  icon={c.icon}
+                  focal={c.cardFocal}
                 />
               </div>
             ))}
           </div>
-        </div>
-      </Section>
 
-      {/* C — Service strip */}
-      <Section tone="forest" className="py-10">
-        <div className="wrap">
-          <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <Link
-                key={s.id}
-                href={s.href}
-                className="group flex items-start gap-4 border-l-2 border-gold/30 pl-4 transition-colors hover:border-gold"
-              >
-                <div>
-                  <h3 className="font-display text-[1.05rem] font-bold text-ivory transition-colors group-hover:text-gold">
-                    {s.title}
-                  </h3>
-                  <p className="mt-1 text-[0.88rem] leading-relaxed text-ivory/65">
-                    {s.detail}
-                  </p>
-                </div>
-                <ArrowRight className="mt-1 shrink-0 text-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
-              </Link>
-            ))}
+          <div className="mt-5 reveal">
+            <ServiceStrip />
           </div>
         </div>
       </Section>
@@ -195,7 +181,7 @@ export default function HomePage() {
                       {kind}
                     </span>
                     <span className="mt-0.5 block text-[0.7rem] text-gold">
-                      Ask for today's price
+                      Ask for today&apos;s price
                     </span>
                   </span>
                   <span className="sr-only">{m.alt}</span>
@@ -436,7 +422,7 @@ export default function HomePage() {
             </p>
             <Button href={waLink("price")} variant="gold" external>
               <WhatsAppIcon />
-              Ask for today's prices
+              Ask for today&apos;s prices
             </Button>
           </div>
         </div>

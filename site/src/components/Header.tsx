@@ -16,15 +16,15 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    // Read the initial position on the next frame rather than synchronously,
+    // which would trigger a cascading render.
+    const frame = window.requestAnimationFrame(onScroll);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-    setOpenDrop(null);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -62,7 +62,7 @@ export function Header() {
         Skip to content
       </a>
 
-      <div className="wrap flex items-center justify-between gap-4 py-3">
+      <div className="mx-auto flex w-full max-w-[108rem] items-center justify-between gap-4 px-[clamp(1rem,3.2vw,3.5rem)] py-3">
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <img
@@ -70,20 +70,23 @@ export function Header() {
             width={320}
             height={320}
             alt=""
-            className="h-11 w-11 rounded-full object-cover ring-2 ring-gold/70 md:h-14 md:w-14"
+            className="h-11 w-11 rounded-full object-cover ring-2 ring-gold/70 md:h-16 md:w-16"
           />
           <span className="border-l border-ivory/20 pl-3">
-            <span className="block font-display text-[1.05rem] font-extrabold uppercase leading-none tracking-[0.06em] text-ivory md:text-xl">
+            <span className="block font-display text-[1.05rem] font-extrabold uppercase leading-none tracking-[0.06em] text-ivory md:text-[1.6rem]">
               {site.name}
             </span>
-            <span className="mt-1 hidden text-[0.62rem] uppercase tracking-[0.2em] text-gold/90 sm:block md:text-[0.68rem]">
-              {location.village}, {location.state}
+            <span className="mt-1.5 hidden text-[0.62rem] uppercase tracking-[0.2em] text-gold/90 sm:block md:text-[0.74rem]">
+              <span className="hidden 2xl:inline">{location.full}</span>
+              <span className="2xl:hidden">
+                {location.village}, {location.state}
+              </span>
             </span>
           </span>
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex 2xl:gap-1.5">
           {nav.map((item) =>
             "children" in item && item.children ? (
               <div
@@ -105,7 +108,7 @@ export function Header() {
                   aria-expanded={openDrop === item.href}
                   aria-haspopup="true"
                   onFocus={() => setOpenDrop(item.href)}
-                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-semibold transition-colors ${
+                  className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.96rem] font-semibold 2xl:px-3.5 2xl:text-[1.02rem] transition-colors ${
                     isActive(item.href)
                       ? "text-gold"
                       : "text-ivory/90 hover:text-gold"
@@ -135,7 +138,10 @@ export function Header() {
                       : "invisible -translate-y-1 opacity-0"
                   }`}
                 >
-                  <ul className="overflow-hidden rounded-2xl border border-gold/25 bg-ivory p-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)]">
+                  <ul
+                    onClick={() => setOpenDrop(null)}
+                    className="overflow-hidden rounded-2xl border border-gold/25 bg-ivory p-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.6)]"
+                  >
                     {item.children.map((c) => (
                       <li key={c.href}>
                         <Link
@@ -158,7 +164,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`relative whitespace-nowrap rounded-full px-3 py-2 text-[0.92rem] font-semibold transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3 py-2 text-[0.96rem] font-semibold 2xl:px-3.5 2xl:text-[1.02rem] transition-colors ${
                   isActive(item.href)
                     ? "text-gold"
                     : "text-ivory/90 hover:text-gold"
@@ -178,7 +184,7 @@ export function Header() {
             href={waLink("general")}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-gold px-5 py-2.5 font-display text-[0.9rem] font-bold text-deep transition-colors hover:bg-gold-soft lg:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-gold px-6 py-3 font-display text-[0.98rem] font-bold text-deep transition-colors hover:bg-gold-soft lg:inline-flex"
           >
             <WhatsAppIcon />
             WhatsApp Enquiry
@@ -221,7 +227,11 @@ export function Header() {
         hidden={!open}
         className="border-t border-ivory/10 bg-forest xl:hidden"
       >
-        <nav aria-label="Mobile" className="wrap max-h-[75svh] overflow-y-auto py-4">
+        <nav
+          aria-label="Mobile"
+          onClick={() => setOpen(false)}
+          className="wrap max-h-[75svh] overflow-y-auto py-4"
+        >
           <ul className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>

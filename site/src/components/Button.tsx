@@ -4,7 +4,12 @@ import type { ReactNode } from "react";
 type Variant = "primary" | "outline" | "gold" | "ghost";
 
 const base =
-  "inline-flex items-center justify-center gap-2.5 rounded-full font-display font-bold tracking-tight transition-all duration-300 min-h-12 px-6 py-3 text-[0.95rem] active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2.5 rounded-full font-display font-bold tracking-tight transition-all duration-300 active:scale-[0.98]";
+
+const sizes = {
+  md: "min-h-12 px-6 py-3 text-[0.95rem]",
+  lg: "min-h-[3.5rem] px-8 py-3.5 text-[1.12rem] gap-3",
+} as const;
 
 const variants: Record<Variant, string> = {
   primary:
@@ -19,6 +24,7 @@ export function Button({
   href,
   children,
   variant = "primary",
+  size = "md",
   className = "",
   external = false,
   ...rest
@@ -26,10 +32,11 @@ export function Button({
   href: string;
   children: ReactNode;
   variant?: Variant;
+  size?: keyof typeof sizes;
   className?: string;
   external?: boolean;
 } & Record<string, unknown>) {
-  const cls = `${base} ${variants[variant]} ${className}`;
+  const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
   if (external || href.startsWith("http") || href.startsWith("tel:")) {
     return (
       <a

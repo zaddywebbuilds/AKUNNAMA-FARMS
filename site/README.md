@@ -62,14 +62,16 @@ If a server-backed form is ever wanted (so enquiries land in an inbox as well),
 
 ## Media
 
-All photography and video is the farm's own, supplied by the client. Nothing is
-stock and nothing is AI-generated. See [`docs/MEDIA-INVENTORY.md`](docs/MEDIA-INVENTORY.md)
-for every file, where it is used and what is missing.
+All photography and video is the farm's own, supplied by the client. See
+[`docs/MEDIA-INVENTORY.md`](docs/MEDIA-INVENTORY.md) for every file, where it is
+used and what is missing.
 
 Two notes worth knowing:
 
-- The three animals in the homepage hero are the farm's own photographs with their
-  backgrounds removed, composed over a drawn grass platform.
+- **One illustrated image.** The livestock composition in the homepage hero comes
+  from the design the client approved, and is the only illustrated artwork on the
+  site. The client asked for it specifically. Every other image is a real
+  photograph from the farm.
 - No pig photographs were supplied, so every pig still on the site is a frame taken
   from the farm's own pig videos.
 

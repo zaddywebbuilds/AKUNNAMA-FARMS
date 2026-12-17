@@ -8,6 +8,15 @@ function Icon({ id }: { id: string }) {
       </svg>
     );
   }
+  if (id === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-[1.15em] w-[1.15em]">
+        <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" stroke="currentColor" strokeWidth="1.9" />
+        <circle cx="12" cy="12" r="4.1" stroke="currentColor" strokeWidth="1.9" />
+        <circle cx="17.2" cy="6.8" r="1.25" fill="currentColor" />
+      </svg>
+    );
+  }
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-[1.15em] w-[1.15em]">
       <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-1.8-2.47v-3.14a5.69 5.69 0 1 0 4.89 5.63V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48Z" />

@@ -58,6 +58,12 @@ export const contact = {
       href: "https://www.facebook.com/profile.php?id=61588943547796",
     },
     {
+      id: "instagram",
+      label: "Instagram",
+      handle: "@alozie.akudo",
+      href: "https://www.instagram.com/alozie.akudo/",
+    },
+    {
       id: "tiktok",
       label: "TikTok",
       handle: "@akunnama_farms",

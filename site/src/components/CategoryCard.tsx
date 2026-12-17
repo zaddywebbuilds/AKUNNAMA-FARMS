@@ -16,7 +16,6 @@ export function CategoryCard({
   href,
   imageId,
   icon,
-  focal = "object-center",
   label = "Enquire Now",
 }: {
   name: string;
@@ -24,7 +23,6 @@ export function CategoryCard({
   href: string;
   imageId?: string;
   icon: string;
-  focal?: string;
   label?: string;
 }) {
   return (
@@ -39,8 +37,8 @@ export function CategoryCard({
             id={imageId}
             ratio="1 / 1"
             sizes="(max-width: 768px) 50vw, 20vw"
-            className="h-full"
-            imgClassName={`${focal} transition-transform duration-[900ms] group-hover:scale-[1.07]`}
+            className="h-full bg-card"
+            imgClassName={`transition-transform duration-[900ms] group-hover:scale-[1.07]`}
           />
         </div>
       ) : null}

@@ -48,7 +48,6 @@ export default function LivestockPage() {
                   href={`/livestock/${c.slug}`}
                   imageId={placements.livestock.cards[i]}
                   icon={c.icon}
-                  focal={c.cardFocal}
                   label={`Explore ${c.name}`}
                 />
               </div>

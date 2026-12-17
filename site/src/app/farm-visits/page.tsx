@@ -23,7 +23,6 @@ export default function FarmVisitsPage() {
         title="See Your Livestock Before You Buy"
         lede="You are welcome to come to the farm, look at the animals yourself and talk to us about what you need. Contact us first so we can arrange it."
         imageId={p.hero}
-        focal="object-[50%_40%]"
         crumbs={[{ name: "Farm Visits", href: "/farm-visits" }]}
         actions={
           <>
@@ -74,7 +73,6 @@ export default function FarmVisitsPage() {
               <Img
                 key={id}
                 id={id}
-                ratio="3 / 4"
                 rise
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="rounded-card shadow-lift"

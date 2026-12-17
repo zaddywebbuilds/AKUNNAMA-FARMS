@@ -700,5 +700,57 @@
   "orientation": "portrait",
   "bytes": 1217578,
   "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "step-enquiry",
+  "src": "/assets/videos/step-enquiry.mp4",
+  "poster": "/assets/videos/step-enquiry-poster.webp",
+  "source": "akunnama-farms-customer-enquiry-v3.mp4",
+  "context": "illustration",
+  "duration": 8.0,
+  "w": 960,
+  "h": 540,
+  "orientation": "landscape",
+  "bytes": 244699,
+  "alt": "Illustration of a customer sending a WhatsApp message asking about cattle"
+ },
+ {
+  "id": "step-pictures",
+  "src": "/assets/videos/step-pictures.mp4",
+  "poster": "/assets/videos/step-pictures-poster.webp",
+  "source": "akunnama-farms-worker-cattle.mp4",
+  "context": "illustration",
+  "duration": 8.0,
+  "w": 960,
+  "h": 540,
+  "orientation": "landscape",
+  "bytes": 315397,
+  "alt": "Illustration of a farm worker photographing a cow and sending the picture to a buyer"
+ },
+ {
+  "id": "step-choose",
+  "src": "/assets/videos/step-choose.mp4",
+  "poster": "/assets/videos/step-choose-poster.webp",
+  "source": "akunnama-farms-commercial-8s-v2.mp4",
+  "context": "illustration",
+  "duration": 8.0,
+  "w": 960,
+  "h": 540,
+  "orientation": "landscape",
+  "bytes": 1022004,
+  "alt": "Illustration showing cattle, goats and pigs"
+ },
+ {
+  "id": "step-agree",
+  "src": "/assets/videos/step-agree.mp4",
+  "poster": "/assets/videos/step-agree-poster.webp",
+  "source": "akunnama-farms-inspection-handshake-v2.mp4",
+  "context": "illustration",
+  "duration": 8.0,
+  "w": 960,
+  "h": 540,
+  "orientation": "landscape",
+  "bytes": 563832,
+  "alt": "Illustration of a buyer and a seller agreeing a livestock purchase"
  }
 ]

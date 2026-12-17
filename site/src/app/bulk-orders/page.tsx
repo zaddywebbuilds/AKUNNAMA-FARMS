@@ -28,7 +28,6 @@ export default function BulkSupplyPage() {
         title="Livestock Supply for Businesses and Occasions"
         lede="Ceremonies, restaurants, hotels, butchers, meat retailers and traders. Tell us the quantity, the size and the date, and we will quote you."
         imageId={p.hero}
-        focal="object-[55%_40%]"
         crumbs={[{ name: "Bulk Supply", href: "/bulk-orders" }]}
         actions={
           <>
@@ -104,14 +103,12 @@ export default function BulkSupplyPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <Img
                 id={p.supply[0]}
-                ratio="4 / 3"
                 rise
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="rounded-card shadow-lift"
               />
               <Img
                 id={p.supply[1]}
-                ratio="4 / 3"
                 rise
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="rounded-card shadow-lift"

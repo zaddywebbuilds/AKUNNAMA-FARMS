@@ -75,7 +75,6 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
             <div className="relative overflow-hidden">
               <Img
                 id={l.imageId}
-                ratio="4 / 3.3"
                 sizes="(max-width: 768px) 100vw, 33vw"
                 imgClassName="transition-transform duration-[900ms] group-hover:scale-[1.07]"
               />

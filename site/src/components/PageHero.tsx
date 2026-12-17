@@ -14,7 +14,6 @@ export function PageHero({
   imageId,
   crumbs,
   actions,
-  focal = "object-center",
 }: {
   eyebrow: string;
   title: string;
@@ -22,8 +21,6 @@ export function PageHero({
   imageId: string;
   crumbs: { name: string; href: string }[];
   actions?: ReactNode;
-  /** Framing for the photograph, so the animal is not cropped badly. */
-  focal?: string;
 }) {
   return (
     <>
@@ -44,12 +41,10 @@ export function PageHero({
           </div>
           <Img
             id={imageId}
-            ratio="4 / 3.1"
             priority
             rise
             sizes="(max-width: 1024px) 100vw, 48vw"
             className="rounded-card shadow-float"
-            imgClassName={focal}
           />
         </div>
       </div>

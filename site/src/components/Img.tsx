@@ -8,14 +8,16 @@ type Props = {
   imgClassName?: string;
   priority?: boolean;
   alt?: string;
+  /**
+   * Leave this out and the frame takes the photograph's own shape, so the
+   * picture fills it edge to edge with nothing cut off and no empty bars.
+   * Give a ratio only where a row of tiles has to line up; the picture is
+   * then scaled down to fit inside it, never cropped.
+   */
   ratio?: string;
   rise?: boolean;
 };
 
-/**
- * Responsive picture element driven by the pre-generated WebP derivatives.
- * Works without a server, so it is safe for a fully static deployment.
- */
 export function Img({
   id,
   sizes = "(max-width: 768px) 100vw, 50vw",
@@ -27,10 +29,14 @@ export function Img({
   rise = false,
 }: Props) {
   const m = img(id);
+  // No ratio given: follow the photograph's own proportions.
+  const frameRatio = ratio ?? `${m.w} / ${m.h}`;
+  const fits = ratio ? "object-contain" : "object-cover";
+
   return (
     <div
-      className={`relative overflow-hidden bg-forest/10 ${className}`}
-      style={ratio ? { aspectRatio: ratio } : undefined}
+      className={`relative overflow-hidden bg-neutral-soft ${className}`}
+      style={{ aspectRatio: frameRatio }}
       {...(rise ? { "data-reveal": "img" } : {})}
     >
       <img
@@ -43,7 +49,7 @@ export function Img({
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : "auto"}
-        className={`h-full w-full object-cover ${rise ? "img-rise" : ""} ${imgClassName}`}
+        className={`h-full w-full ${fits} ${rise ? "img-rise" : ""} ${imgClassName}`}
       />
     </div>
   );

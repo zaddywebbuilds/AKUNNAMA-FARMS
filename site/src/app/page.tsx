@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Img } from "@/components/Img";
 import { MediaTile } from "@/components/MediaTile";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
+import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead, Curve } from "@/components/Section";
 import { CategoryCard } from "@/components/CategoryCard";
 import { ServiceStrip } from "@/components/ServiceStrip";
@@ -70,7 +71,6 @@ export default function HomePage() {
                   href={`/livestock/${c.slug}`}
                   imageId={c.cardImage}
                   icon={c.icon}
-                  focal={c.cardFocal}
                 />
               </div>
             ))}
@@ -140,7 +140,6 @@ export default function HomePage() {
           </div>
           <Img
             id={p.story}
-            ratio="4 / 3.1"
             rise
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="rounded-card shadow-float"
@@ -182,7 +181,9 @@ export default function HomePage() {
             })}
           </div>
 
-          <p className="mt-6 text-[0.85rem] text-deep/55">
+          <ProvenanceNote className="mt-7" />
+
+          <p className="mt-5 text-[0.85rem] text-deep/55">
             Tap any animal to ask about it on WhatsApp. We do not publish fixed
             prices or stock counts, because both change.
           </p>
@@ -217,7 +218,6 @@ export default function HomePage() {
           </div>
           <Img
             id={p.affordability}
-            ratio="4 / 3"
             rise
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="rounded-card shadow-float ring-1 ring-gold/25"
@@ -322,7 +322,6 @@ export default function HomePage() {
           </div>
           <Img
             id={p.founder}
-            ratio="4 / 4.6"
             rise
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="rounded-card shadow-float"
@@ -337,7 +336,7 @@ export default function HomePage() {
             tone="light"
             eyebrow="Our own footage"
             title="Real Animals. Real People. Real Farm Life."
-            lede="Feeding, pens, handling and loading, filmed at the farm. Press play to load a clip, or tap to ask about what you see."
+            lede="Feeding, pens, handling and loading, filmed at the farm. Clips play as you reach them, and you can tap to ask about what you see."
           />
           <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {p.farmLifeVideos.map((v) => (
@@ -360,7 +359,6 @@ export default function HomePage() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Img
             id={p.reservation}
-            ratio="4 / 3"
             rise
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="order-2 rounded-card shadow-float lg:order-1"
@@ -420,7 +418,6 @@ export default function HomePage() {
           </div>
           <Img
             id={p.delivery}
-            ratio="4 / 3.2"
             rise
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="rounded-card shadow-float"
@@ -476,17 +473,14 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {p.galleryPreview.map((id, i) => (
+            {p.galleryPreview.map((id) => (
               <Link
                 key={id}
                 href="/gallery"
-                className={`group reveal overflow-hidden rounded-2xl shadow-lift ${
-                  i === 0 ? "col-span-2 row-span-2" : ""
-                }`}
+                className="group reveal overflow-hidden rounded-2xl shadow-lift"
               >
                 <Img
                   id={id}
-                  ratio={i === 0 ? "1 / 1" : "4 / 3"}
                   sizes="(max-width: 768px) 50vw, 25vw"
                   imgClassName="transition-transform duration-[900ms] group-hover:scale-[1.07]"
                 />
@@ -562,7 +556,6 @@ export default function HomePage() {
           <div className="reveal">
             <Img
               id={p.finalCta}
-              ratio="4 / 3.4"
               rise
               sizes="(max-width: 1024px) 100vw, 45vw"
               className="rounded-card shadow-float ring-1 ring-gold/25"

@@ -115,7 +115,6 @@ export default function FarmLifePage() {
               </div>
               <Img
                 id={s.image}
-                ratio="4 / 3.2"
                 rise
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className={`rounded-card shadow-float ${i % 2 === 1 ? "lg:order-1" : ""}`}

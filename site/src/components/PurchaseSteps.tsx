@@ -1,31 +1,38 @@
 import { Button, ArrowRight, WhatsAppIcon } from "./Button";
+import { VideoCard } from "./VideoCard";
 import { waLink } from "@/config/site";
 
 /**
- * The farm's real purchasing process, as the owner described it: the buyer
- * says what they need, the farm sends pictures, the buyer chooses, they agree
- * payment, then collection or delivery.
+ * The farm's real purchasing process, as the owner described it.
+ *
+ * The short clips are illustrations of each step, not footage of this farm.
+ * Each one says so under the video.
  */
-const steps = [
+const steps: { title: string; copy: string; video?: string }[] = [
   {
     title: "Tell us what you need",
     copy: "Message us with the animal, the size, how many and when you need it.",
+    video: "step-enquiry",
   },
   {
     title: "Review available livestock",
     copy: "We send pictures or video of the animals we actually have, with the price for each.",
+    video: "step-pictures",
   },
   {
     title: "Choose your animal",
     copy: "Pick the one that suits your requirements and your budget.",
+    video: "step-choose",
   },
   {
     title: "Confirm payment",
     copy: "We agree the price and the payment arrangement directly with you.",
+    video: "step-agree",
   },
   {
     title: "Collect or take delivery",
     copy: "Come to the farm for it, or we arrange delivery to your location.",
+    video: "market-clip-02",
   },
 ];
 
@@ -36,39 +43,33 @@ export function PurchaseSteps({
 }) {
   return (
     <div>
-      <ol className="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map((step, i) => (
           <li
             key={step.title}
-            className={`reveal relative flex flex-col rounded-card border border-forest/10 p-5 shadow-lift ${
+            className={`reveal relative flex flex-col overflow-hidden rounded-card border border-forest/10 shadow-lift ${
               tone === "soft" ? "bg-white" : "bg-neutral-soft"
             }`}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-display text-[1.05rem] font-extrabold text-deep">
-              {i + 1}
-            </span>
-            <h3 className="mt-4 font-display text-[1.05rem] font-bold leading-snug text-forest">
-              {step.title}
-            </h3>
-            <p className="mt-2 text-[0.9rem] leading-relaxed text-deep/70">
-              {step.copy}
-            </p>
-            {i < steps.length - 1 ? (
-              <span
-                aria-hidden="true"
-                className="absolute -right-2.5 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-gold lg:block"
-              >
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="m9 5 7 7-7 7"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+            {step.video ? (
+              <VideoCard
+                id={step.video}
+                enquire={false}
+                compact
+              />
             ) : null}
+
+            <div className="flex flex-1 flex-col p-5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-display text-[1rem] font-extrabold text-deep">
+                {i + 1}
+              </span>
+              <h3 className="mt-3.5 font-display text-[1.02rem] font-bold leading-snug text-forest">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-[0.89rem] leading-relaxed text-deep/70">
+                {step.copy}
+              </p>
+            </div>
           </li>
         ))}
       </ol>

@@ -95,7 +95,6 @@ export default function AboutPage() {
           </div>
           <Img
             id={p.story}
-            ratio="4 / 3.2"
             rise
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="rounded-card shadow-float"
@@ -107,7 +106,6 @@ export default function AboutPage() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <Img
             id={p.founder}
-            ratio="4 / 4.6"
             rise
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="rounded-card shadow-float"
@@ -205,14 +203,12 @@ export default function AboutPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <Img
                 id={p.care}
-                ratio="4 / 3"
                 rise
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="rounded-card shadow-lift"
               />
               <Img
                 id={p.values}
-                ratio="4 / 3"
                 rise
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="rounded-card shadow-lift"
@@ -228,7 +224,6 @@ export default function AboutPage() {
             <div className="mt-7">
               <Img
                 id={p.team}
-                ratio="4 / 3"
                 rise
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="rounded-card shadow-float"

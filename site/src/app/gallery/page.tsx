@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead } from "@/components/Section";
 import { Gallery, type GalleryItem } from "@/components/Gallery";
 import { Button, WhatsAppIcon } from "@/components/Button";
@@ -132,7 +133,8 @@ export default function GalleryPage() {
             title="Browse the Collection"
             lede="Filter by what you want to see. Images load as you scroll, so the page stays light on mobile data."
           />
-          <div className="mt-12">
+          <ProvenanceNote className="mt-7" />
+          <div className="mt-8">
             <Gallery items={items} />
           </div>
         </div>

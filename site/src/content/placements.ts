@@ -71,6 +71,15 @@ export const placements = {
     pigs: ["pig-10"],
     rams: ["market-09"],
   },
+  purchaseSteps: {
+    videos: [
+      "step-enquiry",
+      "step-pictures",
+      "step-choose",
+      "step-agree",
+      "market-clip-02",
+    ],
+  },
   rams: {
     hero: "cattle-24",
     intro: "market-03",

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { MediaTile } from "@/components/MediaTile";
+import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
 import { VideoCard } from "@/components/VideoCard";
@@ -69,7 +70,6 @@ export default async function CategoryPage({
         title={c.headline}
         lede={c.lede}
         imageId={c.heroImage}
-        focal={c.heroFocal}
         crumbs={[
           { name: "Livestock", href: "/livestock" },
           { name: c.name, href: `/livestock/${c.slug}` },
@@ -98,14 +98,10 @@ export default async function CategoryPage({
                 <p key={para.slice(0, 32)}>{para}</p>
               ))}
             </div>
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-forest/8 px-4 py-2.5 text-[0.85rem] font-semibold text-forest">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gold" />
-              {c.evidence}
-            </p>
+            <ProvenanceNote className="mt-6" />
           </div>
           <Img
             id={c.introImage}
-            ratio="4 / 4.2"
             rise
             sizes="(max-width: 1024px) 100vw, 45vw"
             className="rounded-card shadow-float"
@@ -173,7 +169,7 @@ export default async function CategoryPage({
               tone="light"
               eyebrow="Video from the farm"
               title={`See Our ${c.name}`}
-              lede="Filmed at the farm. Press play to load the video. Nothing downloads until you do."
+              lede="Filmed at the farm. Clips play as you scroll, and load only when they reach the screen."
             />
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {c.videos.map((v) => (

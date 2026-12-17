@@ -14,7 +14,6 @@ export function MediaTile({
   note,
   ratio = "3 / 4",
   sizes = "(max-width: 768px) 50vw, 20vw",
-  focal = "object-center",
   className = "",
 }: {
   id: string;
@@ -22,7 +21,6 @@ export function MediaTile({
   note?: string;
   ratio?: string;
   sizes?: string;
-  focal?: string;
   className?: string;
 }) {
   const m = img(id);
@@ -43,7 +41,7 @@ export function MediaTile({
         id={id}
         ratio={ratio}
         sizes={sizes}
-        imgClassName={`${focal} transition-transform duration-700 group-hover:scale-[1.07]`}
+        imgClassName={`transition-transform duration-700 group-hover:scale-[1.07]`}
       />
       <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent p-3 pt-10">
         <span className="block font-display text-[0.82rem] font-bold text-ivory">

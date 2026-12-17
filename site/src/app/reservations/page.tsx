@@ -32,7 +32,6 @@ export default function ReservationsPage() {
         title="Secure Your Livestock Before Your Special Day"
         lede="If your date is already fixed, do not leave the animal until the last minute. We hold livestock against an agreed deposit."
         imageId={placements.reservations.hero}
-        focal="object-[50%_40%]"
         crumbs={[{ name: "Reservations", href: "/reservations" }]}
         actions={
           <>

@@ -34,7 +34,6 @@ export default function FreshMeatPage() {
         title="Fresh Meat Supply for Homes, Events and Businesses"
         lede="Akunnama Farms sells fresh meat as well as live animals. Tell us what you need and we will discuss availability and pricing with you."
         imageId={p.hero}
-        focal="object-[50%_45%]"
         crumbs={[{ name: "Fresh Meat", href: "/fresh-meat" }]}
         actions={
           <>
@@ -73,7 +72,6 @@ export default function FreshMeatPage() {
           </div>
           <Img
             id={p.supporting}
-            ratio="4 / 3.2"
             rise
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="rounded-card shadow-float"

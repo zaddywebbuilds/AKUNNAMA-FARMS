@@ -2050,5 +2050,21 @@
    }
   ],
   "src": "/assets/brand/brand-flyer-960.webp"
+ },
+ {
+  "id": "goat-18",
+  "category": "goats",
+  "source": "i073.jpg (photograph cropped from a phone screenshot)",
+  "w": 720,
+  "h": 686,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 457,
+    "file": "/assets/goats/goat-18-480.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-18-480.webp"
  }
 ]

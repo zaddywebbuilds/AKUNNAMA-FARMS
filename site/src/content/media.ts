@@ -17,8 +17,13 @@ export type VideoEntry = {
   src: string;
   poster: string;
   source: string;
-  /** "farm" = filmed at Akunnama Farms. "market" = filmed at a livestock market. */
-  context: "farm" | "market";
+  /**
+   * "farm" = filmed at Akunnama Farms.
+   * "market" = filmed at a livestock market.
+   * "illustration" = generated artwork showing how buying works, not footage
+   * of this farm. Labelled as such wherever it appears.
+   */
+  context: "farm" | "market" | "illustration";
   duration: number;
   w: number;
   h: number;
@@ -111,6 +116,7 @@ export const alt: Record<string, string> = {
   "goat-15": "Goat standing in the farm pen",
   "goat-16": "Brown goat inside the bamboo pen at the farm",
   "goat-17": "Goats feeding in the bedding of the farm pen",
+  "goat-18": "Brown goat browsing in the green undergrowth on the farm",
   "pig-01": "Sow with her piglets in the pen at Akunnama Farms",
   "pig-02": "Pig at the feeding trough in the farm pen",
   "pig-03": "Pig at the water trough in the concrete pen",
@@ -157,9 +163,10 @@ export function video(id: string) {
 
 /** Caption line under a clip. Market footage is never called farm footage. */
 export function videoContext(id: string) {
-  return video(id).context === "market"
-    ? "filmed at the livestock market"
-    : "filmed at the farm";
+  const c = video(id).context;
+  if (c === "market") return "filmed at the livestock market";
+  if (c === "illustration") return "illustration, not farm footage";
+  return "filmed at the farm";
 }
 
 function site_fallback(id: string) {

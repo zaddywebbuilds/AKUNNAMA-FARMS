@@ -1,63 +1,123 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { video, videoContext } from "@/content/media";
 import { asset } from "@/lib/asset";
+import { videoPolicy, requestPlay, stopPlay } from "@/lib/connection";
 import { mediaEnquiry } from "@/lib/enquiry";
 import { WhatsAppIcon } from "./Button";
 
 /**
- * Documentary-style video card. The poster image loads first and the video
- * file is only fetched once the visitor presses play, which keeps the page
- * light on mobile data. Playback starts muted and controls are always shown.
+ * A clip from the farm.
+ *
+ * On a connection that can carry it, the clip loads and starts playing by
+ * itself once it scrolls into view, muted and looping, and pauses again when
+ * it scrolls away so nothing plays off screen. On a slow connection, with
+ * data saver on, or when the visitor prefers reduced motion, only the poster
+ * image loads and playing is a tap. Either way nothing downloads until the
+ * clip is near the screen.
  */
 export function VideoCard({
   id,
   caption,
   className = "",
-  ratio = "9 / 16",
+  ratio,
   enquire = true,
   heading,
+  compact = false,
 }: {
   id: string;
   caption?: string;
   className?: string;
+  /** Leave out and the frame takes the clip's own shape, so there are no
+   * black bars and nothing is cut off. */
   ratio?: string;
-  /** Shows a WhatsApp button that names this clip. */
   enquire?: boolean;
   heading?: string;
+  compact?: boolean;
 }) {
   const v = video(id);
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const isIllustration = v.context === "illustration";
+  const frameRatio = ratio ?? `${v.w} / ${v.h}`;
 
-  const start = () => {
-    setPlaying(true);
-    requestAnimationFrame(() => void ref.current?.play());
+  const frame = useRef<HTMLDivElement>(null);
+  const videoEl = useRef<HTMLVideoElement>(null);
+  const [active, setActive] = useState(false);
+  const [autoplay, setAutoplay] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  // Mount the clip while it is on screen. With preload="none" that costs no
+  // bandwidth until it actually plays.
+  useEffect(() => {
+    const el = frame.current;
+    if (!el) return;
+
+    const { autoplay: allowed, maxConcurrent } = videoPolicy();
+    setAutoplay(allowed);
+    if (!allowed) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          const node = videoEl.current;
+          if (node) requestPlay(node, maxConcurrent);
+        } else if (videoEl.current) {
+          stopPlay(videoEl.current);
+        }
+      },
+      { threshold: 0.25, rootMargin: "0px" },
+    );
+    io.observe(el);
+
+    return () => {
+      if (videoEl.current) stopPlay(videoEl.current);
+      io.disconnect();
+    };
+  }, []);
+
+  // Start playing as soon as the element exists, if it is already on screen.
+  useEffect(() => {
+    if (!active || !autoplay) return;
+    const node = videoEl.current;
+    if (!node) return;
+    const { maxConcurrent } = videoPolicy();
+    requestPlay(node, maxConcurrent);
+  }, [active, autoplay]);
+
+  const playOnTap = () => {
+    setActive(true);
+    setStarted(true);
+    requestAnimationFrame(() => void videoEl.current?.play().catch(() => {}));
   };
 
+  const showsPoster = !active || (!autoplay && !started);
+
   return (
-    <figure className={`group ${className}`}>
+    <figure className={`group ${className}`} ref={frame}>
       <div
         className="relative overflow-hidden rounded-card bg-deep shadow-lift"
-        style={{ aspectRatio: ratio }}
+        style={{ aspectRatio: frameRatio }}
       >
-        {playing ? (
+        {active ? (
           <video
-            ref={ref}
+            ref={videoEl}
             src={asset(v.src)}
             poster={asset(v.poster)}
-            controls
             muted
+            loop={autoplay}
             playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
+            controls={!autoplay || started}
+            preload="none"
+            className="h-full w-full object-contain"
             aria-label={v.alt}
           />
-        ) : (
+        ) : null}
+
+        {showsPoster && !active ? (
           <button
             type="button"
-            onClick={start}
+            onClick={playOnTap}
             className="group/btn absolute inset-0 h-full w-full cursor-pointer"
             aria-label={`Play video: ${v.alt}`}
           >
@@ -66,32 +126,59 @@ export function VideoCard({
               alt=""
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover/btn:scale-105"
+              className="h-full w-full object-contain transition-transform duration-700 group-hover/btn:scale-[1.03]"
             />
-            <span className="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/15 to-transparent" />
-            <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold/95 shadow-float transition-transform duration-300 group-hover/btn:scale-110">
-              <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 text-deep" fill="currentColor">
+            <span className="absolute inset-0 bg-gradient-to-t from-deep/80 via-transparent to-transparent" />
+            <span
+              className={`absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold/95 shadow-float transition-transform duration-300 group-hover/btn:scale-110 ${
+                compact ? "h-11 w-11" : "h-16 w-16"
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className={`ml-1 text-deep ${compact ? "h-5 w-5" : "h-7 w-7"}`}
+                fill="currentColor"
+              >
                 <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
               </svg>
             </span>
-            <span className="absolute bottom-0 left-0 right-0 p-4 text-left">
-              <span className="block font-display text-[0.95rem] font-bold leading-snug text-ivory">
-                {caption ?? v.alt}
+            {compact ? (
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/85 to-transparent px-3 pb-2 pt-8 text-left">
+                <span className="block text-[0.68rem] leading-tight text-ivory/75">
+                  {videoContext(id)}
+                </span>
               </span>
-              <span className="mt-1 block text-[0.78rem] text-ivory/70">
-                {Math.round(v.duration)} seconds · {videoContext(id)}
+            ) : (
+              <span className="absolute bottom-0 left-0 right-0 p-4 text-left">
+                <span className="block font-display text-[0.95rem] font-bold leading-snug text-ivory">
+                  {caption ?? v.alt}
+                </span>
+                <span className="mt-1 block text-[0.78rem] text-ivory/70">
+                  {isIllustration
+                    ? videoContext(id)
+                    : `${Math.round(v.duration)} seconds · ${videoContext(id)}`}
+                </span>
               </span>
-            </span>
+            )}
           </button>
-        )}
+        ) : null}
+
+        {active && autoplay && !started ? (
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/80 to-transparent px-3 pb-2 pt-8">
+            <span className="block text-[0.68rem] leading-tight text-ivory/75">
+              {videoContext(id)}
+            </span>
+          </span>
+        ) : null}
       </div>
-      {caption ? (
+
+      {caption && !compact ? (
         <figcaption className="mt-3 text-[0.88rem] leading-relaxed text-deep/65">
           {caption}
         </figcaption>
       ) : null}
 
-      {enquire ? (
+      {enquire && !isIllustration ? (
         <a
           href={mediaEnquiry({
             heading: heading ?? "animal",

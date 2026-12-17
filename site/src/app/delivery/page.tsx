@@ -27,7 +27,6 @@ export default function DeliveryPage() {
         title="From Our Farm to Your Destination"
         lede="You do not have to live near the farm to buy from us. Tell us where you are and we will confirm whether we can deliver and what it would cost."
         imageId={p.hero}
-        focal="object-[50%_35%]"
         crumbs={[{ name: "Delivery", href: "/delivery" }]}
         actions={
           <>
@@ -94,7 +93,6 @@ export default function DeliveryPage() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Img
             id={p.supporting}
-            ratio="4 / 3"
             rise
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="rounded-card shadow-float"

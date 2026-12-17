@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead } from "@/components/Section";
 import { Marketplace, type Listing } from "@/components/Marketplace";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
@@ -116,7 +117,8 @@ export default function MarketplacePage() {
             title="Browse by Category"
             lede="We do not publish fixed prices or stock numbers, because both change week to week. Pick what is closest to your need and we will tell you exactly what we have."
           />
-          <div className="mt-12">
+          <ProvenanceNote className="mt-7" />
+          <div className="mt-8">
             <Marketplace listings={listings} />
           </div>
         </div>

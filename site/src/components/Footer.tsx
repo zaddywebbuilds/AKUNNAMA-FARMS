@@ -2,13 +2,13 @@ import Link from "next/link";
 import {
   contact,
   location,
-  nav,
   services,
   site,
   telLink,
   waLink,
 } from "@/config/site";
 import { WhatsAppIcon } from "./Button";
+import { SocialLinks } from "./SocialLinks";
 import { asset } from "@/lib/asset";
 
 export function Footer() {
@@ -47,9 +47,13 @@ export function Footer() {
           </h2>
           <ul className="mt-5 space-y-2.5">
             {[
-              ...nav,
-              { label: "Bulk Supply", href: "/bulk-orders" },
+              { label: "Home", href: "/" },
+              { label: "Our Farm", href: "/about" },
+              { label: "Livestock", href: "/livestock" },
+              { label: "Marketplace", href: "/marketplace" },
               { label: "Farm Life", href: "/farm-life" },
+              { label: "Gallery", href: "/gallery" },
+              { label: "Contact", href: "/contact" },
             ].map((item) => (
               <li key={item.href}>
                 <Link
@@ -130,6 +134,11 @@ export function Footer() {
             <WhatsAppIcon />
             Chat with us
           </a>
+
+          <h3 className="mt-8 font-display text-sm font-bold uppercase tracking-[0.16em] text-gold">
+            Follow the farm
+          </h3>
+          <SocialLinks className="mt-4" />
         </div>
       </div>
 

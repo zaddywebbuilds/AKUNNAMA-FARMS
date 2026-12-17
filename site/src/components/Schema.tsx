@@ -20,6 +20,7 @@ export function OrganizationSchema() {
     image: `${site.url}/assets/brand/logo-1080.webp`,
     logo: `${site.url}/assets/brand/logo-1080.webp`,
     telephone: `+${contact.phone.e164}`,
+    sameAs: contact.social.map((s) => s.href),
     address: {
       "@type": "PostalAddress",
       addressLocality: location.village,

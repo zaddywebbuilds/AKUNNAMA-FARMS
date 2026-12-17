@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, WhatsAppIcon, ArrowRight } from "@/components/Button";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { SocialLinks } from "@/components/SocialLinks";
 import { placements } from "@/content/placements";
 import { contact, location, telLink, waLink } from "@/config/site";
 
@@ -71,6 +72,14 @@ export default function ContactPage() {
                   >
                     {contact.phone.display}
                   </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-display text-[0.8rem] font-bold uppercase tracking-[0.16em] text-gold">
+                  Social
+                </dt>
+                <dd className="mt-3">
+                  <SocialLinks tone="dark" showHandles />
                 </dd>
               </div>
               <div>

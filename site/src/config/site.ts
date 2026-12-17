@@ -45,7 +45,25 @@ export const contact = {
   whatsapp: { display: "0916 946 7048", e164: "2349169467048", confirmed: true },
   phone: { display: "0813 897 4395", e164: "2348138974395", confirmed: true },
   email: { address: "", confirmed: false },
-  social: [] as { label: string; href: string }[],
+  /**
+   * Social profiles supplied by the owner. The tracking parameters that came
+   * with the shared Facebook link are stripped, so we send nobody's referral
+   * data along with a click.
+   */
+  social: [
+    {
+      id: "facebook",
+      label: "Facebook",
+      handle: "Alozie Akudo Clementina",
+      href: "https://www.facebook.com/profile.php?id=61588943547796",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      handle: "@akunnama_farms",
+      href: "https://www.tiktok.com/@akunnama_farms",
+    },
+  ] as { id: string; label: string; handle: string; href: string }[],
   hours: {
     confirmed: true,
     /** The owner reports enquiries are taken at any hour, every day. */

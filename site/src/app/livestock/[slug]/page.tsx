@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
+import { MediaTile } from "@/components/MediaTile";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
 import { VideoCard } from "@/components/VideoCard";
@@ -10,6 +11,7 @@ import { Faq } from "@/components/Faq";
 import { FaqSchema } from "@/components/Schema";
 import { categories, categoryBySlug } from "@/content/livestock";
 import { placements } from "@/content/placements";
+import { asset } from "@/lib/asset";
 import { telLink, waLink, contact } from "@/config/site";
 
 export function generateStaticParams() {
@@ -78,7 +80,7 @@ export default async function CategoryPage({
               <WhatsAppIcon />
               Check availability
             </Button>
-            <Button href="/bulk-supply" variant="outline">
+            <Button href="/bulk-orders" variant="outline">
               Bulk quotation
               <ArrowRight />
             </Button>
@@ -144,13 +146,13 @@ export default async function CategoryPage({
           />
           <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-6">
             {c.gallery.map((id) => (
-              <Img
+              <MediaTile
                 key={id}
                 id={id}
-                ratio="3 / 4"
-                rise
+                heading={c.singular}
+                note="Ask about this one"
                 sizes="(max-width: 768px) 50vw, 16vw"
-                className="rounded-2xl shadow-lift"
+                className="reveal"
               />
             ))}
           </div>
@@ -171,12 +173,12 @@ export default async function CategoryPage({
               tone="light"
               eyebrow="Video from the farm"
               title={`See Our ${c.name}`}
-              lede="Filmed at the farm. Press play to load the video — nothing downloads until you do."
+              lede="Filmed at the farm. Press play to load the video. Nothing downloads until you do."
             />
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {c.videos.map((v) => (
                 <div key={v} className="reveal">
-                  <VideoCard id={v} />
+                  <VideoCard id={v} heading={c.singular} />
                 </div>
               ))}
             </div>
@@ -215,7 +217,7 @@ export default async function CategoryPage({
               We will come back with availability, pricing and how we would get
               them to you.
             </p>
-            <Button href="/bulk-supply" variant="gold" className="mt-6">
+            <Button href="/bulk-orders" variant="gold" className="mt-6">
               Request a quotation
               <ArrowRight />
             </Button>
@@ -229,7 +231,7 @@ export default async function CategoryPage({
           <div>
             <SectionHead
               eyebrow="Questions"
-              title={`Buying ${c.name} — Your Questions`}
+              title={`Buying ${c.name}, Answered`}
             />
             <p className="mt-6 leading-relaxed text-deep/70">
               Something not covered here? Call the farm on{" "}
@@ -257,12 +259,25 @@ export default async function CategoryPage({
                 href={`/livestock/${o.slug}`}
                 className="group flex items-center gap-5 rounded-card border border-forest/12 bg-white p-4 shadow-lift transition-transform duration-300 hover:-translate-y-1"
               >
-                <Img
-                  id={placements.livestock.cards[categories.indexOf(o)]}
-                  ratio="1 / 1"
-                  sizes="100px"
-                  className="w-24 shrink-0 rounded-xl"
-                />
+                {o.cardImage ? (
+                  <Img
+                    id={o.cardImage}
+                    ratio="1 / 1"
+                    sizes="100px"
+                    imgClassName={o.cardFocal}
+                    className="w-24 shrink-0 rounded-xl"
+                  />
+                ) : (
+                  <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl bg-card">
+                    <img
+                      src={asset(o.icon)}
+                      alt=""
+                      width={120}
+                      height={60}
+                      className="h-9 w-auto"
+                    />
+                  </span>
+                )}
                 <span className="flex-1">
                   <span className="block font-display text-xl font-extrabold text-forest">
                     {o.name}

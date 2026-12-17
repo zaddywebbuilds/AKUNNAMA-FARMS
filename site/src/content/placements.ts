@@ -25,6 +25,11 @@ export const placements = {
     bulk: "cattle-31",
     galleryPreview: ["cattle-30", "goat-02", "market-05", "founder-03", "pig-04", "cattle-15"],
     finalCta: "herd-01",
+    story: "market-06",
+    affordability: "market-07",
+    delivery: "market-08",
+    reservation: "pig-11",
+    farmVisit: "pig-12",
   },
   about: {
     hero: "team-03",
@@ -50,7 +55,7 @@ export const placements = {
     hero: "goat-03",
     intro: "goat-04",
     gallery: ["goat-07", "goat-09", "goat-10", "goat-12", "goat-14", "goat-15"],
-    // No goat video was supplied by the farm — see docs/OPEN-QUESTIONS.md
+    // No goat video was supplied by the farm. See docs/OPEN-QUESTIONS.md
     videos: [] as string[],
   },
   pigs: {
@@ -64,6 +69,27 @@ export const placements = {
     cattle: ["cattle-11", "cattle-14", "cattle-16"],
     goats: ["goat-16", "goat-17"],
     pigs: ["pig-10"],
+    rams: ["market-09"],
+  },
+  rams: {
+    hero: "cattle-24",
+    intro: "market-03",
+  },
+  freshMeat: {
+    hero: "market-02",
+    supporting: "cattle-08",
+  },
+  delivery: {
+    hero: "team-05",
+    supporting: "market-04",
+  },
+  reservations: {
+    hero: "cattle-17",
+  },
+  farmVisits: {
+    hero: "cattle-18",
+    supporting: ["team-04", "team-06"],
+    video: "farm-water-supply",
   },
   bulk: {
     hero: "cattle-21",
@@ -101,6 +127,6 @@ export const usedMedia: string[] = collect(placements);
 const duplicates = usedMedia.filter((id, i) => usedMedia.indexOf(id) !== i);
 if (duplicates.length > 0) {
   throw new Error(
-    `Media usage conflict — these assets are placed more than once: ${[...new Set(duplicates)].join(", ")}`,
+    `Media usage conflict. These assets are placed more than once: ${[...new Set(duplicates)].join(", ")}`,
   );
 }

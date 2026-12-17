@@ -5,7 +5,7 @@ import { Curve } from "./Section";
 
 /**
  * Inner-page hero. The photograph is always presented clearly beside the
- * copy — never faded behind text — so the farm's own imagery stays sharp.
+ * copy, never faded behind text, so the farm's own imagery stays sharp.
  */
 export function PageHero({
   eyebrow,

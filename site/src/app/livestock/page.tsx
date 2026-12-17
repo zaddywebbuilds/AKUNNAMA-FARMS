@@ -89,7 +89,7 @@ export default function LivestockPage() {
                 <WhatsAppIcon />
                 Describe what you need
               </Button>
-              <Button href="/bulk-supply" variant="outline">
+              <Button href="/bulk-orders" variant="outline">
                 Bulk orders
                 <ArrowRight />
               </Button>

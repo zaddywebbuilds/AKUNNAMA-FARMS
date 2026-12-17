@@ -24,8 +24,11 @@ const listings: Listing[] = [
     imageId: placements.marketplace.cattle[0],
     category: "Cattle",
     slug: "cattle",
-    title: "White Fulani-type cow",
-    note: "The light-coated cattle that make up most of our herd. Sizes vary — tell us what you need and we will match it.",
+    title: "Fulani White cow",
+    breed: "Fulani White",
+    size: "Young or mature",
+    status: "Available",
+    note: "The light coated cattle that make up our herd. Tell us the size you need and we will match it.",
   },
   {
     id: "AKF-C02",
@@ -33,7 +36,9 @@ const listings: Listing[] = [
     category: "Cattle",
     slug: "cattle",
     title: "Cow for a ceremony",
-    note: "For burials, weddings and village ceremonies. Give us the date and the guest numbers and we will advise on size.",
+    breed: "Fulani White",
+    status: "Available",
+    note: "For weddings, funerals and traditional ceremonies. Give us the date and the guest numbers and we will advise on size.",
   },
   {
     id: "AKF-C03",
@@ -41,14 +46,19 @@ const listings: Listing[] = [
     category: "Cattle",
     slug: "cattle",
     title: "Cattle in quantity",
-    note: "For traders, butchers and businesses buying more than one head. Send your numbers for a quotation.",
+    breed: "Fulani White",
+    status: "Available",
+    note: "For traders, butchers and businesses buying more than one head. Send your numbers for bulk pricing.",
   },
   {
     id: "AKF-G01",
     imageId: placements.marketplace.goats[0],
     category: "Goats",
     slug: "goats",
-    title: "Goat for home or ceremony",
+    title: "Hausa goat (Dankasa)",
+    breed: "Hausa (Dankasa)",
+    size: "Young or mature",
+    status: "Available",
     note: "Our penned goats, sold singly or several at a time. Say what size you have in mind.",
   },
   {
@@ -56,7 +66,9 @@ const listings: Listing[] = [
     imageId: placements.marketplace.goats[1],
     category: "Goats",
     slug: "goats",
-    title: "Goats and rams in quantity",
+    title: "Goats in quantity",
+    breed: "Hausa (Dankasa)",
+    status: "Available",
     note: "For resale, festive buying and events. Ask us what is in the pens this week.",
   },
   {
@@ -65,7 +77,18 @@ const listings: Listing[] = [
     category: "Pigs",
     slug: "pigs",
     title: "Pigs from our pens",
-    note: "Raised in our own pens, where the sows farrow and litters are reared. Tell us the weight you are after.",
+    size: "Young or mature",
+    status: "Available",
+    note: "Raised in our own pens, where the sows farrow and litters are reared. Tell us the size you are after.",
+  },
+  {
+    id: "AKF-R01",
+    imageId: placements.marketplace.rams[0],
+    category: "Rams & Sheep",
+    slug: "rams-and-sheep",
+    title: "Ram or sheep, sourced to order",
+    status: "Available on Preorder",
+    note: "Not kept as standing stock. Tell us your date and the size you want, and we source it for you.",
   },
 ];
 
@@ -133,7 +156,7 @@ export default function MarketplacePage() {
                 </div>
               </div>
             ))}
-            <Button href="/bulk-supply" variant="outline" className="mt-2">
+            <Button href="/bulk-orders" variant="outline" className="mt-2">
               Buying in bulk instead?
               <ArrowRight />
             </Button>

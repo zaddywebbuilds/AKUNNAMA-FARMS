@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: "/assets/brand/flyer-900.webp",
         width: 900,
         height: 900,
-        alt: "Akunnama Farms — quality livestock, greater value",
+        alt: "Akunnama Farms, quality livestock, greater value",
       },
     ],
   },

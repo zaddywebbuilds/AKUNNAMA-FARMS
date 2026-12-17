@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Akunnama Farms handles the information you send through this website.",
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy-policy" },
   robots: { index: true, follow: true },
 };
 
 export default function PrivacyPage() {
   return (
     <>
-      <Breadcrumbs items={[{ name: "Privacy Policy", href: "/privacy" }]} />
+      <Breadcrumbs items={[{ name: "Privacy Policy", href: "/privacy-policy" }]} />
       <Section tone="ivory" className="py-12 md:py-10">
         <div className="wrap max-w-3xl">
           <h1 className="h-section text-forest">Privacy Policy</h1>
@@ -57,8 +57,8 @@ export default function PrivacyPage() {
                 What we do with what you send
               </h2>
               <p className="mt-3">
-                We use the details in your message — your name, phone number and
-                what you are looking for — to answer your enquiry and, if you go
+                We use the details in your message, meaning your name, phone number and
+                what you are looking for, to answer your enquiry and, if you go
                 ahead, to arrange your order. We do not sell your details and we
                 do not pass them to anyone who is not involved in supplying your
                 order.

@@ -1,4 +1,4 @@
-import { contact, location, services, site } from "@/config/site";
+import { contact, deliveryAreas, founder, location, services, site } from "@/config/site";
 
 /**
  * Structured data describing the real business only.
@@ -13,6 +13,8 @@ export function OrganizationSchema() {
     "@id": `${site.url}/#business`,
     name: site.name,
     slogan: site.tagline,
+    foundingDate: "2025-07",
+    founder: { "@type": "Person", name: founder.name },
     description: site.description,
     url: site.url,
     image: `${site.url}/assets/brand/logo-1080.webp`,
@@ -24,8 +26,9 @@ export function OrganizationSchema() {
       addressRegion: location.state,
       addressCountry: "NG",
     },
-    areaServed: { "@type": "State", name: location.state },
-    knowsAbout: ["Cattle", "Goats", "Pigs", "Livestock supply"],
+    areaServed: deliveryAreas.map((a) => ({ "@type": "Place", name: a.name })),
+    openingHours: "Mo-Su 00:00-23:59",
+    knowsAbout: ["Cattle", "Goats", "Pigs", "Rams", "Sheep", "Fresh meat", "Livestock supply"],
     makesOffer: services.map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.title, description: s.detail },

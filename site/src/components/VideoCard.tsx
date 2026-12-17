@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { video, videoContext } from "@/content/media";
 import { asset } from "@/lib/asset";
+import { mediaEnquiry } from "@/lib/enquiry";
+import { WhatsAppIcon } from "./Button";
 
 /**
  * Documentary-style video card. The poster image loads first and the video
@@ -14,11 +16,16 @@ export function VideoCard({
   caption,
   className = "",
   ratio = "9 / 16",
+  enquire = true,
+  heading,
 }: {
   id: string;
   caption?: string;
   className?: string;
   ratio?: string;
+  /** Shows a WhatsApp button that names this clip. */
+  enquire?: boolean;
+  heading?: string;
 }) {
   const v = video(id);
   const ref = useRef<HTMLVideoElement>(null);
@@ -82,6 +89,24 @@ export function VideoCard({
         <figcaption className="mt-3 text-[0.88rem] leading-relaxed text-deep/65">
           {caption}
         </figcaption>
+      ) : null}
+
+      {enquire ? (
+        <a
+          href={mediaEnquiry({
+            heading: heading ?? "animal",
+            caption: caption ?? v.alt,
+            reference: v.id,
+            fileUrl: v.poster,
+            kind: "video",
+          })}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-forest/15 px-4 py-2 font-display text-[0.82rem] font-bold text-forest transition-colors hover:border-[#1f8f4e] hover:text-[#1f8f4e]"
+        >
+          <WhatsAppIcon className="text-[#1f8f4e]" />
+          Ask about this
+        </a>
       ) : null}
     </figure>
   );

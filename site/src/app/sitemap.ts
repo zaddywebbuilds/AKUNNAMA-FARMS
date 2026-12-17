@@ -12,11 +12,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/livestock", priority: 0.9 },
     ...categories.map((c) => ({ path: `/livestock/${c.slug}`, priority: 0.9 })),
     { path: "/marketplace", priority: 0.9 },
-    { path: "/bulk-supply", priority: 0.8 },
+    { path: "/fresh-meat", priority: 0.8 },
+    { path: "/bulk-orders", priority: 0.8 },
+    { path: "/delivery", priority: 0.8 },
+    { path: "/reservations", priority: 0.7 },
+    { path: "/farm-visits", priority: 0.7 },
     { path: "/farm-life", priority: 0.6 },
     { path: "/gallery", priority: 0.6 },
     { path: "/contact", priority: 0.8 },
-    { path: "/privacy", priority: 0.2 },
+    { path: "/privacy-policy", priority: 0.2 },
   ];
   return routes.map((r) => ({
     url: `${site.url}${r.path}`,

@@ -9,13 +9,24 @@ import { contact } from "@/config/site";
 export type Listing = {
   id: string;
   imageId: string;
-  category: "Cattle" | "Goats" | "Pigs";
-  slug: "cattle" | "goats" | "pigs";
+  category: "Cattle" | "Goats" | "Pigs" | "Rams & Sheep";
+  slug: "cattle" | "goats" | "pigs" | "rams-and-sheep";
   title: string;
   note: string;
+  /** Only shown when the owner has confirmed it. */
+  breed?: string;
+  size?: string;
+  status: "Available" | "Available on Preorder" | "Reserved" | "Sold";
 };
 
-const FILTERS = ["All", "Cattle", "Goats", "Pigs"] as const;
+const FILTERS = ["All", "Cattle", "Goats", "Pigs", "Rams & Sheep"] as const;
+
+const statusStyles: Record<Listing["status"], string> = {
+  Available: "bg-[#1f8f4e] text-white",
+  "Available on Preorder": "bg-gold text-deep",
+  Reserved: "bg-bark text-ivory",
+  Sold: "bg-deep/70 text-ivory",
+};
 
 /**
  * Enquiry-driven marketplace.
@@ -71,6 +82,11 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
               <span className="absolute left-4 top-4 rounded-full bg-forest/92 px-3.5 py-1.5 font-display text-[0.75rem] font-bold uppercase tracking-wider text-gold">
                 {l.category}
               </span>
+              <span
+                className={`absolute right-4 top-4 rounded-full px-3 py-1.5 font-display text-[0.72rem] font-bold ${statusStyles[l.status]}`}
+              >
+                {l.status}
+              </span>
             </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="font-display text-[1.15rem] font-bold text-forest">
@@ -81,20 +97,32 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
               </p>
 
               <dl className="mt-5 space-y-2 border-t border-forest/10 pt-4 text-[0.85rem]">
+                {l.breed ? (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-deep/55">Breed</dt>
+                    <dd className="font-semibold text-forest">{l.breed}</dd>
+                  </div>
+                ) : null}
+                {l.size ? (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-deep/55">Size</dt>
+                    <dd className="font-semibold text-forest">{l.size}</dd>
+                  </div>
+                ) : null}
                 <div className="flex justify-between gap-4">
                   <dt className="text-deep/55">Price</dt>
-                  <dd className="font-semibold text-forest">On enquiry</dd>
+                  <dd className="font-semibold text-forest">Based on size</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-deep/55">Availability</dt>
-                  <dd className="font-semibold text-forest">Ask the farm</dd>
+                  <dd className="font-semibold text-forest">{l.status}</dd>
                 </div>
               </dl>
 
               <div className="mt-6 flex flex-col gap-2.5">
                 <a
                   href={`https://wa.me/${contact.whatsapp.e164}?text=${encodeURIComponent(
-                    `Hello Akunnama Farms, I saw "${l.title}" (reference ${l.id}) on your website. Please tell me what you have available and the price.`,
+                    `Hello Akunnama Farms, I saw livestock listing ${l.id} (${l.title}) on your website. Please confirm its current availability, price and purchase arrangements.`,
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

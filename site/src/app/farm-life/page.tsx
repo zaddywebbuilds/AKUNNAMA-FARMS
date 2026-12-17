@@ -10,7 +10,7 @@ import { location, waLink } from "@/config/site";
 export const metadata: Metadata = {
   title: "Farm Life | Inside Akunnama Farms, Abia State",
   description:
-    "Inside Akunnama Farms in Umuajuju Village, Abia State — feeding, pens, water, handling and loading, filmed and photographed on the farm.",
+    "Inside Akunnama Farms in Umuajuju Village, Abia State: feeding, pens, water, handling and loading, filmed and photographed on the farm.",
   alternates: { canonical: "/farm-life" },
 };
 
@@ -21,7 +21,7 @@ export default function FarmLifePage() {
       <PageHero
         eyebrow="Farm life"
         title="Inside the Farm You Are Buying From"
-        lede={`The yard, the pens and the people at ${location.village}. This is the evidence behind every animal we sell — our own footage, nothing borrowed.`}
+        lede={`The yard, the pens and the people at ${location.village}. This is the evidence behind every animal we sell. Our own footage, nothing borrowed.`}
         imageId={p.hero}
         crumbs={[{ name: "Farm Life", href: "/farm-life" }]}
         actions={
@@ -54,7 +54,7 @@ export default function FarmLifePage() {
           <p className="mt-6 max-w-3xl text-[0.9rem] leading-relaxed text-deep/60">
             The last two clips are filmed at the livestock market, not at our
             farm. Alongside the stock we keep ourselves, we select cattle at
-            market on behalf of buyers — so you know exactly where each animal
+            market on behalf of buyers, so you know exactly where each animal
             you are offered has come from.
           </p>
         </div>

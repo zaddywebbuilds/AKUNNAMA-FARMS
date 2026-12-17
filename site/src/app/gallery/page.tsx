@@ -6,11 +6,12 @@ import { Button, WhatsAppIcon } from "@/components/Button";
 import { allImages, allVideos } from "@/content/media";
 import { placements, usedMedia } from "@/content/placements";
 import { waLink } from "@/config/site";
+import { mediaEnquiry } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
   title: "Gallery | Photographs & Video from Akunnama Farms",
   description:
-    "Photographs and video from Akunnama Farms in Abia State — cattle, goats, pigs, the farm and the people who run it. All original media from the farm.",
+    "Photographs and video from Akunnama Farms in Abia State: cattle, goats, pigs, the farm and the people who run it. All original media from the farm.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -24,6 +25,13 @@ const imageFilter: Record<string, string> = {
   herd: "farm",
   brand: "people",
 };
+
+function headingFor(category: string) {
+  if (category === "cattle" || category === "market" || category === "herd") return "cow";
+  if (category === "goats") return "goat";
+  if (category === "pigs") return "pig";
+  return "animal";
+}
 
 function videoFilter(v: { id: string; context: string }) {
   if (v.id.includes("pig")) return "pigs";
@@ -51,6 +59,12 @@ export default function GalleryPage() {
       filter: imageFilter[m.category] ?? "farm",
       w: m.w,
       h: m.h,
+      enquireHref: mediaEnquiry({
+        heading: headingFor(m.category),
+        caption: m.alt,
+        reference: m.id,
+        fileUrl: m.src,
+      }),
     }));
 
   const videos: GalleryItem[] = allVideos()
@@ -65,6 +79,13 @@ export default function GalleryPage() {
       filter: videoFilter(v),
       w: v.w,
       h: v.h,
+      enquireHref: mediaEnquiry({
+        heading: v.id.includes("pig") ? "pig" : "animal",
+        caption: v.alt,
+        reference: v.id,
+        fileUrl: v.poster,
+        kind: "video",
+      }),
     }));
 
   // Interleave so the grid does not open with a block of one subject

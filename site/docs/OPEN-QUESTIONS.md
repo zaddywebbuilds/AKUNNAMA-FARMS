@@ -1,68 +1,65 @@
-# Information needed from the owner before launch
+# Information still needed before launch
 
-The website is deliberately built so that nothing is invented. Where a fact had not been
-confirmed, the site either stays silent or tells the visitor to ask. This is the list of
-what to confirm, and exactly what changes once you have the answer.
+Most of the business is now confirmed and published. This is what is still
+outstanding, and exactly what changes once you have the answer.
 
-## 1. Must be answered before launch
+Nothing on the website is invented. Where a fact is missing, the page either
+stays silent or tells the visitor to ask.
+
+## 1. Needed before launch
 
 | # | Question | Why it matters | What to change |
 |---|---|---|---|
-| 1 | **The owner's full name.** The flyer says "CEO" but gives no name. | The founder section currently says "its Chief Executive Officer" rather than naming her, which is weaker than it should be. | `src/config/site.ts` → `founder.name`, then use it in the About and homepage founder sections. |
-| 2 | **Business hours.** | Buyers want to know when they can call, and local-business SEO uses it. | `src/config/site.ts` → `contact.hours`. |
-| 3 | **Email address**, if the business has one. | Currently no email is published anywhere. | `src/config/site.ts` → `contact.email`. |
-| 4 | **Exact farm address or map location.** | The site names the village and LGA but publishes no map, because no coordinates were confirmed. | `src/config/site.ts` → `location`, then add a map embed to the contact page. |
-| 5 | **Social media profiles** (Facebook, Instagram, TikTok). | None are linked today. | `src/config/site.ts` → `contact.social`. |
-| 6 | **Website domain.** | `site.url` is set to `https://akunnamafarms.com` as a placeholder. Canonical URLs, the sitemap and Open Graph tags all depend on it. | `src/config/site.ts` → `site.url`. |
+| 1 | **Official phone and WhatsApp numbers.** The site currently uses the two numbers printed on the farm's own promotional flyer: WhatsApp 0916 946 7048 and phone 0813 897 4395. Confirm these are the right ones. | Every button on the website dials or messages these numbers. If they are wrong, every enquiry is lost. | `src/config/site.ts` → `contact` |
+| 2 | **Email address**, if the business has one. | No email is published anywhere today. | `src/config/site.ts` → `contact.email` |
+| 3 | **Social media profiles** (Facebook, Instagram, TikTok). | None are linked. | `src/config/site.ts` → `contact.social` |
+| 4 | **The website domain.** `site.url` falls back to `https://akunnamafarms.com`. | Canonical URLs, the sitemap, social previews and the picture links inside WhatsApp enquiries all use it. | `src/config/site.ts` → `site.url` |
+| 5 | **Exact farm location for a map.** We publish the village, LGA and the Nkwo Okpa Market landmark, but no map, because no coordinates were confirmed. | Buyers travelling to the farm need it, and it helps local search. | `src/config/site.ts` → `location`, then add a map to the contact page |
+| 6 | **CAC registration number.** The owner states the business is registered. | Registration is a real trust signal, but we do not publish a number we cannot quote. | `src/config/site.ts` → `site.registration` |
 
-## 2. Claims the site currently softens
-
-Each of these is written as "ask us" rather than a promise. Confirm the policy and the
-wording can become a firm, selling commitment.
+## 2. Wording we deliberately softened
 
 | # | Question | Where it appears |
 |---|---|---|
-| 7 | **Can buyers visit the farm to inspect animals before paying?** The site says "ask us what can be arranged". | Farm Life, Contact, FAQs, cattle FAQs |
-| 8 | **How far do you deliver, and what does it cost?** The flyer advertises home delivery, so the site says delivery is offered but that coverage and cost are confirmed per order. | FAQs, Bulk Supply, homepage |
-| 9 | **What payment methods do you accept, and do you take a deposit to hold an animal?** | FAQs, How-to-buy section, Contact |
-| 10 | **Can an animal be reserved for a future date, and on what terms?** | FAQs |
-| 11 | **Do you supply regularly to restaurants, hotels or butchers today?** The site says this is agreed case by case. | Bulk Supply |
-| 12 | **What does "investment opportunities" on your flyer mean in practice?** It is listed as a service and links to the contact page, with no detail, because none was given. | Footer, services strip, contact form |
+| 7 | **Does "24 hours, Monday to Sunday" mean she answers calls through the night, or that messages are received at any time?** The site says "enquiries 24 hours", which covers both. | Contact page, footer, FAQs |
+| 8 | **Pig breeds.** None are stated, because none were confirmed. | Pigs page, marketplace |
+| 9 | **"Verona doctors".** We believe this means veterinary doctors, but we did not publish it. Once confirmed, we can add a proper animal health section. | Would go on About and Farm Life |
+| 10 | **What "organic" means here in practice.** The site says the animals graze and that feeding follows what suits them. It does **not** claim certified organic, hormone free, antibiotic free or disease free, which all need evidence. | About, Farm Life |
+| 11 | **Reservation deposit, cancellation and refund terms.** The site says animals are held against an agreed deposit, confirmed directly. No amounts, deadlines or refund rules are stated. | Reservations page, FAQs |
+| 12 | **Spelling and classification of the goat breed.** We publish "Hausa goats (Dankasa)", using your own wording. | Goats page, marketplace, FAQs |
 
-## 3. Things the site does not publish at all
+## 3. Not published at all, on purpose
 
 | # | Item | Reason |
 |---|---|---|
-| 13 | **Prices.** | None were supplied. The site explains that prices are quoted per animal, which is honest and avoids going stale. If you want price ranges published, supply them. |
-| 14 | **Stock counts and individual animal listings.** | No inventory data was supplied. The marketplace shows category-level cards instead of invented listings, with no fake stock numbers or countdowns. |
-| 15 | **Customer testimonials.** | None supplied. The testimonial section is written but intentionally left out of the build until real, verified reviews exist. Do not publish invented ones. |
-| 16 | **Breeds, ages and weights.** | Not confirmed. The cattle are described as "White Fulani-type", which matches what is visible in the photographs; confirm before stating it as fact. |
-| 17 | **Years in business, herd size, customers served.** | No figures were supplied, so no statistics appear anywhere on the site. |
+| 13 | **Investment opportunities.** | You mentioned contributions with percentage payouts after one month or eight weeks. Publishing returns like that is financial promotion, and it needs written terms, risk disclosure and a compliance review first. The feature flag `features.investmentPage` in `src/config/site.ts` is set to `false` and no page exists. Before switching it on, we need the investment structure, eligibility, contractual terms, risks, withdrawal conditions and the regulatory position in writing. |
+| 14 | **Prices.** | Pricing is based on the size of the animal, so the site says exactly that and routes buyers to an enquiry. A published price list would be wrong within weeks. |
+| 15 | **Stock counts and individual animal listings.** | No live inventory was supplied. The marketplace shows category listings with honest availability labels rather than invented animals. |
+| 16 | **Customer testimonials.** | None supplied yet. The section is written but kept out of the build. `features.testimonials` is `false`. Send real ones and it goes live. |
+| 17 | **Bank account details.** | Never published on a website. The contact page warns buyers to confirm payment details with the farm directly and to be wary of anyone messaging from a different number. |
 
-## 4. Media gaps
+## 4. Media still missing
 
 | # | Missing media | Effect |
 |---|---|---|
-| 18 | **Ram / sheep photographs.** | Your flyer advertises ram sales and the site says so in words, but there is not a single ram image to show. This is the biggest gap. |
-| 18b | **Goat video.** There are 17 goat photographs but no goat footage, so the goats page has no video section while cattle and pigs do. |
-| 19 | **Meat supply and home delivery photographs.** | Two advertised services with no visual evidence, while cattle have more than fifty images. |
-| 20 | **Farm entrance, signage or buildings.** | Nothing establishes the premises, which would strengthen trust. |
-| 21 | **A clean side-on pig photograph.** | All pig footage is shot from above the pen wall. |
-| 22 | **Photographs of completed sales or deliveries** (with the customer's permission). | Would be the strongest trust evidence on the site. |
+| 18 | **Ram and sheep photographs.** | The rams and sheep page has no picture of a ram. It says so plainly rather than showing a goat and hoping nobody notices. This is the biggest remaining gap. |
+| 19 | **Goat video.** | 17 goat photographs, no goat footage, so the goats page has no video while cattle and pigs do. |
+| 20 | **Fresh meat photographs.** | Meat supply is a confirmed service with no image of its own. |
+| 21 | **Farm entrance, signage or buildings.** | Nothing establishes the premises for a first-time visitor. |
+| 22 | **Photographs of completed sales or deliveries**, with the customer's permission. | Would be the strongest trust evidence on the site. |
 
 ## 5. A note on the hero image
 
 The livestock composition in the homepage hero is illustrated artwork from the
-approved design, not a photograph of this farm's animals. The client asked for it
-to be kept, and it is the only illustrated image on the site. It is used purely as
-a banner: it is never captioned or presented as a picture of the farm, and no claim
-about the farm's facilities or stock rests on it. If you would prefer a real
-photograph there instead, it is a one-line change in `src/components/Hero.tsx`.
+approved design, not a photograph of this farm's animals. You asked for it to
+be kept, and it is the only illustrated image on the site. It is used purely as
+a banner: it is never captioned or presented as a picture of the farm, and no
+claim about facilities or stock rests on it.
 
 ## 6. A note on the market photographs
 
-Roughly twenty supplied photographs are of cattle at a large livestock market, not at the
-farm. They are used on the site as **sourcing and trading** imagery and are never described
-as the farm's own premises. The cattle page states that animals are "photographed at our own
-farm or selected by us at market". Please confirm that is an accurate description of how the
-business works.
+Roughly twenty photographs and 38 clips are of cattle at livestock markets, not
+at the farm. They are used as sourcing and trading imagery, never described as
+the farm's own premises, and each clip says where it was filmed. Given that
+buying well in the north is central to the business story, this material is an
+asset rather than a problem.

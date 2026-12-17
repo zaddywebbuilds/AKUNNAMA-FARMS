@@ -16,7 +16,7 @@ export const contact = {
 ```
 
 - `display` is what visitors read.
-- `e164` is the international form with no `+` or spaces — this is what WhatsApp and
+- `e164` is the international form with no `+` or spaces. This is what WhatsApp and
   click-to-call links use. A Nigerian number starting `0803…` becomes `234803…`.
 
 Change it once here and it updates in the header, footer, contact page, every WhatsApp
@@ -42,7 +42,7 @@ reference code, a photograph ID, a category and a short note.
 
 **When real prices and stock exist**, add them to each listing and show them in
 `src/components/Marketplace.tsx`, where the card currently reads "On enquiry". Do not
-publish a price that is not current — an out-of-date price costs more trust than no price.
+publish a price that is not current. An out-of-date price costs more trust than no price.
 
 ## 5. Add new photographs or videos
 
@@ -56,7 +56,7 @@ untouched in `_source/`.
    ```bash
    python site/scripts/build-assets.py
    ```
-3. Add an alt text for it in `src/content/media.ts` — this is what screen readers and
+3. Add an alt text for it in `src/content/media.ts`. This is what screen readers and
    Google read, so describe what is actually in the picture.
 4. If it should appear in a specific section, add its ID to `src/content/placements.ts`.
    If you do not, it automatically appears in the gallery.

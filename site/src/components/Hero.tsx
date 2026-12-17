@@ -7,7 +7,7 @@ import { location, waLink } from "@/config/site";
  *
  * The livestock composition is the artwork supplied with that design: the
  * cattle, goat and pig on the landscaped grass platform. It is the only
- * illustrated image on the website — every other photograph and video is the
+ * illustrated image on the website. Every other photograph and video is the
  * farm's own.
  */
 export function Hero() {

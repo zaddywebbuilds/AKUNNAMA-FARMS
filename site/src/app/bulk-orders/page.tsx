@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Bulk Livestock Supply in Abia State | Events & Businesses",
   description:
     "Bulk livestock supply from Akunnama Farms in Abia State for ceremonies, restaurants, hotels, butchers and traders. Request a quotation for cattle, goats or pigs.",
-  alternates: { canonical: "/bulk-supply" },
+  alternates: { canonical: "/bulk-orders" },
 };
 
 export default function BulkSupplyPage() {
@@ -29,7 +29,7 @@ export default function BulkSupplyPage() {
         lede="Ceremonies, restaurants, hotels, butchers, meat retailers and traders. Tell us the quantity, the size and the date, and we will quote you."
         imageId={p.hero}
         focal="object-[55%_40%]"
-        crumbs={[{ name: "Bulk Supply", href: "/bulk-supply" }]}
+        crumbs={[{ name: "Bulk Supply", href: "/bulk-orders" }]}
         actions={
           <>
             <Button href="#quotation" variant="primary">
@@ -99,7 +99,7 @@ export default function BulkSupplyPage() {
             <SectionHead
               eyebrow="Getting them to you"
               title="Collection and Delivery"
-              lede="Live animals are loaded and moved from the farm; meat portions are delivered. What that costs, and how far we can reach, depends on where you are — so we confirm it with you before anything is agreed."
+              lede="Live animals are loaded and moved from the farm; meat portions are delivered. What that costs, and how far we can reach, depends on where you are, so we confirm it with you before anything is agreed."
             />
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <Img
@@ -213,7 +213,7 @@ export default function BulkSupplyPage() {
 
       <Section tone="ivory" className="py-12 md:py-10">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionHead eyebrow="Questions" title="Bulk Orders — Your Questions" />
+          <SectionHead eyebrow="Questions" title="Bulk Orders, Answered" />
           <Faq items={bulkFaqs} />
         </div>
       </Section>

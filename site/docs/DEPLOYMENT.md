@@ -12,7 +12,7 @@ export const site = { url: "https://your-domain.com", ... }
 That value is used for canonical URLs, the sitemap and social sharing previews, so
 getting it right matters for SEO.
 
-## Option A — GitHub Pages (already set up)
+## Option A: GitHub Pages (already set up)
 
 The workflow at `.github/workflows/deploy.yml` builds and deploys on every push
 to `main`. **One manual step is needed once:** in the repository settings, set
@@ -70,20 +70,20 @@ jobs:
 
 Raw `<img>` and `<video>` tags are not rewritten by Next.js, so the site reads
 `NEXT_PUBLIC_BASE_PATH` through `src/lib/asset.ts` and prefixes every media URL
-itself. Set that variable and everything — pages, images, video, posters and the
-sitemap — lines up. Leave it unset for a custom domain or a root deployment.
+itself. Set that variable and everything lines up: pages, images, video, posters and the
+sitemap. Leave it unset for a custom domain or a root deployment.
 
-## Option B — Netlify or Cloudflare Pages
+## Option B: Netlify or Cloudflare Pages
 
 - Build command: `npm run build`
 - Publish directory: `out`
 
-## Option C — Vercel
+## Option C: Vercel
 
 Import the repository; Vercel detects Next.js automatically. The static export works
 unchanged.
 
-## Option D — Any shared host or cPanel
+## Option D: Any shared host or cPanel
 
 Run `npm run build` locally and upload the contents of `out/` to the web root. No Node.js
 is needed on the server.
@@ -93,7 +93,7 @@ is needed on the server.
 1. Open the live site and check the WhatsApp button opens a chat with the right number.
 2. Submit the bulk quotation form and confirm the message arrives readable.
 3. Submit `https://your-domain.com/sitemap.xml` in Google Search Console.
-4. Create or claim the Google Business Profile for the farm and link the website — for a
+4. Create or claim the Google Business Profile for the farm and link the website. For a
    local livestock business this usually drives more enquiries than anything else on the
    page.
 

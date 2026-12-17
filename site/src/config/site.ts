@@ -2,10 +2,9 @@
  * Single source of truth for business information.
  * Update this file to change contact details across the entire website.
  *
- * NOTE: every value marked `confirmed: true` below is taken from material
- * supplied by Akunnama Farms (the business's own promotional flyer and logo).
- * Values marked `confirmed: false` are placeholders that must be approved by
- * the owner before launch — see docs/OPEN-QUESTIONS.md.
+ * Everything here was confirmed by the owner, Alozie Akudo Clementina, except
+ * where a `confirmed: false` flag says otherwise. Anything still unconfirmed is
+ * listed in docs/OPEN-QUESTIONS.md and is never invented on the page.
  */
 
 export const site = {
@@ -13,15 +12,15 @@ export const site = {
   legalName: "Akunnama Farms",
   tagline: "Quality Livestock, Greater Value",
   strapline: "Your Trusted Livestock Plug",
-  /**
-   * Used for canonical URLs, the sitemap and Open Graph.
-   * Override at build time with NEXT_PUBLIC_SITE_URL; change the fallback here
-   * once the farm's real domain is confirmed.
-   */
+  positioning:
+    "Connecting northern livestock sources with buyers across southeastern Nigeria",
+  established: "July 2025",
+  /** The owner states the business is CAC registered. No number supplied yet. */
+  registration: { cacRegistered: true, number: "", numberConfirmed: false },
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akunnamafarms.com",
   locale: "en_NG",
   description:
-    "Buy cattle, goats and pigs direct from Akunnama Farms in Isiala Ngwa South, Abia State. Single animals, bulk orders, ceremonies and business supply.",
+    "Explore cattle, goats, pigs and fresh meat at Akunnama Farms in Abia State. Enquire about affordable livestock, bulk orders, reservations and regional delivery.",
 } as const;
 
 export const location = {
@@ -29,74 +28,96 @@ export const location = {
   lga: "Isiala Ngwa South",
   state: "Abia State",
   country: "Nigeria",
+  landmark: "Nkwo Okpa Market, Umuikea Junction",
   get short() {
     return `${this.village}, ${this.state}`;
   },
   get full() {
     return `${this.village}, ${this.lga}, ${this.state}, ${this.country}`;
   },
-  /** Not yet confirmed by the owner — no coordinates are published until then. */
-  mapsQuery: "Umuajuju, Isiala Ngwa South, Abia State, Nigeria",
+  /** No map coordinates confirmed yet, so no map is embedded. */
+  mapsQuery: "Nkwo Okpa Market, Umuikea Junction, Isiala Ngwa South, Abia State",
   coordinatesConfirmed: false,
 } as const;
 
-/** Phone numbers exactly as printed on the farm's own promotional flyer. */
+/** Numbers as printed on the farm's own promotional flyer. */
 export const contact = {
   whatsapp: { display: "0916 946 7048", e164: "2349169467048", confirmed: true },
   phone: { display: "0813 897 4395", e164: "2348138974395", confirmed: true },
-  /** No email address has been supplied yet. */
   email: { address: "", confirmed: false },
-  /** No social profiles have been supplied yet. */
   social: [] as { label: string; href: string }[],
-  /** Opening hours are not yet confirmed, so none are published. */
-  hours: { confirmed: false, text: "" },
+  hours: {
+    confirmed: true,
+    /** The owner reports enquiries are taken at any hour, every day. */
+    text: "Enquiries 24 hours, Monday to Sunday",
+    note: "Farm visits are arranged in advance.",
+  },
 } as const;
 
 export const founder = {
-  name: "",
-  nameConfirmed: false,
-  role: "Chief Executive Officer",
+  name: "Alozie Akudo Clementina",
+  nameConfirmed: true,
+  role: "Founder",
   roleConfirmed: true,
-  displayName: "the CEO of Akunnama Farms",
+  firstName: "Alozie",
 } as const;
 
-/** Services exactly as listed on the farm's own flyer. */
+/** How customers pay. No account details are published here, by design. */
+export const payment = {
+  method: "Bank transfer to the Akunnama Farms business account",
+  note: "Payment arrangements are confirmed directly with the farm. We never publish account details on this website. Always confirm them with us before sending money.",
+} as const;
+
+/** Delivery destinations confirmed by the owner. */
+export const deliveryAreas = [
+  { name: "Abia State", note: "Our home state" },
+  { name: "Imo State", note: "" },
+  { name: "Anambra State", note: "" },
+  { name: "Enugu State", note: "" },
+  { name: "Ebonyi State", note: "" },
+  { name: "Port Harcourt, Rivers State", note: "" },
+] as const;
+
+export const deliveryNote =
+  "Delivery is charged separately and depends on where you are. Tell us your destination and we will confirm the cost before you commit to anything.";
+
+/** Services confirmed by the owner and by the farm's own flyer. */
 export const services = [
   {
-    id: "cow-sales",
-    title: "Cow sales",
-    detail: "For individuals and businesses.",
-    href: "/livestock/cattle",
+    id: "livestock-sales",
+    title: "Livestock sales",
+    detail: "Cattle, goats and pigs, young or mature.",
+    href: "/livestock",
   },
   {
-    id: "ram-goat-sales",
-    title: "Ram & goat sales",
-    detail: "For consumption, ceremonies and resale.",
-    href: "/livestock/goats",
+    id: "fresh-meat",
+    title: "Fresh meat supply",
+    detail: "Live animals and fresh meat.",
+    href: "/fresh-meat",
   },
   {
-    id: "home-delivery",
-    title: "Home delivery",
-    detail: "Meat portions delivered to you.",
-    href: "/contact",
+    id: "bulk-orders",
+    title: "Bulk orders",
+    detail: "For businesses, ceremonies and celebrations.",
+    href: "/bulk-orders",
   },
   {
-    id: "meat-supply",
-    title: "Meat supply",
-    detail: "Fresh meat supply from the farm.",
-    href: "/bulk-supply",
+    id: "delivery",
+    title: "Regional delivery",
+    detail: "Across the Southeast and Port Harcourt.",
+    href: "/delivery",
   },
   {
-    id: "bulk-supply",
-    title: "Bulk supply",
-    detail: "For events and businesses.",
-    href: "/bulk-supply",
+    id: "reservations",
+    title: "Livestock reservations",
+    detail: "Reserve an animal for a future date.",
+    href: "/reservations",
   },
   {
-    id: "investment",
-    title: "Investment opportunities",
-    detail: "Talk to the farm about livestock investment.",
-    href: "/contact",
+    id: "farm-visits",
+    title: "Farm visits",
+    detail: "Come and inspect the animals yourself.",
+    href: "/farm-visits",
   },
 ] as const;
 
@@ -110,9 +131,21 @@ export const nav = [
       { label: "Cattle", href: "/livestock/cattle" },
       { label: "Goats", href: "/livestock/goats" },
       { label: "Pigs", href: "/livestock/pigs" },
+      { label: "Rams & Sheep", href: "/livestock/rams-and-sheep" },
     ],
   },
   { label: "Marketplace", href: "/marketplace" },
+  {
+    label: "Services",
+    href: "/fresh-meat",
+    children: [
+      { label: "Fresh Meat Supply", href: "/fresh-meat" },
+      { label: "Bulk Orders", href: "/bulk-orders" },
+      { label: "Livestock Reservations", href: "/reservations" },
+      { label: "Delivery", href: "/delivery" },
+      { label: "Farm Visits", href: "/farm-visits" },
+    ],
+  },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -126,14 +159,17 @@ export const whatsappMessages = {
   goats:
     "Hello Akunnama Farms, I would like to enquire about your available goats and prices.",
   pigs: "Hello Akunnama Farms, I am interested in purchasing pigs. Please share your available options.",
-  bulk: "Hello Akunnama Farms, I would like to request a quotation for a bulk livestock order.",
-  meat: "Hello Akunnama Farms, I would like to enquire about your meat supply and home delivery.",
+  rams: "Hello Akunnama Farms, I would like to preorder a ram or sheep. Please tell me what is possible and what you would need from me.",
+  bulk: "Hello Akunnama Farms, I would like to request bulk pricing for a large livestock order.",
+  meat: "Hello Akunnama Farms, I would like to enquire about your fresh meat supply.",
   visit:
-    "Hello Akunnama Farms, I would like to enquire about arranging a visit to your farm.",
+    "Hello Akunnama Farms, I would like to arrange a visit to your farm to see the available livestock.",
   price:
-    "Hello Akunnama Farms, please send me your current livestock prices and what is available now.",
-  investment:
-    "Hello Akunnama Farms, I would like to learn about your livestock investment opportunities.",
+    "Hello Akunnama Farms, please send me pictures of what you have available now, with prices.",
+  reserve:
+    "Hello Akunnama Farms, I would like to reserve livestock for a future date. Please tell me how the deposit works.",
+  delivery:
+    "Hello Akunnama Farms, I would like to know whether you can deliver livestock to my location, and what it would cost.",
 } as const;
 
 export type WhatsappKey = keyof typeof whatsappMessages;
@@ -148,3 +184,16 @@ export function waLink(message: WhatsappKey | (string & {})): string {
 }
 
 export const telLink = `tel:+${contact.phone.e164}`;
+
+/**
+ * Investment arrangements are NOT published.
+ *
+ * The owner mentioned contributions with percentage payouts after one month or
+ * eight weeks. Publishing returns like that would be financial promotion, and
+ * the terms, risks and compliance position have not been documented. The page
+ * stays switched off until that paperwork exists and has been reviewed.
+ */
+export const features = {
+  investmentPage: false,
+  testimonials: false,
+} as const;

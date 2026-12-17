@@ -48,7 +48,7 @@ export function Footer() {
           <ul className="mt-5 space-y-2.5">
             {[
               ...nav,
-              { label: "Bulk Supply", href: "/bulk-supply" },
+              { label: "Bulk Supply", href: "/bulk-orders" },
               { label: "Farm Life", href: "/farm-life" },
             ].map((item) => (
               <li key={item.href}>
@@ -62,7 +62,7 @@ export function Footer() {
             ))}
             <li>
               <Link
-                href="/privacy"
+                href="/privacy-policy"
                 className="text-[0.95rem] text-ivory/75 transition-colors hover:text-gold"
               >
                 Privacy Policy

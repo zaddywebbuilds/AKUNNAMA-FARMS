@@ -8,11 +8,34 @@ import { placements } from "@/content/placements";
 import { founder, location, site, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Our Farm | Livestock Farm in Isiala Ngwa South, Abia State",
+  title: "Our Farm & Story | Livestock Farm in Isiala Ngwa South, Abia State",
   description:
-    "Akunnama Farms is a livestock farm in Umuajuju Village, Isiala Ngwa South, Abia State, selling cattle, goats and pigs direct to buyers. Meet the farm and the people who run it.",
+    "Akunnama Farms was founded in July 2025 by Alozie Akudo Clementina to connect northern livestock sources with buyers across southeastern Nigeria.",
   alternates: { canonical: "/about" },
 };
+
+const values = [
+  [
+    "Affordability",
+    "Customers should have access to livestock that suits their requirements and their budget.",
+  ],
+  [
+    "Transparency",
+    "Discuss what you need, see the animals available and understand the pricing before you buy.",
+  ],
+  [
+    "Customer commitment",
+    "We work with individual and commercial buyers to understand what they actually need.",
+  ],
+  [
+    "Responsible farming",
+    "Appropriate feeding, daily care and sensible livestock management.",
+  ],
+  [
+    "Accessibility",
+    "Direct communication, farm visits, reservations and delivery arrangements.",
+  ],
+];
 
 export default function AboutPage() {
   const p = placements.about;
@@ -20,8 +43,8 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="Our farm"
-        title="The Farm Behind Every Animal We Sell"
-        lede={`Akunnama Farms is in ${location.full}. We keep cattle, goats and pigs, and we sell them direct to the people who buy them.`}
+        title="Born From an Opportunity to Bring People and Livestock Together"
+        lede={`Founded by ${founder.name} in ${site.established}, Akunnama Farms connects northern livestock sources with buyers across southeastern Nigeria.`}
         imageId={p.hero}
         crumbs={[{ name: "Our Farm", href: "/about" }]}
         actions={
@@ -30,33 +53,43 @@ export default function AboutPage() {
               See our livestock
               <ArrowRight />
             </Button>
-            <Button href={waLink("visit")} variant="outline" external>
-              <WhatsAppIcon className="text-[#1f8f4e]" />
-              Ask about visiting
+            <Button href="/farm-visits" variant="outline">
+              Visit the farm
             </Button>
           </>
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Section tone="soft" className="py-12 md:py-16">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
-            <SectionHead eyebrow="Our story" title="A Farm That Sells Direct" />
+            <SectionHead eyebrow="Our story" title="A Gap Worth Closing" />
             <div className="lede mt-6 space-y-5 text-deep/75">
               <p>
-                Most people buying livestock buy blind. They are sent a
-                photograph that may not be the animal, through someone who never
-                saw it, at a price with several hands in it.
+                Akunnama Farms began with a simple observation. Plenty of
+                buyers in southeastern Nigeria want good animals at a fair
+                price from a seller they can actually talk to. Reaching the
+                suppliers who have those animals is the hard part.
               </p>
               <p>
-                {site.name} works the other way round. The animals are here, on
-                our land in {location.village}. When you ask what we have, we
-                tell you what is actually standing in the pen, and we show it to
-                you.
+                {founder.name} saw that at first hand. Speaking Hausa fluently,
+                she could deal directly with northern livestock suppliers,
+                follow how the trade really works, and bring animals south
+                without a chain of middlemen taking a cut along the way.
               </p>
               <p>
-                That is the whole business: keep good animals, show them
-                honestly, price them fairly and get them to the buyer.
+                In {site.established} she established Akunnama Farms in{" "}
+                {location.full}.
+              </p>
+              <p>
+                Today the farm sells cattle, goats, pigs and fresh meat to
+                households, families, traders and businesses. From a single
+                animal to a bulk order for a major occasion, the aim is to make
+                buying livestock straightforward, accessible and affordable.
+              </p>
+              <p className="font-semibold text-forest">
+                Quality livestock, greater value, and a better buying
+                experience.
               </p>
             </div>
           </div>
@@ -70,8 +103,8 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+      <Section tone="ivory" className="py-12 md:py-16">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <Img
             id={p.founder}
             ratio="4 / 4.6"
@@ -81,27 +114,27 @@ export default function AboutPage() {
           />
           <div>
             <SectionHead
-              eyebrow="Leadership"
+              eyebrow="Founder"
               title="Meet the Woman Behind Akunnama Farms"
             />
             <div className="lede mt-6 space-y-5 text-deep/75">
               <p>
-                The farm is led by its {founder.role}, who built {site.name}{" "}
-                into a livestock business serving households, ceremonies,
-                traders and food businesses in {location.state}.
+                {founder.name} is the founder of Akunnama Farms. She is the
+                woman in the farm shirt in these photographs, standing with the
+                herd she keeps.
               </p>
               <p>
-                She is the woman in the farm shirt in these photographs,
-                standing with the herd she keeps. When buyers message this farm,
-                they reach her team directly.
+                Her advantage is language and relationships. Being able to
+                negotiate in Hausa with the people who supply cattle is not a
+                small thing in this trade. It is the difference between buying
+                well and being quoted a stranger&apos;s price.
               </p>
               <p>
-                It matters because livestock is a trust business. Knowing who is
-                behind the animal you are paying for changes the transaction
-                entirely.
+                When buyers message this farm, they reach her team directly,
+                not a call centre.
               </p>
             </div>
-            <div className="mt-8">
+            <div className="mt-7">
               <Button href="/contact" variant="primary">
                 Talk to the farm
                 <ArrowRight />
@@ -111,74 +144,65 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="forest" className="py-12 md:py-10">
-        <div className="wrap">
-          <SectionHead
-            tone="light"
-            eyebrow="What we stand for"
-            title="How We Work"
-            lede="Four commitments that shape how this farm deals with buyers."
-          />
-          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              [
-                "Show the real animal",
-                "You see photographs or video of the animal being offered to you, not a stand-in.",
-              ],
-              [
-                "One price, no layers",
-                "You buy from the farm that keeps the animal, so there is no chain of margins in between.",
-              ],
-              [
-                "Care for the stock",
-                "The animals are fed, watered and handled daily by the same people who sell them.",
-              ],
-              [
-                "Say what we can do",
-                "If we cannot meet a date, a size or a location, we tell you instead of promising it.",
-              ],
-            ].map(([t, d]) => (
-              <div
-                key={t}
-                className="reveal rounded-card border border-ivory/15 bg-ivory/5 p-6"
-              >
-                <h3 className="font-display text-[1.1rem] font-bold text-gold">
-                  {t}
-                </h3>
-                <p className="mt-2.5 text-[0.92rem] leading-relaxed text-ivory/75">
-                  {d}
-                </p>
-              </div>
-            ))}
+      <Section tone="forest" className="py-12 md:py-16">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <SectionHead
+              tone="light"
+              eyebrow="Mission"
+              title="What We Are Here to Do"
+            />
+            <p className="lede mt-5 text-ivory/80">
+              To make quality livestock accessible to individuals and
+              businesses through affordable pricing, dependable sourcing and a
+              buying experience built around the customer.
+            </p>
+            <h3 className="mt-8 font-display text-sm font-bold uppercase tracking-[0.16em] text-gold">
+              Vision
+            </h3>
+            <p className="mt-3 leading-relaxed text-ivory/75">
+              To become a trusted livestock sourcing and agricultural business
+              serving customers across southeastern Nigeria and beyond as we
+              grow.
+            </p>
+          </div>
+          <div>
+            <h2 className="eyebrow">What we value</h2>
+            <dl className="mt-5 space-y-5">
+              {values.map(([t, d]) => (
+                <div key={t} className="reveal border-l-2 border-gold/50 pl-5">
+                  <dt className="font-display text-[1.05rem] font-bold text-gold">
+                    {t}
+                  </dt>
+                  <dd className="mt-1.5 leading-relaxed text-ivory/75">{d}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </Section>
 
-      <Section tone="soft" className="py-12 md:py-10">
-        <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHead
-              eyebrow="Our people"
-              title="The Team on the Ground"
-              lede="Feeding, watering, handling, loading. The work behind every order is done by the people in these pictures."
-            />
-            <div className="mt-8">
-              <Img
-                id={p.team}
-                ratio="4 / 3"
-                rise
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="rounded-card shadow-float"
-              />
-            </div>
-          </div>
+      <Section tone="soft" className="py-12 md:py-16">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
               eyebrow="Animal care"
-              title="How the Animals Are Kept"
-              lede="Cattle are kept at the farm compound and grazed on the land around it. Goats are penned and browse the farm. Pigs are housed in concrete pens where the sows farrow and the litters are raised."
+              title="Care That Starts With How We Feed Our Livestock"
+              lede="Feeding and daily care are a large part of livestock management here. Our animals graze, and the feeding routines follow what suits the animals in our care."
             />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <p className="mt-5 leading-relaxed text-deep/70">
+              We have not claimed certified organic status, hormone-free meat or
+              guaranteed disease-free animals anywhere on this website, because
+              those are claims that need paperwork behind them. What we can
+              show you is the farm itself.
+            </p>
+            <div className="mt-7">
+              <Button href="/farm-life" variant="primary">
+                See life at the farm
+                <ArrowRight />
+              </Button>
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
               <Img
                 id={p.care}
                 ratio="4 / 3"
@@ -195,25 +219,49 @@ export default function AboutPage() {
               />
             </div>
           </div>
+          <div>
+            <SectionHead
+              eyebrow="Our people"
+              title="The Team on the Ground"
+              lede="Feeding, watering, handling, loading. The work behind every order is done by the people in these pictures."
+            />
+            <div className="mt-7">
+              <Img
+                id={p.team}
+                ratio="4 / 3"
+                rise
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="rounded-card shadow-float"
+              />
+            </div>
+            <div className="mt-6 max-w-xs">
+              <VideoCard
+                id={p.video}
+                caption="An ordinary day in the yard."
+                heading="animal"
+              />
+            </div>
+          </div>
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-[1fr_0.7fr] lg:gap-16">
-          <div>
-            <SectionHead
-              eyebrow="See for yourself"
-              title="A Day at the Farm"
-              lede="No narration and no staging — just the yard as it is on an ordinary day."
-            />
-            <div className="mt-8">
-              <Button href="/farm-life" variant="primary">
-                More farm footage
-                <ArrowRight />
-              </Button>
+      <Section tone="ivory" className="py-12 md:py-16">
+        <div className="wrap rounded-card bg-forest px-7 py-9 md:px-10">
+          <div className="flex flex-wrap items-center gap-6">
+            <div className="flex-1">
+              <h2 className="h-sub font-display text-ivory">
+                Ready to talk about what you need?
+              </h2>
+              <p className="mt-2.5 text-ivory/75">
+                Tell us the animal, the size and the date. We will take it from
+                there.
+              </p>
             </div>
+            <Button href={waLink("general")} variant="gold" external>
+              <WhatsAppIcon />
+              Message the farm
+            </Button>
           </div>
-          <VideoCard id={p.video} />
         </div>
       </Section>
     </>

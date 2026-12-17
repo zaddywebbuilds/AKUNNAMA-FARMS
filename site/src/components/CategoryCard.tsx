@@ -22,7 +22,7 @@ export function CategoryCard({
   name: string;
   copy: string;
   href: string;
-  imageId: string;
+  imageId?: string;
   icon: string;
   focal?: string;
   label?: string;
@@ -30,18 +30,20 @@ export function CategoryCard({
   return (
     <Link
       href={href}
-      aria-label={`${name} — ${copy}`}
-      className="group grid grid-cols-[1.18fr_1fr] overflow-hidden rounded-[1.5rem] border border-gold/45 bg-card shadow-lift transition-all duration-500 hover:-translate-y-1 hover:shadow-float"
+      aria-label={`${name}: ${copy}`}
+      className={`group grid overflow-hidden ${imageId ? "grid-cols-[1.18fr_1fr]" : "grid-cols-1"} rounded-[1.5rem] border border-gold/45 bg-card shadow-lift transition-all duration-500 hover:-translate-y-1 hover:shadow-float`}
     >
-      <div className="relative overflow-hidden">
-        <Img
-          id={imageId}
-          ratio="1 / 1"
-          sizes="(max-width: 768px) 50vw, 20vw"
-          className="h-full"
-          imgClassName={`${focal} transition-transform duration-[900ms] group-hover:scale-[1.07]`}
-        />
-      </div>
+      {imageId ? (
+        <div className="relative overflow-hidden">
+          <Img
+            id={imageId}
+            ratio="1 / 1"
+            sizes="(max-width: 768px) 50vw, 20vw"
+            className="h-full"
+            imgClassName={`${focal} transition-transform duration-[900ms] group-hover:scale-[1.07]`}
+          />
+        </div>
+      ) : null}
 
       <div className="flex flex-col items-center justify-center gap-2 px-3 py-5 text-center sm:px-4">
         <img

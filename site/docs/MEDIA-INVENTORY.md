@@ -5,10 +5,10 @@ Written by `site/scripts/build-inventory.py`. Do not edit by hand: re-run the sc
 Every supplied photograph and video is on the website. Nothing from the client's folder is
 left out.
 
-- Images in production: **105**
-- Video clips in production: **62**
-- Total media items: **167**, each appearing exactly once
-- Items shown only in the gallery: **51**
+- Images in production: **106**
+- Video clips in production: **68**
+- Total media items: **174**, each appearing exactly once
+- Items shown only in the gallery: **50**
 
 Items marked *Gallery* appear only in the gallery, which is built from media not placed
 anywhere else. The build fails if any item is placed twice. See `src/content/placements.ts`.
@@ -17,9 +17,10 @@ anywhere else. The build fails if any item is placed twice. See `src/content/pla
 
 | Kind | Count | How it is treated |
 |---|---|---|
-| Photographs | 105 | Used throughout as the farm's own evidence |
-| Clips filmed at the farm | 20 | Captioned "filmed at the farm" |
+| Photographs | 106 | Used throughout as the farm's own evidence |
+| Clips filmed at the farm | 25 | Captioned "filmed at the farm" |
 | Clips filmed at livestock markets | 38 | Captioned "filmed at the livestock market", never presented as the farm |
+| The farm's own promotional film | 1 | Captioned "the farm's own promotional film", because it is cut from several places |
 | Generated illustrations | 4 clips + the hero artwork | Captioned "illustration, not farm footage". No enquiry button, because there is no real animal in them |
 
 The generated items are the homepage hero composition from the approved design, and the four
@@ -57,7 +58,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `cattle-21` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.04 PM.jpeg` | bulk.hero | White cow standing on the red earth at the farm |
 | `cattle-22` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.06 PM (1).jpeg` | home.marketplace | Head and horns of a white Fulani cow |
 | `cattle-23` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.06 PM.jpeg` | bulk.supply | White cow standing in the bush beside the farm |
-| `cattle-24` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.07 PM (2).jpeg` | Gallery | Herd of cattle gathered beside the farm buildings |
+| `cattle-24` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.07 PM (2).jpeg` | keeping.hero | Herd of cattle gathered beside the farm buildings |
 | `cattle-25` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.08 PM (1).jpeg` | about.story | Cattle standing together in the farm compound |
 | `cattle-26` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.08 PM.jpeg` | about.care | Cattle feeding from a bowl in the farm yard |
 | `cattle-27` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.10 PM (1).jpeg` | livestock.hero | Group of white cattle in the compound |
@@ -134,21 +135,26 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `sheep-04` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` frame | livestock.cards | A sheep feeding in the undergrowth on open land |
 | `team-01` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.22.45 PM.jpeg` | home.why | The Akunnama Farms team with cattle on the farm road |
 | `team-02` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.19 PM.jpeg` | about.team | Akunnama Farms workers in branded shirts at the farm shelter |
-| `team-03` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.50 PM (1).jpeg` | about.hero | The Akunnama Farms team together with the herd |
+| `team-03` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.50 PM (1).jpeg` | keeping.supporting | The Akunnama Farms team together with the herd |
 | `team-04` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` frame | farmVisits.supporting | Farm hands loading cattle for a customer order |
 | `team-05` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` frame | delivery.hero | Preparing cattle for transport from the farm |
 | `team-06` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.03.21 PM.mp4` frame | farmVisits.supporting | Handling cattle at the livestock market |
+| `team-07` | team | 960x1280 | `WhatsApp Image 2026-12-18 at 1.24.22 PM.jpeg` | about.hero | The Akunnama Farms team in branded shirts and caps with the farm's delivery tricycle |
 
 ## Videos
 
 | ID | Origin | Seconds | Size | Original file | Placement | Description |
 |---|---|---|---|---|---|---|
+| `farm-cattle-delivery` | farm | 59.0 | 3.93 MB | `WhatsApp Video 2026-12-18 at 1.23.25 PM.mp4` | delivery.video | The team in branded uniform taking a cow out for a customer |
 | `farm-cattle-feeding` | farm | 8.9 | 0.75 MB | `WhatsApp Video 2026-12-16 at 7.06.23 PM.mp4` | home.farmLifeVideos | Cattle feeding on the farm |
+| `farm-cattle-netted-pen` | farm | 91.2 | 6.72 MB | `WhatsApp Video 2026-12-18 at 1.32.02 PM.mp4` | farmLife.filmVideos | Cattle feeding in the netted pen at the farm |
 | `farm-cattle-pen` | farm | 12.4 | 0.55 MB | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` | cattle.videos | Cattle in the pen at the farm |
 | `farm-cattle-road` | farm | 2.3 | 0.31 MB | `WhatsApp Video 2026-12-18 at 7.32.28 AM.mp4` | farmLife.videos | Cattle being walked along the red earth road |
 | `farm-cattle-yard` | farm | 4.8 | 0.23 MB | `WhatsApp Video 2026-12-16 at 7.06.21 PM.mp4` | home.farmLifeVideos | Cattle in the yard at the farm |
 | `farm-cow-browsing` | farm | 12.3 | 1.28 MB | `WhatsApp Video 2026-12-16 at 7.01.35 PM.mp4` | about.video | A cow browsing on the farm land |
 | `farm-cow-track` | farm | 15.2 | 1.07 MB | `WhatsApp Video 2026-12-16 at 7.00.11 PM.mp4` | cattle.videos | A cow on the farm track at Akunnama Farms |
+| `farm-goats-feeding` | farm | 7.2 | 0.63 MB | `WhatsApp Video 2026-12-18 at 1.31.07 PM.mp4` | goats.videos | Goats feeding together at the farm |
+| `farm-goats-herding` | farm | 52.1 | 6.53 MB | `WhatsApp Video 2026-12-18 at 1.30.45 PM.mp4` | goats.videos | A worker leading the goat herd along the farm road |
 | `farm-herd-grazing` | farm | 16.4 | 1.73 MB | `WhatsApp Video 2026-12-18 at 7.32.37 AM.mp4` | cattle.videos | The herd grazing together on open grassland |
 | `farm-herd-palms` | farm | 27.9 | 1.87 MB | `WhatsApp Video 2026-12-16 at 7.01.34 PM.mp4` | home.introVideo | The herd moving through the farm among the palms |
 | `farm-loading-cattle` | farm | 23.5 | 1.58 MB | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` | bulk.video | Loading a cow for a customer delivery |
@@ -161,6 +167,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `farm-sheep-grazing` | farm | 12.9 | 1.45 MB | `WhatsApp Video 2026-12-18 at 7.32.23 AM.mp4` | rams.videos | A ram browsing in the green bush |
 | `farm-sheep-tethered` | farm | 14.4 | 1.44 MB | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` | rams.videos | A tethered sheep feeding in the undergrowth |
 | `farm-sow-piglets` | farm | 14.7 | 0.43 MB | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | home.farmLifeVideos | A sow with her piglets at the farm |
+| `farm-team-road` | farm | 6.8 | 0.78 MB | `WhatsApp Video 2026-12-18 at 1.25.26 PM.mp4` | farmLife.filmVideos | The Akunnama Farms team on the farm road |
 | `farm-water-channel` | farm | 20.2 | 0.74 MB | `WhatsApp Video 2026-12-16 at 6.59.44 PM.mp4` | farmLife.videos | The water channel that supplies the pens |
 | `farm-water-supply` | farm | 26.8 | 1.16 MB | `WhatsApp Video 2026-12-16 at 6.59.51 PM.mp4` | farmVisits.video | Water running through the farm pens |
 | `step-agree` | illustration | 8.0 | 0.54 MB | `akunnama-farms-inspection-handshake-v2.mp4` | purchaseSteps.videos | Illustration of a buyer and a seller agreeing a livestock purchase |
@@ -205,6 +212,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `market-clip-36` | market | 39.6 | 1.46 MB | `WhatsApp Video 2026-12-16 at 7.09.48 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
 | `market-clip-37` | market | 14.1 | 0.9 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM (1).mp4` | purchaseSteps.videos | Cattle at the livestock market where Akunnama Farms selects stock |
 | `market-clip-38` | market | 15.6 | 1.16 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `promo-reel` | promo | 44.8 | 3.36 MB | `WhatsApp Video 2026-12-18 at 1.25.06 PM.mp4` | farmLife.filmVideos | Akunnama Farms' own promotional film, showing the animals, the team and a delivery |
 
 ## Notes on two files
 

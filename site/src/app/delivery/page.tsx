@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { Section, SectionHead } from "@/components/Section";
+import { VideoCard } from "@/components/VideoCard";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { Faq } from "@/components/Faq";
@@ -118,6 +119,22 @@ export default function DeliveryPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="forest" className="py-8 md:py-11">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div>
+            <SectionHead
+              tone="light"
+              eyebrow="Video from the farm"
+              title="Leaving the Farm for a Customer"
+              lede="Our own footage of an animal being taken out for a buyer. Nobody has to take our word for how an order leaves here."
+            />
+          </div>
+          <div className="reveal">
+            <VideoCard id={p.video} heading="delivery" onDark />
           </div>
         </div>
       </Section>

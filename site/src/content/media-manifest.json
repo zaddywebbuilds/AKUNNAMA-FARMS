@@ -1976,6 +1976,27 @@
   "src": "/assets/sheep/sheep-04-480.webp"
  },
  {
+  "id": "team-07",
+  "category": "team",
+  "source": "i088.jpg",
+  "w": 960,
+  "h": 1280,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 640,
+    "file": "/assets/team/team-07-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 1280,
+    "file": "/assets/team/team-07-960.webp"
+   }
+  ],
+  "src": "/assets/team/team-07-960.webp"
+ },
+ {
   "id": "pig-07",
   "category": "pigs",
   "source": "v051.mp4 frame",

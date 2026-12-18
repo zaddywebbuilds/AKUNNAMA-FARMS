@@ -59,6 +59,22 @@ for cat,base,v,t in FRAMES:
         entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
     entry['src']=entry['srcset'][-1]['file']; manifest.append(entry); os.remove(tmp)
 
+# Photographs added after a category was already numbered, so each one names its
+# own id rather than taking the next number in that category's sequence.
+NAMED=[('team','team-07','i088.jpg')]
+for cat,base,src in NAMED:
+    d=os.path.join(OUT,cat); os.makedirs(d,exist_ok=True)
+    im=Image.open(os.path.join(POOL,'img',src)).convert('RGB')
+    entry={'id':base,'category':cat,'source':src,'w':im.width,'h':im.height,
+           'orientation':'portrait' if im.height>im.width else ('square' if im.height==im.width else 'landscape'),
+           'srcset':[]}
+    for w in WIDTHS:
+        if w>im.width and entry['srcset'] and entry['srcset'][-1]['w']>=im.width: continue
+        r=im.copy(); r.thumbnail((w,int(w*3)),Image.LANCZOS)
+        fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=80,method=6)
+        entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
+    entry['src']=entry['srcset'][-1]['file']; manifest.append(entry)
+
 # ---------------------------------------------------------------------------
 # Images that were prepared by hand rather than by the loops above: the brand
 # flyer, a goat photograph cropped out of a phone screenshot, one extra market

@@ -53,11 +53,18 @@ for row in table:
     poster = os.path.join(OUT, row["id"] + "-poster.webp")
     if FORCE or not os.path.exists(mp4) or not os.path.exists(poster):
         src = original_for(row["source"])
+        seconds = float(probe(src, "duration")[0])
+        # Most buyers are on a phone on 3G, so a clip is capped at 854px on its
+        # long side, and a long clip is compressed harder because its file size
+        # grows with every second it runs.
+        crf = "31" if seconds > 30 else "28"
+        fit = "scale='min(854,iw)':'min(854,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2"
         subprocess.run(
             ["ffmpeg", "-v", "error", "-y", "-i", src,
              "-an",                      # the site plays everything muted
+             "-vf", fit,
              "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
-             "-crf", "28", "-preset", "slow",
+             "-crf", crf, "-preset", "slow",
              "-movflags", "+faststart",  # so playback starts before the file lands
              mp4], check=True)
         subprocess.run(

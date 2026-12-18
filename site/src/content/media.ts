@@ -22,8 +22,10 @@ export type VideoEntry = {
    * "market" = filmed at a livestock market.
    * "illustration" = generated artwork showing how buying works, not footage
    * of this farm. Labelled as such wherever it appears.
+   * "promo" = the farm's own promotional film, cut from several places, so it
+   * is never captioned as a single location.
    */
-  context: "farm" | "market" | "illustration";
+  context: "farm" | "market" | "illustration" | "promo";
   duration: number;
   w: number;
   h: number;
@@ -144,6 +146,7 @@ export const alt: Record<string, string> = {
   "team-01": "The Akunnama Farms team with cattle on the farm road",
   "team-02": "Akunnama Farms workers in branded shirts at the farm shelter",
   "team-03": "The Akunnama Farms team together with the herd",
+  "team-07": "The Akunnama Farms team in branded shirts and caps with the farm's delivery tricycle",
   "team-04": "Farm hands loading cattle for a customer order",
   "team-05": "Preparing cattle for transport from the farm",
   "team-06": "Handling cattle at the livestock market",
@@ -173,6 +176,7 @@ export function videoContext(id: string) {
   const c = video(id).context;
   if (c === "market") return "filmed at the livestock market";
   if (c === "illustration") return "illustration, not farm footage";
+  if (c === "promo") return "the farm's own promotional film";
   return "filmed at the farm";
 }
 

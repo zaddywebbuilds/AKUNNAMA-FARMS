@@ -32,7 +32,7 @@ export const placements = {
     farmVisit: "pig-12",
   },
   about: {
-    hero: "team-03",
+    hero: "team-07",
     founder: "founder-01",
     team: "team-02",
     story: "cattle-25",
@@ -55,8 +55,7 @@ export const placements = {
     hero: "goat-03",
     intro: "goat-04",
     gallery: ["goat-07", "goat-09", "goat-10", "goat-12", "goat-14", "goat-15"],
-    // No goat video was supplied by the farm. See docs/OPEN-QUESTIONS.md
-    videos: [] as string[],
+    videos: ["farm-goats-herding", "farm-goats-feeding"],
   },
   pigs: {
     hero: "pig-05",
@@ -94,9 +93,14 @@ export const placements = {
   delivery: {
     hero: "team-05",
     supporting: "market-04",
+    video: "farm-cattle-delivery",
   },
   reservations: {
     hero: "cattle-17",
+  },
+  keeping: {
+    hero: "cattle-24",
+    supporting: "team-03",
   },
   farmVisits: {
     hero: "cattle-18",
@@ -113,6 +117,7 @@ export const placements = {
     sections: ["cattle-29", "goat-01", "cattle-32"],
     videos: ["farm-piglets-pen", "farm-pigs-trough", "farm-water-channel", "farm-cattle-road"],
     sourcingVideos: ["market-clip-01", "market-clip-20"],
+    filmVideos: ["promo-reel", "farm-cattle-netted-pen", "farm-team-road"],
   },
   gallery: {
     hero: "cattle-34",

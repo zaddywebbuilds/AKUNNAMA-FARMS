@@ -40,6 +40,7 @@ function headingFor(category: string) {
 
 function videoFilter(v: { id: string; context: string }) {
   if (v.id.includes("pig")) return "pigs";
+  if (v.id.includes("goat")) return "goats";
   if (v.context === "market") return "cattle";
   return "farm";
 }

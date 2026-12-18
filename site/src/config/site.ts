@@ -138,6 +138,12 @@ export const services = [
     href: "/reservations",
   },
   {
+    id: "keeping",
+    title: "Keeping at the farm",
+    detail: "Buy now, and collect when you are ready.",
+    href: "/keeping",
+  },
+  {
     id: "farm-visits",
     title: "Farm visits",
     detail: "Come and inspect the animals yourself.",
@@ -166,6 +172,7 @@ export const nav = [
       { label: "Fresh Meat Supply", href: "/fresh-meat" },
       { label: "Bulk Orders", href: "/bulk-orders" },
       { label: "Livestock Reservations", href: "/reservations" },
+      { label: "Buy Now, Collect Later", href: "/keeping" },
       { label: "Delivery", href: "/delivery" },
       { label: "Farm Visits", href: "/farm-visits" },
     ],
@@ -186,6 +193,8 @@ export const whatsappMessages = {
   rams: "Hello Akunnama Farms, I would like to preorder a ram or sheep. Please tell me what is possible and what you would need from me.",
   bulk: "Hello Akunnama Farms, I would like to request bulk pricing for a large livestock order.",
   meat: "Hello Akunnama Farms, I would like to enquire about your fresh meat supply.",
+  keeping:
+    "Hello Akunnama Farms, I would like to buy an animal and leave it at the farm until I am ready to collect it. Please tell me how that works and what the keeping costs.",
   visit:
     "Hello Akunnama Farms, I would like to arrange a visit to your farm to see the available livestock.",
   price:

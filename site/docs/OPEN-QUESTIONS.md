@@ -42,11 +42,25 @@ stays silent or tells the visitor to ask.
 
 | # | Missing media | Effect |
 |---|---|---|
-| 18 | **Goat video.** | 18 goat photographs, no goat footage, so the goats page has no video while cattle and pigs do. This is now the biggest remaining gap. |
-| 19 | **A ram photographed at the farm.** | Supplied on 18 December: two photographs of sheep taken at the livestock market, and two clips filmed on the farm's own land. Still no still photograph of a ram at the farm itself. |
-| 20 | **Better pig photographs.** | All fourteen pig images are frames cut from phone video, so they are soft beside the real photographs. |
-| 21 | **Farm entrance, signage or buildings.** | Nothing establishes the premises for a first-time visitor. |
-| 22 | **Photographs of completed sales or deliveries**, with the customer's permission. | Would be the strongest trust evidence on the site. |
+| 18 | **Customer reviews.** | The only real gap left. No testimonial section is published because there is nothing truthful to put in it. Written reviews, or screenshots of messages from buyers who are happy for them to be used, would be the strongest trust evidence on the site. The section is already switched off behind `features.testimonials` in `src/config/site.ts`. |
+| 19 | **Farm entrance, signage or buildings.** | Nothing establishes the premises for a first-time visitor. |
+| 20 | **A ram photographed at the farm.** | Supplied 18 December: two photographs of sheep at the livestock market and clips filmed on the farm's own land. Still no still photograph of a ram at the farm itself. |
+| 21 | **Better pig photographs.** | All fourteen pig images are frames cut from phone video, so they are soft beside the real photographs. |
+
+## 4b. The buy now, collect later service
+
+Confirmed 18 December: buyers can pay for an animal and leave it at the farm
+to be fed and cared for until they collect it. The page at `/keeping` is built
+and live. These terms are deliberately not published, because they have not
+been confirmed, and the page says plainly that they are agreed per animal:
+
+| # | Question | Why it matters |
+|---|---|---|
+| 22 | **What does the keeping cost**, and is it per day, per week or a flat charge? | The first thing a buyer asks. Without it the page cannot close a sale on its own. |
+| 23 | **How long will the farm hold an animal?** | Buyers planning for Christmas need to know whether months are possible. |
+| 24 | **How is a buyer's own animal identified?** | A tag, a brand, a photograph and a record. This is what makes it ownership rather than a promise. |
+| 25 | **What happens if an animal dies or falls ill while it is being kept?** | The single question most likely to stop a buyer paying, and the one the page currently cannot answer. |
+| 26 | **Is the keeping fee paid up front or on collection?** | Affects how the enquiry is answered. |
 
 ## 5. A note on the hero image
 

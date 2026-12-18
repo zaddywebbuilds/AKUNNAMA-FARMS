@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/bulk-orders", priority: 0.8 },
     { path: "/delivery", priority: 0.8 },
     { path: "/reservations", priority: 0.7 },
+    { path: "/keeping", priority: 0.8 },
     { path: "/farm-visits", priority: 0.7 },
     { path: "/farm-life", priority: 0.6 },
     { path: "/gallery", priority: 0.6 },

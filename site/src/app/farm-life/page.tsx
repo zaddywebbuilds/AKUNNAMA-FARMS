@@ -60,6 +60,24 @@ export default function FarmLifePage() {
         </div>
       </Section>
 
+      <Section tone="forest" className="py-8 md:py-10">
+        <div className="wrap">
+          <SectionHead
+            tone="light"
+            eyebrow="The farm on film"
+            title="Our Animals, Our Team, Our Road"
+            lede="Longer footage from the farm itself, including the film the farm shot of its own work."
+          />
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {p.filmVideos.map((v) => (
+              <div key={v} className="reveal">
+                <VideoCard id={v} onDark />
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap space-y-9 md:space-y-12">
           {[

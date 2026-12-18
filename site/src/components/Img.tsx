@@ -32,10 +32,15 @@ export function Img({
   // No ratio given: follow the photograph's own proportions.
   const frameRatio = ratio ?? `${m.w} / ${m.h}`;
   const fits = ratio ? "object-contain" : "object-cover";
+  // A tall phone photograph given a full column would tower over the text
+  // beside it, so cap how wide it is drawn. Nothing is cropped; it is simply
+  // drawn smaller.
+  const tall = !ratio && m.h > m.w * 1.15;
+  const cap = tall ? "mx-auto w-full max-w-[26rem]" : "";
 
   return (
     <div
-      className={`relative overflow-hidden bg-neutral-soft ${className}`}
+      className={`relative overflow-hidden bg-neutral-soft ${cap} ${className}`}
       style={{ aspectRatio: frameRatio }}
       {...(rise ? { "data-reveal": "img" } : {})}
     >

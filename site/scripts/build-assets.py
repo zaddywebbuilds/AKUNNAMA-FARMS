@@ -20,6 +20,10 @@ CAT={
  'sheep':[83,84],'meat':[85,86,87],
 }
 WIDTHS=[480,960,1600]
+# WebP quality for photographs. At 72 a full-size crop is indistinguishable
+# from 80 side by side, and every picture on the site is about a sixth
+# smaller, which is a sixth less to pull down on a phone on 3G.
+QUALITY=72
 os.makedirs(OUT,exist_ok=True)
 manifest=[]
 for cat,ids in CAT.items():
@@ -36,7 +40,7 @@ for cat,ids in CAT.items():
                 if entry['srcset'] and entry['srcset'][-1]['w']>=im.width: continue
             r=im.copy(); r.thumbnail((w,int(w*3)),Image.LANCZOS)
             fn='%s-%d.webp'%(base,r.width)
-            r.save(os.path.join(d,fn),'WEBP',quality=80,method=6)
+            r.save(os.path.join(d,fn),'WEBP',quality=QUALITY,method=6)
             entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
         entry['src']=entry['srcset'][-1]['file']
         manifest.append(entry)
@@ -56,7 +60,7 @@ for cat,base,v,t in FRAMES:
     for w in WIDTHS:
         if w>im.width and entry['srcset']: continue
         r=im.copy(); r.thumbnail((w,int(w*3)),Image.LANCZOS)
-        fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=80,method=6)
+        fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=QUALITY,method=6)
         entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
     entry['src']=entry['srcset'][-1]['file']; manifest.append(entry); os.remove(tmp)
 
@@ -72,7 +76,7 @@ for cat,base,src in NAMED:
     for w in WIDTHS:
         if w>im.width and entry['srcset'] and entry['srcset'][-1]['w']>=im.width: continue
         r=im.copy(); r.thumbnail((w,int(w*3)),Image.LANCZOS)
-        fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=80,method=6)
+        fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=QUALITY,method=6)
         entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
     entry['src']=entry['srcset'][-1]['file']; manifest.append(entry)
 
@@ -90,6 +94,25 @@ for e in extras:
             raise SystemExit('Missing hand-prepared asset: ' + s['file'])
 manifest.extend(extras)
 
+# ---------------------------------------------------------------------------
+# The illustrated icons. Their originals are PNGs with transparency, which is
+# a lossless format: together they came to 396 KB for pictures drawn 36 pixels
+# tall, and because the browser met them before the hero image they were
+# holding up the first thing a visitor sees. As WebP at twice their drawn size
+# the same seven come to about 47 KB.
+# ---------------------------------------------------------------------------
+ICON_SRC = os.path.join(os.path.dirname(__file__), 'ui-icons')
+ICON_HEIGHT = 88
+d = os.path.join(OUT, 'ui'); os.makedirs(d, exist_ok=True)
+icons = 0
+for name in sorted(os.listdir(ICON_SRC)):
+    if not name.endswith('.png'):
+        continue
+    im = Image.open(os.path.join(ICON_SRC, name)).convert('RGBA')
+    im.thumbnail((im.width * 4, ICON_HEIGHT), Image.LANCZOS)
+    im.save(os.path.join(d, name[:-4] + '.webp'), 'WEBP', quality=84, method=6)
+    icons += 1
+
 json.dump(manifest,open('_source/media-manifest.json','w'),indent=1)
 shutil.copyfile('_source/media-manifest.json','site/src/content/media-manifest.json')
-print('images processed:',len(manifest))
+print('images processed:', len(manifest), '| icons:', icons)

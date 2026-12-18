@@ -14,19 +14,19 @@ const items: {
   href: string;
 }[] = [
   {
-    icon: "/assets/ui/icon-bulk.png",
+    icon: "/assets/ui/icon-bulk.webp",
     title: "Bulk Orders",
     copy: "Buy in larger quantities for your business.",
     href: "/bulk-orders",
   },
   {
-    icon: "/assets/ui/icon-meat.png",
+    icon: "/assets/ui/icon-meat.webp",
     title: "Fresh Meat Supply",
     copy: "Live animals and fresh meat from our farm.",
     href: "/fresh-meat",
   },
   {
-    icon: "/assets/ui/icon-delivery.png",
+    icon: "/assets/ui/icon-delivery.webp",
     title: "Regional Delivery",
     copy: "Across the Southeast and Port Harcourt.",
     href: "/delivery",
@@ -64,6 +64,8 @@ export function ServiceStrip() {
                   alt=""
                   width={72}
                   height={58}
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 w-auto shrink-0 lg:h-11"
                 />
               ) : (

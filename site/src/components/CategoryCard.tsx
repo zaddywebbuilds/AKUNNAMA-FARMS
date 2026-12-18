@@ -49,6 +49,8 @@ export function CategoryCard({
           alt=""
           width={120}
           height={60}
+          loading="lazy"
+          decoding="async"
           className="h-9 w-auto sm:h-11"
         />
         <h3 className="font-display text-[clamp(1.45rem,2.6vw,2.2rem)] font-extrabold leading-none text-forest">
@@ -58,10 +60,12 @@ export function CategoryCard({
         <span aria-hidden="true" className="flex w-full max-w-[11rem] items-center justify-center gap-2">
           <span className="h-px flex-1 bg-gold/75" />
           <img
-            src={asset("/assets/ui/ornament-leaf.png")}
+            src={asset("/assets/ui/ornament-leaf.webp")}
             alt=""
             width={30}
             height={24}
+            loading="lazy"
+            decoding="async"
             className="h-4 w-auto"
           />
           <span className="h-px flex-1 bg-gold/75" />

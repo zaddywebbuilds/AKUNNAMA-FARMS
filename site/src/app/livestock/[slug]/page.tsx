@@ -279,6 +279,8 @@ export default async function CategoryPage({
                       alt=""
                       width={120}
                       height={60}
+                      loading="lazy"
+                      decoding="async"
                       className="h-9 w-auto"
                     />
                   </span>

@@ -63,7 +63,7 @@ export const categories: Category[] = [
     videos: [...placements.cattle.videos],
     cardImage: placements.home.categoryCattle,
     cardFocal: "object-[38%_42%]",
-    icon: "/assets/ui/icon-cattle.png",
+    icon: "/assets/ui/icon-cattle.webp",
     cardCopy: "Fulani White cattle, young and mature, for homes and businesses.",
     evidence:
       "Every cow on this page was photographed at our own farm or selected by us at market.",
@@ -118,7 +118,7 @@ export const categories: Category[] = [
     videos: [...placements.goats.videos],
     cardImage: placements.home.categoryGoats,
     cardFocal: "object-[50%_45%]",
-    icon: "/assets/ui/icon-goats.png",
+    icon: "/assets/ui/icon-goats.webp",
     cardCopy: "Hausa (Dankasa) goats for your household, ceremony or business.",
     evidence:
       "These are the goats in our pens at Umuajuju Village, photographed on the farm.",
@@ -168,7 +168,7 @@ export const categories: Category[] = [
     videos: [...placements.pigs.videos],
     cardImage: placements.home.categoryPigs,
     cardFocal: "object-[55%_72%]",
-    icon: "/assets/ui/icon-pigs.png",
+    icon: "/assets/ui/icon-pigs.webp",
     cardCopy: "Pigs raised in our own pens, young and mature.",
     evidence: "Our pig pens, filmed at the farm: sows, litters and feeding.",
     faqs: [
@@ -218,7 +218,7 @@ export const categories: Category[] = [
     videos: [...placements.rams.videos],
     cardImage: placements.rams.card,
     cardFocal: "object-center",
-    icon: "/assets/ui/icon-goats.png",
+    icon: "/assets/ui/icon-goats.webp",
     cardCopy: "Rams and sheep, sourced to order for your date.",
     evidence:
       "The sheep on this page were photographed at the market where we buy, and the video was filmed on our own land. We tell you where every picture was taken rather than letting you assume.",

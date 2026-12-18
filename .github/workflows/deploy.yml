@@ -21,10 +21,10 @@ jobs:
       run:
         working-directory: site
     env:
-      # Serving from https://zaddywebbuilds.github.io/AKUNNAMA-FARMS/.
-      # Delete both of these once a custom domain is pointed at the site.
-      NEXT_PUBLIC_BASE_PATH: /AKUNNAMA-FARMS
-      NEXT_PUBLIC_SITE_URL: https://zaddywebbuilds.github.io/AKUNNAMA-FARMS
+      # Served from the root of its own domain, so no base path is set. If the
+      # site ever moves back under a sub-folder, add NEXT_PUBLIC_BASE_PATH here
+      # and every link, asset and preview follows it.
+      NEXT_PUBLIC_SITE_URL: https://akunnamafarms.com
       # Optional. Set these as repository variables (Settings, Secrets and
       # variables, Actions, Variables) to turn on visit counting and Google
       # Search Console without editing any code. Unset, they are empty and no

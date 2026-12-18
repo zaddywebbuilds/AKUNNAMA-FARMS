@@ -136,10 +136,8 @@ Figures start appearing within a few minutes of the first visit. The privacy
 policy updates itself: with a token set it explains what is counted, and
 without one it says there is no tracking at all.
 
-**While the site is on the GitHub address**, Cloudflare groups everything by
-hostname, so the figures will include any other project published under
-`zaddywebbuilds.github.io`. Filter by path in the dashboard to see this site
-alone. A proper domain fixes it properly.
+Add the site in Cloudflare as `akunnamafarms.com`, which is the only hostname
+it is served on.
 
 ### Google Search Console: what people typed to find the farm
 

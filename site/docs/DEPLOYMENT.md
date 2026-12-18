@@ -19,11 +19,20 @@ to `main`. **One manual step is needed once:** in the repository settings, set
 **Pages → Source** to *GitHub Actions*. The first deploy runs automatically
 after that.
 
-The workflow builds with `NEXT_PUBLIC_BASE_PATH=/AKUNNAMA-FARMS`, because a
-project page is served from a sub-folder. When a custom domain is connected,
-delete both `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` from the
-workflow's `env:` block, add the domain under Pages, and point its DNS at
-GitHub.
+The site is served from **akunnamafarms.com**, at the root of its own domain,
+so the workflow sets only `NEXT_PUBLIC_SITE_URL` and no base path.
+
+Its DNS, at the registrar, is four `A` records on the root pointing at
+`185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`,
+and a `CNAME` on `www` pointing at `zaddywebbuilds.github.io`. The domain
+itself is set under the repository's **Settings, Pages, Custom domain**, which
+is what tells GitHub which repository answers for it.
+
+If the site ever has to move back under a sub-folder, put
+`NEXT_PUBLIC_BASE_PATH` back in the workflow's `env:` block and set
+`NEXT_PUBLIC_SITE_URL` to match. Every link, asset, sitemap entry, link
+preview and WhatsApp picture link reads from those two values, so nothing else
+needs touching.
 
 <details>
 <summary>The workflow, for reference</summary>

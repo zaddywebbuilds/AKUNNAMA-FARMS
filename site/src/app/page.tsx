@@ -48,7 +48,7 @@ export default function HomePage() {
       <Curve from="var(--color-ivory)" />
 
       {/* B + C. Livestock categories and the service bar */}
-      <Section tone="ivory" className="pb-12 pt-8 md:pb-16">
+      <Section tone="ivory" className="pb-8 pt-5 md:pb-11">
         <div className="wrap-wide">
           <div className="flex items-center justify-center gap-4 md:gap-6">
             <span aria-hidden="true" className="h-px max-w-[9rem] flex-1 bg-gold/60" />
@@ -62,7 +62,7 @@ export default function HomePage() {
             household, your special occasion or your business.
           </p>
 
-          <div className="mt-8 grid gap-5 md:mt-10 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 md:mt-10 lg:grid-cols-3">
             {stockCategories.map((c) => (
               <div key={c.slug} className="reveal">
                 <CategoryCard
@@ -107,7 +107,7 @@ export default function HomePage() {
       </Section>
 
       {/* D. Brand story */}
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="reveal">
             <SectionHead
@@ -148,7 +148,7 @@ export default function HomePage() {
       </Section>
 
       {/* E. What is available */}
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead
@@ -162,7 +162,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {p.marketplace.map((id) => {
               const kind = id.startsWith("cattle")
                 ? "Cow"
@@ -191,7 +191,7 @@ export default function HomePage() {
       </Section>
 
       {/* F. Affordability */}
-      <Section tone="forest" className="py-12 md:py-16">
+      <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <SectionHead
@@ -226,7 +226,7 @@ export default function HomePage() {
       </Section>
 
       {/* G. Why buy here */}
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             align="center"
@@ -234,7 +234,7 @@ export default function HomePage() {
             title="Make Your Next Livestock Purchase With Confidence"
             lede="These are the things buyers ask us before they pay, and where each one stands."
           />
-          <div className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {[
               [
                 "Competitive pricing",
@@ -276,7 +276,7 @@ export default function HomePage() {
       </Section>
 
       {/* H. Purchase process */}
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             eyebrow="How it works"
@@ -290,7 +290,7 @@ export default function HomePage() {
       </Section>
 
       {/* I. Founder */}
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div className="reveal">
             <SectionHead
@@ -330,7 +330,7 @@ export default function HomePage() {
       </Section>
 
       {/* J. Farm life */}
-      <Section tone="forest" className="py-12 md:py-16">
+      <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             tone="light"
@@ -338,7 +338,7 @@ export default function HomePage() {
             title="Real Animals. Real People. Real Farm Life."
             lede="Feeding, pens, handling and loading, filmed at the farm. Clips play as you reach them, and you can tap to ask about what you see."
           />
-          <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {p.farmLifeVideos.map((v) => (
               <div key={v} className="reveal">
                 <VideoCard id={v} heading="animal" onDark />
@@ -355,7 +355,7 @@ export default function HomePage() {
       </Section>
 
       {/* K. Reservations */}
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Img
             id={p.reservation}
@@ -388,7 +388,7 @@ export default function HomePage() {
       </Section>
 
       {/* L. Delivery */}
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
           <div>
             <SectionHead
@@ -432,7 +432,7 @@ export default function HomePage() {
       */}
 
       {/* M. Livestock request tool */}
-      <Section tone="ivory" className="py-12 md:py-16" id="request">
+      <Section tone="ivory" className="py-8 md:py-11" id="request">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div>
             <SectionHead
@@ -458,7 +458,7 @@ export default function HomePage() {
       </Section>
 
       {/* N. Gallery preview */}
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead
@@ -472,7 +472,7 @@ export default function HomePage() {
             </Button>
           </div>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {p.galleryPreview.map((id) => (
               <Link
                 key={id}
@@ -491,7 +491,7 @@ export default function HomePage() {
       </Section>
 
       {/* O. FAQ */}
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <SectionHead
@@ -520,7 +520,7 @@ export default function HomePage() {
       </Section>
 
       {/* P. Final conversion */}
-      <Section tone="forest" className="py-12 md:py-16">
+      <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <h2 className="h-section text-ivory">

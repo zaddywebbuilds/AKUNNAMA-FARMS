@@ -126,7 +126,7 @@ export default function GalleryPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             eyebrow={`${items.length} items`}

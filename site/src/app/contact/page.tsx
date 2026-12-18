@@ -36,7 +36,7 @@ export default function ContactPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHead

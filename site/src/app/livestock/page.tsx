@@ -31,7 +31,7 @@ export default function LivestockPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             align="center"
@@ -39,7 +39,7 @@ export default function LivestockPage() {
             title="Cattle, Goats and Pigs"
             lede="Each category page shows our own animals and answers the questions buyers ask most about that kind of stock."
           />
-          <div className="mt-9 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-6 md:grid-cols-3">
             {categories.map((c, i) => (
               <div key={c.slug} className="reveal">
                 <CategoryCard
@@ -56,7 +56,7 @@ export default function LivestockPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <SectionHead
             eyebrow="Not sure what you need?"

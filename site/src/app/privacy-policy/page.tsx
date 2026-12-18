@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Privacy Policy", href: "/privacy-policy" }]} />
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap max-w-3xl">
           <h1 className="h-section text-forest">Privacy Policy</h1>
           <p className="mt-4 text-[0.9rem] text-deep/55">

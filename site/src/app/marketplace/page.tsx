@@ -110,7 +110,7 @@ export default function MarketplacePage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             eyebrow="Available livestock"
@@ -124,7 +124,7 @@ export default function MarketplacePage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <SectionHead
             eyebrow="How this works"

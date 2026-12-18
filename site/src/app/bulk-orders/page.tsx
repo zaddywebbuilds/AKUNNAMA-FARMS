@@ -42,14 +42,14 @@ export default function BulkSupplyPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             eyebrow="Who we supply"
             title="Buying More Than One Animal"
             lede="Large orders need planning: the right animals, held for the right date, delivered to the right place. The earlier we know, the better we can serve you."
           />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               [
                 "Ceremonies and events",
@@ -92,7 +92,7 @@ export default function BulkSupplyPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <SectionHead
@@ -100,7 +100,7 @@ export default function BulkSupplyPage() {
               title="Collection and Delivery"
               lede="Live animals are loaded and moved from the farm; meat portions are delivered. What that costs, and how far we can reach, depends on where you are, so we confirm it with you before anything is agreed."
             />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <Img
                 id={p.supply[0]}
                 rise
@@ -124,7 +124,7 @@ export default function BulkSupplyPage() {
         </div>
       </Section>
 
-      <Section tone="soft" className="py-12 md:py-10" id="quotation">
+      <Section tone="soft" className="py-8 md:py-10" id="quotation">
         <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div>
             <SectionHead
@@ -208,7 +208,7 @@ export default function BulkSupplyPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <SectionHead eyebrow="Questions" title="Bulk Orders, Answered" />
           <Faq items={bulkFaqs} />

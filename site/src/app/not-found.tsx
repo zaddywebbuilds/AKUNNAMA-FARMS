@@ -5,7 +5,7 @@ import { waLink } from "@/config/site";
 
 export default function NotFound() {
   return (
-    <Section tone="ivory" className="py-10 md:py-20">
+    <Section tone="ivory" className="py-8 md:py-12">
       <div className="wrap max-w-2xl text-center">
         <p className="eyebrow">Page not found</p>
         <h1 className="h-section mt-4 text-forest">

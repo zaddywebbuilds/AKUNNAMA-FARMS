@@ -32,14 +32,14 @@ export default function FarmLifePage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             eyebrow="A day at the farm"
             title="Feeding, Water and Daily Handling"
             lede="Livestock work is routine work: animals fed and watered, pens checked, stock moved, handled and selected. Every clip below is our own, and each one says where it was filmed."
           />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {p.videos.map((v) => (
               <div key={v} className="reveal">
                 <VideoCard id={v} />
@@ -60,8 +60,8 @@ export default function FarmLifePage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-10">
-        <div className="wrap space-y-12 md:space-y-16">
+      <Section tone="ivory" className="py-8 md:py-10">
+        <div className="wrap space-y-9 md:space-y-12">
           {[
             {
               eyebrow: "Cattle",
@@ -124,7 +124,7 @@ export default function FarmLifePage() {
         </div>
       </Section>
 
-      <Section tone="forest" className="py-12 md:py-10">
+      <Section tone="forest" className="py-8 md:py-10">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <SectionHead

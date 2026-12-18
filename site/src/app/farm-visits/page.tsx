@@ -37,7 +37,7 @@ export default function FarmVisitsPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
@@ -82,7 +82,7 @@ export default function FarmVisitsPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_0.7fr] lg:gap-12">
           <div>
             <SectionHead

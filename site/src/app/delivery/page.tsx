@@ -41,14 +41,14 @@ export default function DeliveryPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             eyebrow="Where we deliver"
             title="Our Confirmed Delivery Areas"
             lede={deliveryNote}
           />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {deliveryAreas.map((area) => (
               <li
                 key={area.name}
@@ -89,7 +89,7 @@ export default function DeliveryPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Img
             id={p.supporting}
@@ -122,7 +122,7 @@ export default function DeliveryPage() {
         </div>
       </Section>
 
-      <Section tone="soft" className="py-12 md:py-16" id="quote">
+      <Section tone="soft" className="py-8 md:py-11" id="quote">
         <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <SectionHead
@@ -171,7 +171,7 @@ export default function DeliveryPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <SectionHead eyebrow="Questions" title="Delivery, Answered" />
           <Faq items={deliveryFaqs} />

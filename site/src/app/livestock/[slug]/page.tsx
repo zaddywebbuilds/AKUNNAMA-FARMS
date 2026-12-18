@@ -89,7 +89,7 @@ export default async function CategoryPage({
       />
 
       {/* Introduction */}
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <SectionHead eyebrow="About our stock" title={`Our ${c.name}`} />
@@ -110,7 +110,7 @@ export default async function CategoryPage({
       </Section>
 
       {/* Who buys */}
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHead
             eyebrow="Who buys from us"
@@ -133,14 +133,14 @@ export default async function CategoryPage({
       </Section>
 
       {/* Photo evidence */}
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
             eyebrow="Our own photographs"
             title={`${c.name} at Akunnama Farms`}
             lede="Taken on the farm. Nothing here is a stock photograph."
           />
-          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-6">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-6">
             {c.gallery.map((id) => (
               <MediaTile
                 key={id}
@@ -163,7 +163,7 @@ export default async function CategoryPage({
 
       {/* Video */}
       {c.videos.length > 0 ? (
-        <Section tone="forest" className="py-12 md:py-10">
+        <Section tone="forest" className="py-8 md:py-10">
           <div className="wrap">
             <SectionHead
               tone="light"
@@ -171,7 +171,7 @@ export default async function CategoryPage({
               title={`See Our ${c.name}`}
               lede="Filmed at the farm. Clips play as you scroll, and load only when they reach the screen."
             />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {c.videos.map((v) => (
                 <div key={v} className="reveal">
                   <VideoCard id={v} heading={c.singular} onDark />
@@ -183,7 +183,7 @@ export default async function CategoryPage({
       ) : null}
 
       {/* Buying routes */}
-      <Section tone="ivory" className="py-12 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap grid gap-6 md:grid-cols-2">
           <div className="reveal rounded-card border border-forest/12 bg-white p-8 shadow-lift">
             <h2 className="h-sub font-display text-forest">
@@ -222,7 +222,7 @@ export default async function CategoryPage({
       </Section>
 
       {/* FAQs */}
-      <Section tone="soft" className="py-12 md:py-10">
+      <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <SectionHead
@@ -245,7 +245,7 @@ export default async function CategoryPage({
       </Section>
 
       {/* Related categories */}
-      <Section tone="ivory" className="py-10 md:py-10">
+      <Section tone="ivory" className="py-8 md:py-10">
         <div className="wrap">
           <h2 className="eyebrow mb-6">Other livestock</h2>
           <div className="grid gap-5 sm:grid-cols-2">

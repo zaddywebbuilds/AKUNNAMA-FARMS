@@ -16,11 +16,11 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-deep text-ivory">
-      <div className="wrap pt-12">
+      <div className="wrap pt-9">
         <ProvenanceNote tone="dark" />
       </div>
 
-      <div className="wrap grid gap-12 py-12 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
+      <div className="wrap grid gap-12 py-9 md:grid-cols-2 lg:grid-cols-4 lg:py-12">
         <div className="lg:col-span-1">
           <div className="flex items-center gap-3">
             <img

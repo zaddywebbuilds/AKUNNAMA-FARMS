@@ -77,7 +77,7 @@ export function Curve({
       <svg
         viewBox="0 0 1440 90"
         preserveAspectRatio="none"
-        className="block h-[clamp(28px,3.6vw,56px)] w-full"
+        className="block h-[clamp(22px,2.6vw,40px)] w-full"
       >
         <path
           d="M0,40 C240,86 420,2 720,26 C1010,49 1200,88 1440,34 L1440,90 L0,90 Z"

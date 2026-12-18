@@ -46,7 +46,7 @@ export default function ReservationsPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
@@ -107,7 +107,7 @@ export default function ReservationsPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16" id="reserve">
+      <Section tone="ivory" className="py-8 md:py-11" id="reserve">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <SectionHead
             eyebrow="Reservation enquiry"

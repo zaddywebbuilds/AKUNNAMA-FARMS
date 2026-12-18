@@ -60,7 +60,7 @@ export default function AboutPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead eyebrow="Our story" title="A Gap Worth Closing" />
@@ -102,7 +102,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
           <Img
             id={p.founder}
@@ -142,7 +142,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="forest" className="py-12 md:py-16">
+      <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
@@ -180,7 +180,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
@@ -200,7 +200,7 @@ export default function AboutPage() {
                 <ArrowRight />
               </Button>
             </div>
-            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <Img
                 id={p.care}
                 rise
@@ -240,7 +240,7 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap rounded-card bg-forest px-7 py-9 md:px-10">
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex-1">

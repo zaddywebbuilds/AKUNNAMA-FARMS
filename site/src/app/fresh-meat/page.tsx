@@ -49,7 +49,7 @@ export default function FreshMeatPage() {
         }
       />
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <SectionHead
@@ -79,13 +79,13 @@ export default function FreshMeatPage() {
         </div>
       </Section>
 
-      <Section tone="ivory" className="py-12 md:py-16">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             eyebrow="Who we supply"
             title="From One Household to a Full Kitchen"
           />
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {buyers.map(([t, d]) => (
               <div
                 key={t}
@@ -103,7 +103,7 @@ export default function FreshMeatPage() {
         </div>
       </Section>
 
-      <Section tone="soft" className="py-12 md:py-16">
+      <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <SectionHead

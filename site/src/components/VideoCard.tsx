@@ -145,13 +145,7 @@ export function VideoCard({
                 <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
               </svg>
             </span>
-            {compact ? (
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/85 to-transparent px-3 pb-2 pt-8 text-left">
-                <span className="block text-[0.68rem] leading-tight text-ivory/75">
-                  {videoContext(id)}
-                </span>
-              </span>
-            ) : (
+            {compact ? null : (
               <span className="absolute bottom-0 left-0 right-0 p-4 text-left">
                 <span className="block font-display text-[0.95rem] font-bold leading-snug text-ivory">
                   {caption ?? v.alt}
@@ -166,7 +160,7 @@ export function VideoCard({
           </button>
         ) : null}
 
-        {active && autoplay && !started ? (
+        {active && autoplay && !started && !compact ? (
           <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/80 to-transparent px-3 pb-2 pt-8">
             <span className="block text-[0.68rem] leading-tight text-ivory/75">
               {videoContext(id)}

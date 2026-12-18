@@ -7,6 +7,7 @@ import { Gallery, type GalleryItem } from "@/components/Gallery";
 import { Button, WhatsAppIcon } from "@/components/Button";
 import { allImages, allVideos } from "@/content/media";
 import { placements, usedMedia } from "@/content/placements";
+import { listingMedia } from "@/content/listings";
 import { waLink } from "@/config/site";
 import { mediaEnquiry } from "@/lib/enquiry";
 
@@ -53,7 +54,9 @@ function videoFilter(v: { id: string; context: string }) {
  * ones used in other sections.
  */
 export default function GalleryPage() {
-  const used = new Set(usedMedia);
+  // Also skip anything a marketplace listing is using, so a photograph the
+  // farm picked for an animal it is selling does not turn up here as well.
+  const used = new Set([...usedMedia, ...listingMedia]);
 
   const images: GalleryItem[] = allImages()
     .filter((m) => !used.has(m.id))

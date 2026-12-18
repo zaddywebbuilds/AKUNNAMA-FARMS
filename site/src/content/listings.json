@@ -1,0 +1,115 @@
+[
+ {
+  "id": "AKF-C01",
+  "category": "Cattle",
+  "slug": "cattle",
+  "title": "Fulani White cow",
+  "note": "The light coated cattle that make up our herd. Tell us the size you need and we will match it.",
+  "breed": "Fulani White",
+  "size": "Young or mature",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "cattle-11"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-C02",
+  "category": "Cattle",
+  "slug": "cattle",
+  "title": "Cow for a ceremony",
+  "note": "For weddings, funerals and traditional ceremonies. Give us the date and the guest numbers and we will advise on size.",
+  "breed": "Fulani White",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "cattle-14"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-C03",
+  "category": "Cattle",
+  "slug": "cattle",
+  "title": "Cattle in quantity",
+  "note": "For traders, butchers and businesses buying more than one head. Send your numbers for bulk pricing.",
+  "breed": "Fulani White",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "cattle-16"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-G01",
+  "category": "Goats",
+  "slug": "goats",
+  "title": "Hausa goat (Dankasa)",
+  "note": "Our penned goats, sold singly or several at a time. Say what size you have in mind.",
+  "breed": "Hausa (Dankasa)",
+  "size": "Young or mature",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "goat-16"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-G02",
+  "category": "Goats",
+  "slug": "goats",
+  "title": "Goats in quantity",
+  "note": "For resale, festive buying and events. Ask us what is in the pens this week.",
+  "breed": "Hausa (Dankasa)",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "goat-17"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-P01",
+  "category": "Pigs",
+  "slug": "pigs",
+  "title": "Pigs from our pens",
+  "note": "Raised in our own pens, where the sows farrow and litters are reared. Tell us the size you are after.",
+  "size": "Young or mature",
+  "status": "Available",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "pig-10"
+  },
+  "updatedAt": ""
+ },
+ {
+  "id": "AKF-R01",
+  "category": "Rams & Sheep",
+  "slug": "rams-and-sheep",
+  "title": "Ram or sheep, sourced to order",
+  "note": "Not kept as standing stock. Tell us your date and the size you want, and we source it for you.",
+  "status": "Available on Preorder",
+  "price": null,
+  "priceNote": "",
+  "image": {
+   "kind": "library",
+   "id": "sheep-05"
+  },
+  "updatedAt": ""
+ }
+]

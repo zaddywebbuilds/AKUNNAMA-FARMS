@@ -2,22 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Img } from "./Img";
+import { ListingPhoto } from "./ListingPhoto";
 import { WhatsAppIcon, ArrowRight } from "./Button";
 import { contact } from "@/config/site";
-
-export type Listing = {
-  id: string;
-  imageId: string;
-  category: "Cattle" | "Goats" | "Pigs" | "Rams & Sheep";
-  slug: "cattle" | "goats" | "pigs" | "rams-and-sheep";
-  title: string;
-  note: string;
-  /** Only shown when the owner has confirmed it. */
-  breed?: string;
-  size?: string;
-  status: "Available" | "Available on Preorder" | "Reserved" | "Sold";
-};
+import { priceLabel, updatedLabel, type Listing } from "@/content/listings";
 
 const FILTERS = ["All", "Cattle", "Goats", "Pigs", "Rams & Sheep"] as const;
 
@@ -29,11 +17,13 @@ const statusStyles: Record<Listing["status"], string> = {
 };
 
 /**
- * Enquiry-driven marketplace.
+ * The marketplace.
  *
- * There is no confirmed inventory data, so this does not pretend to be a
- * stock list: no counts, no prices, no countdowns. Each card represents a
- * type of animal we keep and opens a WhatsApp conversation about it.
+ * A price is shown only where the farm has entered one. Where none has been
+ * entered the card says "on enquiry" and sends the buyer to WhatsApp, which
+ * is what every card did before prices were possible at all. Nothing here
+ * invents a figure, and a price carries the day it was last checked, so an
+ * old one is visibly old rather than quietly wrong.
  */
 export function Marketplace({ listings }: { listings: Listing[] }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -73,8 +63,8 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
             className="group flex flex-col overflow-hidden rounded-card border border-forest/12 bg-white shadow-lift transition-transform duration-500 hover:-translate-y-1.5"
           >
             <div className="relative overflow-hidden">
-              <Img
-                id={l.imageId}
+              <ListingPhoto
+                image={l.image}
                 sizes="(max-width: 768px) 100vw, 33vw"
                 imgClassName="transition-transform duration-[900ms] group-hover:scale-[1.07]"
               />
@@ -110,8 +100,22 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
                 ) : null}
                 <div className="flex justify-between gap-4">
                   <dt className="text-deep/55">Price</dt>
-                  <dd className="font-semibold text-forest">Based on size</dd>
+                  <dd
+                    className={
+                      l.price === null
+                        ? "font-semibold text-forest"
+                        : "font-display text-[1.05rem] font-extrabold text-forest"
+                    }
+                  >
+                    {priceLabel(l)}
+                  </dd>
                 </div>
+                {l.price !== null && updatedLabel(l) ? (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-deep/55">Price checked</dt>
+                    <dd className="text-deep/60">{updatedLabel(l)}</dd>
+                  </div>
+                ) : null}
                 <div className="flex justify-between gap-4">
                   <dt className="text-deep/55">Availability</dt>
                   <dd className="font-semibold text-forest">{l.status}</dd>
@@ -121,7 +125,7 @@ export function Marketplace({ listings }: { listings: Listing[] }) {
               <div className="mt-6 flex flex-col gap-2.5">
                 <a
                   href={`https://wa.me/${contact.whatsapp.e164}?text=${encodeURIComponent(
-                    `Hello Akunnama Farms, I saw livestock listing ${l.id} (${l.title}) on your website. Please confirm its current availability, price and purchase arrangements.`,
+                    `Hello Akunnama Farms, I saw livestock listing ${l.id} (${l.title}) on your website, shown at ${priceLabel(l)}. Please confirm its current availability and the purchase arrangements.`,
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

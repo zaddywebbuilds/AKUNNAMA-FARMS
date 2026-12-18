@@ -44,7 +44,8 @@ for cat,ids in CAT.items():
 # Each one is upscaled and sharpened, because phone video is only 360px wide.
 FRAMES=[('pigs','pig-01','v051',1.0),('pigs','pig-02','v052',5.0),('pigs','pig-03','v053',8.0),
         ('pigs','pig-04','v054',5.0),('pigs','pig-05','v008',5.0),('pigs','pig-06','v009',1.0),
-        ('sheep','sheep-03','v055',11.0),('sheep','sheep-04','v056',5.0)]
+        ('sheep','sheep-03','v055',11.0),('sheep','sheep-04','v056',5.0),
+        ('sheep','sheep-05','v056',3.0)]
 for cat,base,v,t in FRAMES:
     d=os.path.join(OUT,cat); os.makedirs(d,exist_ok=True)
     tmp='_source/pool/candidates/_%s.png'%base

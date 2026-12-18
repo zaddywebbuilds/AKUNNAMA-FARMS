@@ -1976,6 +1976,22 @@
   "src": "/assets/sheep/sheep-04-480.webp"
  },
  {
+  "id": "sheep-05",
+  "category": "sheep",
+  "source": "v056.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/sheep/sheep-05-480.webp"
+   }
+  ],
+  "src": "/assets/sheep/sheep-05-480.webp"
+ },
+ {
   "id": "team-07",
   "category": "team",
   "source": "i088.jpg",

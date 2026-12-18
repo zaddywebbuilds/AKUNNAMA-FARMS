@@ -137,6 +137,7 @@ export const alt: Record<string, string> = {
   "sheep-02": "A single sheep standing in the market pen before selection",
   "sheep-03": "A ram browsing in the green bush",
   "sheep-04": "A sheep feeding in the undergrowth on open land",
+  "sheep-05": "A sheep standing on open land at the farm",
   "meat-01": "Fresh meat cut and laid out on the butchering table",
   "meat-02": "Fresh meat on the butchering table beside banana leaves",
   "meat-03": "Close view of fresh cuts ready for a customer order",

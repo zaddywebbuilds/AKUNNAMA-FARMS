@@ -5,10 +5,10 @@ Written by `site/scripts/build-inventory.py`. Do not edit by hand: re-run the sc
 Every supplied photograph and video is on the website. Nothing from the client's folder is
 left out.
 
-- Images in production: **106**
+- Images in production: **107**
 - Video clips in production: **68**
-- Total media items: **174**, each appearing exactly once
-- Items shown only in the gallery: **50**
+- Total media items: **175**, each appearing exactly once
+- Items shown only in the gallery: **51**
 
 Items marked *Gallery* appear only in the gallery, which is built from media not placed
 anywhere else. The build fails if any item is placed twice. See `src/content/placements.ts`.
@@ -17,7 +17,7 @@ anywhere else. The build fails if any item is placed twice. See `src/content/pla
 
 | Kind | Count | How it is treated |
 |---|---|---|
-| Photographs | 106 | Used throughout as the farm's own evidence |
+| Photographs | 107 | Used throughout as the farm's own evidence |
 | Clips filmed at the farm | 25 | Captioned "filmed at the farm" |
 | Clips filmed at livestock markets | 38 | Captioned "filmed at the livestock market", never presented as the farm |
 | The farm's own promotional film | 1 | Captioned "the farm's own promotional film", because it is cut from several places |
@@ -99,7 +99,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `market-06` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.55 PM.jpeg` | home.story | Bull tethered to a post at the livestock market |
 | `market-07` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.56 PM (1).jpeg` | home.affordability | Marked bull standing at the cattle market |
 | `market-08` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.56 PM.jpeg` | home.delivery | Bull with market markings beside the loading lorry |
-| `market-09` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.57 PM.jpeg` | marketplace.rams | Long-horned bull at the livestock market |
+| `market-09` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.57 PM.jpeg` | Gallery | Long-horned bull at the livestock market |
 | `market-10` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.58 PM.jpeg` | cattle.hero | Cattle gathered at the market before transport |
 | `market-11` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.03.00 PM.jpeg` | Gallery | White bull with spotted markings at the market |
 | `market-12` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.03.03 PM.jpeg` | Gallery | Bull being inspected at the livestock market |
@@ -133,6 +133,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `sheep-02` | sheep | 607x1080 | `WhatsApp Image 2026-12-18 at 7.32.21 AM (1).jpeg` | rams.intro | A single sheep standing in the market pen before selection |
 | `sheep-03` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.23 AM.mp4` frame | rams.card | A ram browsing in the green bush |
 | `sheep-04` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` frame | livestock.cards | A sheep feeding in the undergrowth on open land |
+| `sheep-05` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` frame | marketplace.rams | A sheep standing on open land at the farm |
 | `team-01` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.22.45 PM.jpeg` | home.why | The Akunnama Farms team with cattle on the farm road |
 | `team-02` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.19 PM.jpeg` | about.team | Akunnama Farms workers in branded shirts at the farm shelter |
 | `team-03` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.50 PM (1).jpeg` | keeping.supporting | The Akunnama Farms team together with the herd |

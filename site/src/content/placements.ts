@@ -68,7 +68,7 @@ export const placements = {
     cattle: ["cattle-11", "cattle-14", "cattle-16"],
     goats: ["goat-16", "goat-17"],
     pigs: ["pig-10"],
-    rams: ["market-09"],
+    rams: ["sheep-05"],
   },
   purchaseSteps: {
     videos: [

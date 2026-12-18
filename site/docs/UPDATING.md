@@ -35,14 +35,58 @@ button, so the farm can tell at a glance which page an enquiry came from.
 Open `src/content/livestock.ts`. Each of cattle, goats and pigs has its headline,
 introduction paragraphs, the list of who buys them, and that category's FAQs.
 
-## 4. Change what the marketplace shows
+## 4. Change what the marketplace shows, and set prices
 
-Open `src/app/marketplace/page.tsx` and edit the `listings` array. Each entry needs a
-reference code, a photograph ID, a category and a short note.
+The animals on the marketplace live in `src/content/listings.json`, on their own,
+away from any page code. This is the file the editor writes to, and it can be
+edited by hand in the meantime. One entry looks like this:
 
-**When real prices and stock exist**, add them to each listing and show them in
-`src/components/Marketplace.tsx`, where the card currently reads "On enquiry". Do not
-publish a price that is not current. An out-of-date price costs more trust than no price.
+```json
+{
+  "id": "AKF-C01",
+  "category": "Cattle",
+  "slug": "cattle",
+  "title": "Fulani White cow",
+  "note": "The light coated cattle that make up our herd.",
+  "breed": "Fulani White",
+  "size": "Young or mature",
+  "status": "Available",
+  "price": 450000,
+  "priceNote": "per head",
+  "updatedAt": "2026-12-18",
+  "image": { "kind": "library", "id": "cattle-11" }
+}
+```
+
+- **`price`** is a plain number of naira, with no currency sign, no commas and
+  no decimals, or `null` for an animal quoted on enquiry. The card prints
+  `₦450,000`, and search engines are told the same figure.
+- **`priceNote`** qualifies it where it needs qualifying: `"per head"`,
+  `"from"`, or empty.
+- **`updatedAt`** is the day the price was last checked, as `YYYY-MM-DD`. The
+  card prints it beneath the price, and search engines are told to stop
+  treating the price as current a month later. **Change it whenever you change
+  a price.** A price with no date beside it is one nobody can trust.
+- **`status`** is one of `Available`, `Available on Preorder`, `Reserved` or
+  `Sold`, and sets both the badge and what search engines are told about
+  availability.
+- **`image`** is either `{ "kind": "library", "id": "cattle-11" }` for a
+  photograph already on the site, using any id from MEDIA-INVENTORY.md, or
+  `{ "kind": "upload", "url": "...", "w": 1200, "h": 1600, "alt": "..." }` for
+  one uploaded through the editor.
+- **`id`** is the reference the buyer quotes, and it is carried into the
+  WhatsApp message their enquiry opens with. Keep them unique.
+
+A photograph used by a listing is automatically kept out of the gallery, so it
+never appears twice.
+
+**The page explains itself differently once any price is set.** With none, it
+says the farm does not publish fixed prices. With one, it says the price shown
+is the one last checked and asks buyers to confirm before paying. Nothing to
+remember to change.
+
+A price that is wrong costs more trust than no price at all. Leave `price` as
+`null` rather than guess.
 
 ## 5. Add new photographs or videos
 

@@ -174,7 +174,7 @@ export default async function CategoryPage({
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {c.videos.map((v) => (
                 <div key={v} className="reveal">
-                  <VideoCard id={v} heading={c.singular} />
+                  <VideoCard id={v} heading={c.singular} onDark />
                 </div>
               ))}
             </div>

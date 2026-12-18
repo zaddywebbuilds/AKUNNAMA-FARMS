@@ -341,7 +341,7 @@ export default function HomePage() {
           <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {p.farmLifeVideos.map((v) => (
               <div key={v} className="reveal">
-                <VideoCard id={v} heading="animal" />
+                <VideoCard id={v} heading="animal" onDark />
               </div>
             ))}
           </div>

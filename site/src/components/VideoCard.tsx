@@ -25,6 +25,7 @@ export function VideoCard({
   enquire = true,
   heading,
   compact = false,
+  onDark = false,
 }: {
   id: string;
   caption?: string;
@@ -35,6 +36,8 @@ export function VideoCard({
   enquire?: boolean;
   heading?: string;
   compact?: boolean;
+  /** Set on a dark section, so the caption and button stay readable. */
+  onDark?: boolean;
 }) {
   const v = video(id);
   const isIllustration = v.context === "illustration";
@@ -173,7 +176,7 @@ export function VideoCard({
       </div>
 
       {caption && !compact ? (
-        <figcaption className="mt-3 text-[0.88rem] leading-relaxed text-deep/65">
+        <figcaption className={`mt-3 text-[0.88rem] leading-relaxed ${onDark ? "text-ivory/70" : "text-deep/65"}`}>
           {caption}
         </figcaption>
       ) : null}
@@ -189,9 +192,13 @@ export function VideoCard({
           })}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-forest/15 px-4 py-2 font-display text-[0.82rem] font-bold text-forest transition-colors hover:border-[#1f8f4e] hover:text-[#1f8f4e]"
+          className={`mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border-2 px-4 py-2 font-display text-[0.82rem] font-bold transition-colors ${
+            onDark
+              ? "border-ivory/30 text-ivory hover:border-gold hover:text-gold"
+              : "border-forest/15 text-forest hover:border-[#1f8f4e] hover:text-[#1f8f4e]"
+          }`}
         >
-          <WhatsAppIcon className="text-[#1f8f4e]" />
+          <WhatsAppIcon className={onDark ? "text-gold" : "text-[#1f8f4e]"} />
           Ask about this
         </a>
       ) : null}

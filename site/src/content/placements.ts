@@ -77,7 +77,7 @@ export const placements = {
       "step-pictures",
       "step-choose",
       "step-agree",
-      "market-clip-02",
+      "market-clip-37",
     ],
   },
   rams: {

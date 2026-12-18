@@ -32,7 +32,7 @@ const steps: { title: string; copy: string; video?: string }[] = [
   {
     title: "Collect or take delivery",
     copy: "Come to the farm for it, or we arrange delivery to your location.",
-    video: "market-clip-02",
+    video: "market-clip-37",
   },
 ];
 
@@ -43,23 +43,24 @@ export function PurchaseSteps({
 }) {
   return (
     <div>
-      <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      <ol className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-5">
         {steps.map((step, i) => (
           <li
             key={step.title}
-            className={`reveal relative flex flex-col overflow-hidden rounded-card border border-forest/10 shadow-lift ${
+            className={`reveal relative flex h-full flex-col overflow-hidden rounded-card border border-forest/10 shadow-lift ${
               tone === "soft" ? "bg-white" : "bg-neutral-soft"
             }`}
           >
             {step.video ? (
               <VideoCard
                 id={step.video}
+                ratio="16 / 9"
                 enquire={false}
                 compact
               />
             ) : null}
 
-            <div className="flex flex-1 flex-col p-5">
+            <div className="flex flex-1 flex-col p-5 pb-6">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold font-display text-[1rem] font-extrabold text-deep">
                 {i + 1}
               </span>

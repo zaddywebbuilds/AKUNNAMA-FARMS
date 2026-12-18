@@ -42,14 +42,14 @@ export const placements = {
   },
   livestock: {
     hero: "cattle-27",
-    cards: ["cattle-13", "goat-06", "pig-01"],
+    cards: ["cattle-13", "goat-06", "pig-01", "sheep-04"],
   },
   cattle: {
     hero: "market-10",
     intro: "cattle-01",
     gallery: ["cattle-02", "cattle-03", "cattle-04", "cattle-05", "cattle-06", "cattle-07"],
     sourcing: ["market-13", "market-17"],
-    videos: ["farm-cattle-pen", "farm-cow-track"],
+    videos: ["farm-cattle-pen", "farm-cow-track", "farm-herd-grazing"],
   },
   goats: {
     hero: "goat-03",
@@ -81,12 +81,15 @@ export const placements = {
     ],
   },
   rams: {
-    hero: "cattle-24",
-    intro: "market-03",
+    hero: "sheep-01",
+    intro: "sheep-02",
+    card: "sheep-03",
+    videos: ["farm-sheep-grazing", "farm-sheep-tethered"],
   },
   freshMeat: {
     hero: "market-02",
     supporting: "cattle-08",
+    cuts: ["meat-01", "meat-02", "meat-03"],
   },
   delivery: {
     hero: "team-05",
@@ -108,7 +111,7 @@ export const placements = {
   farmLife: {
     hero: "cattle-28",
     sections: ["cattle-29", "goat-01", "cattle-32"],
-    videos: ["farm-piglets-pen", "farm-pigs-trough", "farm-water-channel"],
+    videos: ["farm-piglets-pen", "farm-pigs-trough", "farm-water-channel", "farm-cattle-road"],
     sourcingVideos: ["market-clip-01", "market-clip-20"],
   },
   gallery: {

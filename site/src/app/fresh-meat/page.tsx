@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
+import { MediaTile } from "@/components/MediaTile";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
+import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { LivestockRequest } from "@/components/LivestockRequest";
 import { placements } from "@/content/placements";
 import { location, waLink } from "@/config/site";
@@ -82,6 +84,30 @@ export default function FreshMeatPage() {
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
+            eyebrow="Our own photographs"
+            title="Meat Cut for a Customer Order"
+            lede="Photographed at the farm after slaughter. Tap any picture to ask us about meat supply on WhatsApp."
+          />
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {p.cuts.map((id) => (
+              <MediaTile
+                key={id}
+                id={id}
+                heading="fresh meat"
+                note="Ask about meat supply"
+                ratio="3 / 4"
+                sizes="(max-width: 640px) 100vw, 30vw"
+                className="reveal"
+              />
+            ))}
+          </div>
+          <ProvenanceNote className="mt-7" />
+        </div>
+      </Section>
+
+      <Section tone="soft" className="py-8 md:py-11">
+        <div className="wrap">
+          <SectionHead
             eyebrow="Who we supply"
             title="From One Household to a Full Kitchen"
           />
@@ -103,7 +129,7 @@ export default function FreshMeatPage() {
         </div>
       </Section>
 
-      <Section tone="soft" className="py-8 md:py-11">
+      <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <SectionHead

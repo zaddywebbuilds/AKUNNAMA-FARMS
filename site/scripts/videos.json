@@ -1,0 +1,374 @@
+[
+ {
+  "id": "farm-cow-track",
+  "source": "v012.mp4",
+  "context": "farm",
+  "alt": "A cow on the farm track at Akunnama Farms"
+ },
+ {
+  "id": "farm-cattle-pen",
+  "source": "v021.mp4",
+  "context": "farm",
+  "alt": "Cattle in the pen at the farm"
+ },
+ {
+  "id": "farm-loading-cattle",
+  "source": "v022.mp4",
+  "context": "farm",
+  "alt": "Loading a cow for a customer delivery"
+ },
+ {
+  "id": "farm-herd-palms",
+  "source": "v023.mp4",
+  "context": "farm",
+  "alt": "The herd moving through the farm among the palms"
+ },
+ {
+  "id": "farm-cow-browsing",
+  "source": "v024.mp4",
+  "context": "farm",
+  "alt": "A cow browsing on the farm land"
+ },
+ {
+  "id": "farm-cattle-yard",
+  "source": "v025.mp4",
+  "context": "farm",
+  "alt": "Cattle in the yard at the farm"
+ },
+ {
+  "id": "farm-cattle-feeding",
+  "source": "v026.mp4",
+  "context": "farm",
+  "alt": "Cattle feeding on the farm"
+ },
+ {
+  "id": "farm-piglets-pen",
+  "source": "v007.mp4",
+  "context": "farm",
+  "alt": "Piglets in the concrete pen at the farm"
+ },
+ {
+  "id": "farm-pigs-trough",
+  "source": "v008.mp4",
+  "context": "farm",
+  "alt": "Pigs at the trough in the farm pen"
+ },
+ {
+  "id": "farm-pigs-resting",
+  "source": "v009.mp4",
+  "context": "farm",
+  "alt": "Pigs resting in the pen at the farm"
+ },
+ {
+  "id": "farm-water-channel",
+  "source": "v010.mp4",
+  "context": "farm",
+  "alt": "The water channel that supplies the pens"
+ },
+ {
+  "id": "farm-water-supply",
+  "source": "v011.mp4",
+  "context": "farm",
+  "alt": "Water running through the farm pens"
+ },
+ {
+  "id": "farm-sow-piglets",
+  "source": "v051.mp4",
+  "context": "farm",
+  "alt": "A sow with her piglets at the farm"
+ },
+ {
+  "id": "farm-pigs-pen",
+  "source": "v052.mp4",
+  "context": "farm",
+  "alt": "Pigs in the pen at Akunnama Farms"
+ },
+ {
+  "id": "farm-pig-feeding",
+  "source": "v053.mp4",
+  "context": "farm",
+  "alt": "A pig feeding at the trough"
+ },
+ {
+  "id": "farm-pig-litter",
+  "source": "v054.mp4",
+  "context": "farm",
+  "alt": "A litter of piglets at the farm"
+ },
+ {
+  "id": "market-clip-01",
+  "source": "v001.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-02",
+  "source": "v002.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-03",
+  "source": "v003.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-04",
+  "source": "v004.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-05",
+  "source": "v005.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-06",
+  "source": "v006.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-07",
+  "source": "v013.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-08",
+  "source": "v014.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-09",
+  "source": "v015.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-10",
+  "source": "v016.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-11",
+  "source": "v017.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-12",
+  "source": "v018.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-13",
+  "source": "v019.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-14",
+  "source": "v020.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-15",
+  "source": "v027.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-16",
+  "source": "v028.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-17",
+  "source": "v029.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-18",
+  "source": "v030.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-19",
+  "source": "v031.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-20",
+  "source": "v032.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-21",
+  "source": "v033.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-22",
+  "source": "v034.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-23",
+  "source": "v035.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-24",
+  "source": "v036.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-25",
+  "source": "v037.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-26",
+  "source": "v038.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-27",
+  "source": "v039.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-28",
+  "source": "v040.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-29",
+  "source": "v041.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-30",
+  "source": "v042.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-31",
+  "source": "v043.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-32",
+  "source": "v044.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-33",
+  "source": "v045.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-34",
+  "source": "v046.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-35",
+  "source": "v047.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-36",
+  "source": "v048.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-37",
+  "source": "v049.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "market-clip-38",
+  "source": "v050.mp4",
+  "context": "market",
+  "alt": "Cattle at the livestock market where Akunnama Farms selects stock"
+ },
+ {
+  "id": "step-enquiry",
+  "source": "akunnama-farms-customer-enquiry-v3.mp4",
+  "context": "illustration",
+  "alt": "Illustration of a customer sending a WhatsApp message asking about cattle"
+ },
+ {
+  "id": "step-pictures",
+  "source": "akunnama-farms-worker-cattle.mp4",
+  "context": "illustration",
+  "alt": "Illustration of a farm worker photographing a cow and sending the picture to a buyer"
+ },
+ {
+  "id": "step-choose",
+  "source": "akunnama-farms-commercial-8s-v2.mp4",
+  "context": "illustration",
+  "alt": "Illustration showing cattle, goats and pigs"
+ },
+ {
+  "id": "step-agree",
+  "source": "akunnama-farms-inspection-handshake-v2.mp4",
+  "context": "illustration",
+  "alt": "Illustration of a buyer and a seller agreeing a livestock purchase"
+ },
+ {
+  "id": "farm-sheep-grazing",
+  "source": "v055.mp4",
+  "context": "farm",
+  "alt": "A ram browsing in the green bush"
+ },
+ {
+  "id": "farm-sheep-tethered",
+  "source": "v056.mp4",
+  "context": "farm",
+  "alt": "A tethered sheep feeding in the undergrowth"
+ },
+ {
+  "id": "farm-cattle-road",
+  "source": "v057.mp4",
+  "context": "farm",
+  "alt": "Cattle being walked along the red earth road"
+ },
+ {
+  "id": "farm-herd-grazing",
+  "source": "v058.mp4",
+  "context": "farm",
+  "alt": "The herd grazing together on open grassland"
+ }
+]

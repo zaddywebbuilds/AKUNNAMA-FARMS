@@ -49,17 +49,33 @@ publish a price that is not current. An out-of-date price costs more trust than 
 New media must be processed into web-ready sizes first. The farm's originals stay
 untouched in `_source/`.
 
-1. Put the new files in the project's `_source/` folder.
-2. Run the asset build script to generate the WebP sizes and record the file in
-   `src/content/media-manifest.json`:
+1. Copy the new file into `_source/pool/img/` as the next free `iNNN.jpg`, or into
+   `_source/pool/vid/` as the next free `vNNN.mp4`, and add a line for it in
+   `_source/pool/source-map.json` recording the client's own filename and its MD5. The
+   MD5 is how we tell a genuinely new file from a copy WhatsApp has sent twice.
+2. For a photograph, add its number to the right category in `site/scripts/build-assets.py`.
+   For a clip, add a row to `site/scripts/videos.json` giving it an id, its source file,
+   where it was filmed (`farm`, `market` or `illustration`) and a description.
+3. Run the build scripts:
 
    ```bash
    python site/scripts/build-assets.py
+   python site/scripts/build-videos.py
+   python site/scripts/build-inventory.py
    ```
-3. Add an alt text for it in `src/content/media.ts`. This is what screen readers and
-   Google read, so describe what is actually in the picture.
-4. If it should appear in a specific section, add its ID to `src/content/placements.ts`.
+
+   The first two write the WebP sizes, the MP4s and the posters, and record everything in
+   `src/content/media-manifest.json` and `src/content/video-manifest.json`. A clip is only
+   re-encoded when its MP4 is missing, so re-running is quick. The third rewrites
+   `docs/MEDIA-INVENTORY.md`.
+4. Add an alt text for a photograph in `src/content/media.ts`. This is what screen readers
+   and Google read, so describe what is actually in the picture.
+5. If it should appear in a specific section, add its ID to `src/content/placements.ts`.
    If you do not, it automatically appears in the gallery.
+
+**Say where a clip was filmed, honestly.** The `context` in `videos.json` decides the
+caption printed under it: footage from a livestock market is never captioned as the farm's
+own.
 
 **The no-repeats rule is enforced by the code.** If you place the same photograph in two
 sections, the build fails with a message naming the duplicate. Remove one of them.

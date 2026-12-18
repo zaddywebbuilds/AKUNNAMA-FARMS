@@ -16,6 +16,8 @@ CAT={
  'market':[9,19,20,21,47,48,49,50,51,52,53,54,55,56,57,58,60,61,62,63],
  'goats':[22,23,64,65,66,67,68,72,74,75,76,77,78,79,80,81,82],
  'founder':[12,14,16],'team':[13,17,18],'herd':[15],
+ # Sheep photographed at the livestock market, and meat butchered for a customer order.
+ 'sheep':[83,84],'meat':[85,86,87],
 }
 WIDTHS=[480,960,1600]
 os.makedirs(OUT,exist_ok=True)
@@ -38,20 +40,39 @@ for cat,ids in CAT.items():
             entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
         entry['src']=entry['srcset'][-1]['file']
         manifest.append(entry)
-# pigs from video frames
-d=os.path.join(OUT,'pigs'); os.makedirs(d,exist_ok=True)
-PIGF=[('pig-01','v051',1.0),('pig-02','v052',5.0),('pig-03','v053',8.0),('pig-04','v054',5.0),('pig-05','v008',5.0),('pig-06','v009',1.0)]
-for base,v,t in PIGF:
+# Stills cut from the farm's own video, for subjects we have no photograph of.
+# Each one is upscaled and sharpened, because phone video is only 360px wide.
+FRAMES=[('pigs','pig-01','v051',1.0),('pigs','pig-02','v052',5.0),('pigs','pig-03','v053',8.0),
+        ('pigs','pig-04','v054',5.0),('pigs','pig-05','v008',5.0),('pigs','pig-06','v009',1.0),
+        ('sheep','sheep-03','v055',11.0),('sheep','sheep-04','v056',5.0)]
+for cat,base,v,t in FRAMES:
+    d=os.path.join(OUT,cat); os.makedirs(d,exist_ok=True)
     tmp='_source/pool/candidates/_%s.png'%base
     subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i','%s/vid/%s.mp4'%(POOL,v),'-frames:v','1','-vf','scale=iw*2.5:ih*2.5:flags=lanczos,unsharp=5:5:0.6',tmp,'-y'],check=True)
     im=Image.open(tmp).convert('RGB')
-    entry={'id':base,'category':'pigs','source':v+'.mp4 frame','w':im.width,'h':im.height,
+    entry={'id':base,'category':cat,'source':v+'.mp4 frame','w':im.width,'h':im.height,
            'orientation':'portrait' if im.height>im.width else 'landscape','srcset':[]}
     for w in WIDTHS:
         if w>im.width and entry['srcset']: continue
         r=im.copy(); r.thumbnail((w,int(w*3)),Image.LANCZOS)
         fn='%s-%d.webp'%(base,r.width); r.save(os.path.join(d,fn),'WEBP',quality=80,method=6)
-        entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/pigs/%s'%fn})
+        entry['srcset'].append({'w':r.width,'h':r.height,'file':'/assets/%s/%s'%(cat,fn)})
     entry['src']=entry['srcset'][-1]['file']; manifest.append(entry); os.remove(tmp)
+
+# ---------------------------------------------------------------------------
+# Images that were prepared by hand rather than by the loops above: the brand
+# flyer, a goat photograph cropped out of a phone screenshot, one extra market
+# photograph, and stills cut from the farm's own video for pigs and for the
+# team. Their WebP files live in site/public/assets and are committed with the
+# repository, so this file records their manifest entries verbatim.
+# ---------------------------------------------------------------------------
+extras = json.load(open(os.path.join(os.path.dirname(__file__), 'extra-media.json'), encoding='utf-8'))
+for e in extras:
+    for s in e['srcset']:
+        if not os.path.exists('site/public' + s['file']):
+            raise SystemExit('Missing hand-prepared asset: ' + s['file'])
+manifest.extend(extras)
+
 json.dump(manifest,open('_source/media-manifest.json','w'),indent=1)
+shutil.copyfile('_source/media-manifest.json','site/src/content/media-manifest.json')
 print('images processed:',len(manifest))

@@ -752,5 +752,57 @@
   "orientation": "landscape",
   "bytes": 563832,
   "alt": "Illustration of a buyer and a seller agreeing a livestock purchase"
+ },
+ {
+  "id": "farm-sheep-grazing",
+  "src": "/assets/videos/farm-sheep-grazing.mp4",
+  "poster": "/assets/videos/farm-sheep-grazing-poster.webp",
+  "source": "v055.mp4",
+  "context": "farm",
+  "duration": 12.9,
+  "w": 360,
+  "h": 640,
+  "orientation": "portrait",
+  "bytes": 1523229,
+  "alt": "A ram browsing in the green bush"
+ },
+ {
+  "id": "farm-sheep-tethered",
+  "src": "/assets/videos/farm-sheep-tethered.mp4",
+  "poster": "/assets/videos/farm-sheep-tethered-poster.webp",
+  "source": "v056.mp4",
+  "context": "farm",
+  "duration": 14.4,
+  "w": 360,
+  "h": 640,
+  "orientation": "portrait",
+  "bytes": 1512985,
+  "alt": "A tethered sheep feeding in the undergrowth"
+ },
+ {
+  "id": "farm-cattle-road",
+  "src": "/assets/videos/farm-cattle-road.mp4",
+  "poster": "/assets/videos/farm-cattle-road-poster.webp",
+  "source": "v057.mp4",
+  "context": "farm",
+  "duration": 2.3,
+  "w": 464,
+  "h": 832,
+  "orientation": "portrait",
+  "bytes": 326842,
+  "alt": "Cattle being walked along the red earth road"
+ },
+ {
+  "id": "farm-herd-grazing",
+  "src": "/assets/videos/farm-herd-grazing.mp4",
+  "poster": "/assets/videos/farm-herd-grazing-poster.webp",
+  "source": "v058.mp4",
+  "context": "farm",
+  "duration": 16.4,
+  "w": 352,
+  "h": 624,
+  "orientation": "portrait",
+  "bytes": 1812934,
+  "alt": "The herd grazing together on open grassland"
  }
 ]

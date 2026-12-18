@@ -1,12 +1,14 @@
 # Media inventory and usage manifest
 
+Written by `site/scripts/build-inventory.py`. Do not edit by hand: re-run the script.
+
 Every supplied photograph and video is on the website. Nothing from the client's folder is
 left out.
 
-- Images in production: **98**
-- Video clips in production: **58**
-- Total media items: **156**, each appearing exactly once
-- Duplicate files found in the supplied folder and discarded: **70** (byte-identical copies)
+- Images in production: **105**
+- Video clips in production: **62**
+- Total media items: **167**, each appearing exactly once
+- Items shown only in the gallery: **51**
 
 Items marked *Gallery* appear only in the gallery, which is built from media not placed
 anywhere else. The build fails if any item is placed twice. See `src/content/placements.ts`.
@@ -15,8 +17,8 @@ anywhere else. The build fails if any item is placed twice. See `src/content/pla
 
 | Kind | Count | How it is treated |
 |---|---|---|
-| Photographs taken at the farm | most of the 98 | Used throughout as the farm's own evidence |
-| Clips filmed at the farm | 16 | Captioned "filmed at the farm" |
+| Photographs | 105 | Used throughout as the farm's own evidence |
+| Clips filmed at the farm | 20 | Captioned "filmed at the farm" |
 | Clips filmed at livestock markets | 38 | Captioned "filmed at the livestock market", never presented as the farm |
 | Generated illustrations | 4 clips + the hero artwork | Captioned "illustration, not farm footage". No enquiry button, because there is no real animal in them |
 
@@ -55,7 +57,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `cattle-21` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.04 PM.jpeg` | bulk.hero | White cow standing on the red earth at the farm |
 | `cattle-22` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.06 PM (1).jpeg` | home.marketplace | Head and horns of a white Fulani cow |
 | `cattle-23` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.06 PM.jpeg` | bulk.supply | White cow standing in the bush beside the farm |
-| `cattle-24` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.07 PM (2).jpeg` | rams.hero | Herd of cattle gathered beside the farm buildings |
+| `cattle-24` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.07 PM (2).jpeg` | Gallery | Herd of cattle gathered beside the farm buildings |
 | `cattle-25` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.08 PM (1).jpeg` | about.story | Cattle standing together in the farm compound |
 | `cattle-26` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.08 PM.jpeg` | about.care | Cattle feeding from a bowl in the farm yard |
 | `cattle-27` | cattle | 780x1052 | `WhatsApp Image 2026-12-16 at 7.00.10 PM (1).jpeg` | livestock.hero | Group of white cattle in the compound |
@@ -90,7 +92,7 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `herd-01` | herd | 810x1080 | `WhatsApp Image 2026-12-16 at 7.24.25 PM.jpeg` | home.finalCta | Branded cattle moving together along the farm track |
 | `market-01` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.53 PM.jpeg` | Gallery | Cattle at a livestock market where Akunnama Farms sources stock |
 | `market-02` | market | 1080x810 | `WhatsApp Image 2026-12-16 at 7.28.51 PM.jpeg` | freshMeat.hero | Large white bull at the livestock market |
-| `market-03` | market | 1080x810 | `WhatsApp Image 2026-12-16 at 7.29.04 PM.jpeg` | rams.intro | Marked bull beside a transport lorry at the cattle market |
+| `market-03` | market | 1080x810 | `WhatsApp Image 2026-12-16 at 7.29.04 PM.jpeg` | Gallery | Marked bull beside a transport lorry at the cattle market |
 | `market-04` | market | 1080x608 | `WhatsApp Image 2026-12-16 at 7.30.04 PM.jpeg` | delivery.supporting | Cattle tethered at the livestock market |
 | `market-05` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.55 PM (1).jpeg` | home.galleryPreview | Heavy long-horned bull at the cattle market |
 | `market-06` | market | 1280x960 | `WhatsApp Image 2026-12-16 at 7.02.55 PM.jpeg` | home.story | Bull tethered to a post at the livestock market |
@@ -109,89 +111,100 @@ reference and a link to the picture, so the farm can see which animal the custom
 | `market-19` | market | 1000x563 | `WhatsApp Image 2026-12-16 at 7.09.20 PM.jpeg` | Gallery | Cattle and buyers at the livestock market |
 | `market-20` | market | 1000x563 | `WhatsApp Image 2026-12-16 at 7.09.26 PM.jpeg` | bulk.supply | Bull standing among the herd at the market |
 | `market-21` | market | 563x1000 | `WhatsApp Image 2026-12-16 at 7.09.16 PM.jpeg` | Gallery | Cattle being moved at the livestock market |
-| `pig-01` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | livestock.cards | Sow with her piglets in the pen at Akunnama Farms |
-| `pig-02` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` | home.marketplace | Pig at the feeding trough in the farm pen |
-| `pig-03` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` | home.categoryPigs | Pig at the water trough in the concrete pen |
-| `pig-04` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` | home.galleryPreview | Sow nursing a litter of piglets in the pen |
-| `pig-05` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 6.59.34 PM.mp4` | pigs.hero | Piglets in the farm pen at Akunnama Farms |
-| `pig-06` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 6.59.39 PM.mp4` | pigs.intro | Sow resting in the concrete pig pen |
-| `pig-07` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | pigs.gallery | Piglets feeding beside the sow in the pen |
-| `pig-08` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` | pigs.gallery | Pig drinking at the trough in the farm pen |
-| `pig-09` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` | pigs.gallery | Piglets together in the bedding of the pig pen |
-| `pig-10` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` | marketplace.pigs | Pigs in the concrete pen at Akunnama Farms |
-| `pig-11` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | home.reservation | Sow and piglets together in the farm pen |
-| `pig-12` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` | home.farmVisit | Pig at the edge of the trough in the pen |
-| `pig-13` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` | Gallery | Pigs in the pen at Akunnama Farms |
-| `pig-14` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` | Gallery | Piglets feeding in the pig pen |
+| `meat-01` | meat | 780x1052 | `WhatsApp Image 2026-12-18 at 7.37.27 AM.jpeg` | freshMeat.cuts | Fresh meat cut and laid out on the butchering table |
+| `meat-02` | meat | 780x1052 | `WhatsApp Image 2026-12-18 at 7.37.27 AM (1).jpeg` | freshMeat.cuts | Fresh meat on the butchering table beside banana leaves |
+| `meat-03` | meat | 780x1052 | `WhatsApp Image 2026-12-18 at 7.37.28 AM.jpeg` | freshMeat.cuts | Close view of fresh cuts ready for a customer order |
+| `pig-01` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` frame | livestock.cards | Sow with her piglets in the pen at Akunnama Farms |
+| `pig-02` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` frame | home.marketplace | Pig at the feeding trough in the farm pen |
+| `pig-03` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` frame | home.categoryPigs | Pig at the water trough in the concrete pen |
+| `pig-04` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` frame | home.galleryPreview | Sow nursing a litter of piglets in the pen |
+| `pig-05` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 6.59.34 PM.mp4` frame | pigs.hero | Piglets in the farm pen at Akunnama Farms |
+| `pig-06` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 6.59.39 PM.mp4` frame | pigs.intro | Sow resting in the concrete pig pen |
+| `pig-07` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` frame | pigs.gallery | Piglets feeding beside the sow in the pen |
+| `pig-08` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` frame | pigs.gallery | Pig drinking at the trough in the farm pen |
+| `pig-09` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` frame | pigs.gallery | Piglets together in the bedding of the pig pen |
+| `pig-10` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` frame | marketplace.pigs | Pigs in the concrete pen at Akunnama Farms |
+| `pig-11` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` frame | home.reservation | Sow and piglets together in the farm pen |
+| `pig-12` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` frame | home.farmVisit | Pig at the edge of the trough in the pen |
+| `pig-13` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` frame | Gallery | Pigs in the pen at Akunnama Farms |
+| `pig-14` | pigs | 900x1600 | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` frame | Gallery | Piglets feeding in the pig pen |
+| `sheep-01` | sheep | 607x1080 | `WhatsApp Image 2026-12-18 at 7.32.21 AM.jpeg` | rams.hero | Sheep in the pens at the livestock market where Akunnama Farms sources rams |
+| `sheep-02` | sheep | 607x1080 | `WhatsApp Image 2026-12-18 at 7.32.21 AM (1).jpeg` | rams.intro | A single sheep standing in the market pen before selection |
+| `sheep-03` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.23 AM.mp4` frame | rams.card | A ram browsing in the green bush |
+| `sheep-04` | sheep | 900x1600 | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` frame | livestock.cards | A sheep feeding in the undergrowth on open land |
 | `team-01` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.22.45 PM.jpeg` | home.why | The Akunnama Farms team with cattle on the farm road |
 | `team-02` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.19 PM.jpeg` | about.team | Akunnama Farms workers in branded shirts at the farm shelter |
 | `team-03` | team | 810x1080 | `WhatsApp Image 2026-12-16 at 7.25.50 PM (1).jpeg` | about.hero | The Akunnama Farms team together with the herd |
-| `team-04` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` | farmVisits.supporting | Farm hands loading cattle for a customer order |
-| `team-05` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` | delivery.hero | Preparing cattle for transport from the farm |
-| `team-06` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.03.21 PM.mp4` | farmVisits.supporting | Handling cattle at the livestock market |
+| `team-04` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` frame | farmVisits.supporting | Farm hands loading cattle for a customer order |
+| `team-05` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` frame | delivery.hero | Preparing cattle for transport from the farm |
+| `team-06` | team | 900x1600 | `WhatsApp Video 2026-12-16 at 7.03.21 PM.mp4` frame | farmVisits.supporting | Handling cattle at the livestock market |
 
 ## Videos
 
 | ID | Origin | Seconds | Size | Original file | Placement | Description |
 |---|---|---|---|---|---|---|
-| `farm-cattle-feeding` | farm | 8.9 | 0.79 MB | `WhatsApp Video 2026-12-16 at 7.06.23 PM.mp4` | home.farmLifeVideos | Cattle feeding on the farm |
-| `farm-cattle-pen` | farm | 12.4 | 0.57 MB | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` | cattle.videos | Cattle in the pen at the farm |
-| `farm-cattle-yard` | farm | 4.8 | 0.24 MB | `WhatsApp Video 2026-12-16 at 7.06.21 PM.mp4` | home.farmLifeVideos | Cattle in the yard at the farm |
-| `farm-cow-browsing` | farm | 12.3 | 1.34 MB | `WhatsApp Video 2026-12-16 at 7.01.35 PM.mp4` | about.video | A cow browsing on the farm land |
-| `farm-cow-track` | farm | 15.2 | 1.12 MB | `WhatsApp Video 2026-12-16 at 7.00.11 PM.mp4` | cattle.videos | A cow on the farm track at Akunnama Farms |
-| `farm-herd-palms` | farm | 27.9 | 1.96 MB | `WhatsApp Video 2026-12-16 at 7.01.34 PM.mp4` | home.introVideo | The herd moving through the farm among the palms |
-| `farm-loading-cattle` | farm | 23.5 | 1.66 MB | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` | bulk.video | Loading a cow for a customer delivery |
-| `farm-pig-feeding` | farm | 16.8 | 0.68 MB | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` | pigs.videos | A pig feeding at the trough |
-| `farm-pig-litter` | farm | 23.7 | 0.74 MB | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` | pigs.videos | A litter of piglets at the farm |
-| `farm-piglets-pen` | farm | 31.3 | 1.96 MB | `WhatsApp Video 2026-12-16 at 6.59.30 PM.mp4` | farmLife.videos | Piglets in the concrete pen at the farm |
-| `farm-pigs-pen` | farm | 17.4 | 0.42 MB | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` | pigs.videos | Pigs in the pen at Akunnama Farms |
-| `farm-pigs-resting` | farm | 21.4 | 1.07 MB | `WhatsApp Video 2026-12-16 at 6.59.39 PM.mp4` | Gallery | Pigs resting in the pen at the farm |
-| `farm-pigs-trough` | farm | 21.8 | 1.07 MB | `WhatsApp Video 2026-12-16 at 6.59.34 PM.mp4` | farmLife.videos | Pigs at the trough in the farm pen |
-| `farm-sow-piglets` | farm | 14.7 | 0.45 MB | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | home.farmLifeVideos | A sow with her piglets at the farm |
-| `farm-water-channel` | farm | 20.2 | 0.78 MB | `WhatsApp Video 2026-12-16 at 6.59.44 PM.mp4` | farmLife.videos | The water channel that supplies the pens |
-| `farm-water-supply` | farm | 26.8 | 1.22 MB | `WhatsApp Video 2026-12-16 at 6.59.51 PM.mp4` | farmVisits.video | Water running through the farm pens |
-| `step-agree` | illustration | 8.0 | 0.56 MB | `akunnama-farms-inspection-handshake-v2.mp4` | purchaseSteps.videos | Illustration of a buyer and a seller agreeing a livestock purchase |
-| `step-choose` | illustration | 8.0 | 1.02 MB | `akunnama-farms-commercial-8s-v2.mp4` | purchaseSteps.videos | Illustration showing cattle, goats and pigs |
-| `step-enquiry` | illustration | 8.0 | 0.24 MB | `akunnama-farms-customer-enquiry-v3.mp4` | purchaseSteps.videos | Illustration of a customer sending a WhatsApp message asking about cattle |
-| `step-pictures` | illustration | 8.0 | 0.32 MB | `akunnama-farms-worker-cattle.mp4` | purchaseSteps.videos | Illustration of a farm worker photographing a cow and sending the picture to a buyer |
-| `market-clip-01` | market | 14.3 | 1.15 MB | `WhatsApp Video 2026-12-16 at 7.00.08 PM.mp4` | farmLife.sourcingVideos | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-02` | market | 24.0 | 1.1 MB | `WhatsApp Video 2026-12-16 at 7.00.55 PM.mp4` | purchaseSteps.videos | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-03` | market | 46.8 | 3.77 MB | `WhatsApp Video 2026-12-16 at 7.29.37 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-04` | market | 27.6 | 2.88 MB | `WhatsApp Video 2026-12-16 at 7.30.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-05` | market | 7.2 | 0.5 MB | `WhatsApp Video 2026-12-16 at 7.30.25 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-06` | market | 23.9 | 2.39 MB | `WhatsApp Video 2026-12-16 at 7.30.31 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-07` | market | 13.2 | 1.05 MB | `WhatsApp Video 2026-12-16 at 7.00.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-08` | market | 10.6 | 0.87 MB | `WhatsApp Video 2026-12-16 at 7.00.18 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-09` | market | 11.5 | 0.78 MB | `WhatsApp Video 2026-12-16 at 7.00.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-10` | market | 11.1 | 1.03 MB | `WhatsApp Video 2026-12-16 at 7.00.29 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-11` | market | 18.8 | 1.52 MB | `WhatsApp Video 2026-12-16 at 7.00.34 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-12` | market | 17.7 | 1.57 MB | `WhatsApp Video 2026-12-16 at 7.00.40 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-13` | market | 17.0 | 1.41 MB | `WhatsApp Video 2026-12-16 at 7.00.48 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-14` | market | 21.3 | 2.24 MB | `WhatsApp Video 2026-12-16 at 7.01.11 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-15` | market | 21.8 | 2.64 MB | `WhatsApp Video 2026-12-16 at 7.02.54 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-16` | market | 28.6 | 3.23 MB | `WhatsApp Video 2026-12-16 at 7.02.57 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-17` | market | 46.7 | 6.55 MB | `WhatsApp Video 2026-12-16 at 7.02.58 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-18` | market | 2.8 | 0.45 MB | `WhatsApp Video 2026-12-16 at 7.03.02 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-19` | market | 55.1 | 7.54 MB | `WhatsApp Video 2026-12-16 at 7.03.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-20` | market | 43.7 | 6.89 MB | `WhatsApp Video 2026-12-16 at 7.06.04 PM.mp4` | farmLife.sourcingVideos | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-21` | market | 58.4 | 4.46 MB | `WhatsApp Video 2026-12-16 at 7.06.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-22` | market | 15.9 | 2.01 MB | `WhatsApp Video 2026-12-16 at 7.06.19 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-23` | market | 21.4 | 1.76 MB | `WhatsApp Video 2026-12-16 at 7.06.27 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-24` | market | 29.4 | 2.34 MB | `WhatsApp Video 2026-12-16 at 7.06.44 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-25` | market | 33.8 | 2.91 MB | `WhatsApp Video 2026-12-16 at 7.06.50 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-26` | market | 67.7 | 5.88 MB | `WhatsApp Video 2026-12-16 at 7.07.02 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-27` | market | 6.1 | 0.39 MB | `WhatsApp Video 2026-12-16 at 7.07.12 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-28` | market | 17.8 | 0.96 MB | `WhatsApp Video 2026-12-16 at 7.09.00 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-29` | market | 27.0 | 2.6 MB | `WhatsApp Video 2026-12-16 at 7.09.06 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-30` | market | 50.2 | 3.51 MB | `WhatsApp Video 2026-12-16 at 7.09.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-31` | market | 12.9 | 1.24 MB | `WhatsApp Video 2026-12-16 at 7.09.23 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-32` | market | 26.1 | 1.92 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM (1).mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-33` | market | 21.6 | 2.21 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM (2).mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-34` | market | 94.2 | 6.64 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-35` | market | 25.4 | 1.95 MB | `WhatsApp Video 2026-12-16 at 7.09.47 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-36` | market | 39.6 | 1.53 MB | `WhatsApp Video 2026-12-16 at 7.09.48 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-37` | market | 14.1 | 0.95 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM (1).mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
-| `market-clip-38` | market | 15.6 | 1.22 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `farm-cattle-feeding` | farm | 8.9 | 0.75 MB | `WhatsApp Video 2026-12-16 at 7.06.23 PM.mp4` | home.farmLifeVideos | Cattle feeding on the farm |
+| `farm-cattle-pen` | farm | 12.4 | 0.55 MB | `WhatsApp Video 2026-12-16 at 7.01.16 PM.mp4` | cattle.videos | Cattle in the pen at the farm |
+| `farm-cattle-road` | farm | 2.3 | 0.31 MB | `WhatsApp Video 2026-12-18 at 7.32.28 AM.mp4` | farmLife.videos | Cattle being walked along the red earth road |
+| `farm-cattle-yard` | farm | 4.8 | 0.23 MB | `WhatsApp Video 2026-12-16 at 7.06.21 PM.mp4` | home.farmLifeVideos | Cattle in the yard at the farm |
+| `farm-cow-browsing` | farm | 12.3 | 1.28 MB | `WhatsApp Video 2026-12-16 at 7.01.35 PM.mp4` | about.video | A cow browsing on the farm land |
+| `farm-cow-track` | farm | 15.2 | 1.07 MB | `WhatsApp Video 2026-12-16 at 7.00.11 PM.mp4` | cattle.videos | A cow on the farm track at Akunnama Farms |
+| `farm-herd-grazing` | farm | 16.4 | 1.73 MB | `WhatsApp Video 2026-12-18 at 7.32.37 AM.mp4` | cattle.videos | The herd grazing together on open grassland |
+| `farm-herd-palms` | farm | 27.9 | 1.87 MB | `WhatsApp Video 2026-12-16 at 7.01.34 PM.mp4` | home.introVideo | The herd moving through the farm among the palms |
+| `farm-loading-cattle` | farm | 23.5 | 1.58 MB | `WhatsApp Video 2026-12-16 at 7.01.27 PM.mp4` | bulk.video | Loading a cow for a customer delivery |
+| `farm-pig-feeding` | farm | 16.8 | 0.65 MB | `WhatsApp Video 2026-12-16 at 7.32.49 PM.mp4` | pigs.videos | A pig feeding at the trough |
+| `farm-pig-litter` | farm | 23.7 | 0.71 MB | `WhatsApp Video 2026-12-16 at 7.32.50 PM.mp4` | pigs.videos | A litter of piglets at the farm |
+| `farm-piglets-pen` | farm | 31.3 | 1.87 MB | `WhatsApp Video 2026-12-16 at 6.59.30 PM.mp4` | farmLife.videos | Piglets in the concrete pen at the farm |
+| `farm-pigs-pen` | farm | 17.4 | 0.4 MB | `WhatsApp Video 2026-12-16 at 7.32.49 PM (1).mp4` | pigs.videos | Pigs in the pen at Akunnama Farms |
+| `farm-pigs-resting` | farm | 21.4 | 1.02 MB | `WhatsApp Video 2026-12-16 at 6.59.39 PM.mp4` | Gallery | Pigs resting in the pen at the farm |
+| `farm-pigs-trough` | farm | 21.8 | 1.02 MB | `WhatsApp Video 2026-12-16 at 6.59.34 PM.mp4` | farmLife.videos | Pigs at the trough in the farm pen |
+| `farm-sheep-grazing` | farm | 12.9 | 1.45 MB | `WhatsApp Video 2026-12-18 at 7.32.23 AM.mp4` | rams.videos | A ram browsing in the green bush |
+| `farm-sheep-tethered` | farm | 14.4 | 1.44 MB | `WhatsApp Video 2026-12-18 at 7.32.26 AM.mp4` | rams.videos | A tethered sheep feeding in the undergrowth |
+| `farm-sow-piglets` | farm | 14.7 | 0.43 MB | `WhatsApp Video 2026-12-16 at 7.32.48 PM.mp4` | home.farmLifeVideos | A sow with her piglets at the farm |
+| `farm-water-channel` | farm | 20.2 | 0.74 MB | `WhatsApp Video 2026-12-16 at 6.59.44 PM.mp4` | farmLife.videos | The water channel that supplies the pens |
+| `farm-water-supply` | farm | 26.8 | 1.16 MB | `WhatsApp Video 2026-12-16 at 6.59.51 PM.mp4` | farmVisits.video | Water running through the farm pens |
+| `step-agree` | illustration | 8.0 | 0.54 MB | `akunnama-farms-inspection-handshake-v2.mp4` | purchaseSteps.videos | Illustration of a buyer and a seller agreeing a livestock purchase |
+| `step-choose` | illustration | 8.0 | 0.97 MB | `akunnama-farms-commercial-8s-v2.mp4` | purchaseSteps.videos | Illustration showing cattle, goats and pigs |
+| `step-enquiry` | illustration | 8.0 | 0.23 MB | `akunnama-farms-customer-enquiry-v3.mp4` | purchaseSteps.videos | Illustration of a customer sending a WhatsApp message asking about cattle |
+| `step-pictures` | illustration | 8.0 | 0.3 MB | `akunnama-farms-worker-cattle.mp4` | purchaseSteps.videos | Illustration of a farm worker photographing a cow and sending the picture to a buyer |
+| `market-clip-01` | market | 14.3 | 1.1 MB | `WhatsApp Video 2026-12-16 at 7.00.08 PM.mp4` | farmLife.sourcingVideos | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-02` | market | 24.0 | 1.05 MB | `WhatsApp Video 2026-12-16 at 7.00.55 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-03` | market | 46.8 | 3.6 MB | `WhatsApp Video 2026-12-16 at 7.29.37 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-04` | market | 27.6 | 2.75 MB | `WhatsApp Video 2026-12-16 at 7.30.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-05` | market | 7.2 | 0.48 MB | `WhatsApp Video 2026-12-16 at 7.30.25 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-06` | market | 23.9 | 2.28 MB | `WhatsApp Video 2026-12-16 at 7.30.31 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-07` | market | 13.2 | 1.0 MB | `WhatsApp Video 2026-12-16 at 7.00.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-08` | market | 10.6 | 0.83 MB | `WhatsApp Video 2026-12-16 at 7.00.18 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-09` | market | 11.5 | 0.75 MB | `WhatsApp Video 2026-12-16 at 7.00.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-10` | market | 11.1 | 0.99 MB | `WhatsApp Video 2026-12-16 at 7.00.29 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-11` | market | 18.8 | 1.45 MB | `WhatsApp Video 2026-12-16 at 7.00.34 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-12` | market | 17.7 | 1.5 MB | `WhatsApp Video 2026-12-16 at 7.00.40 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-13` | market | 17.0 | 1.35 MB | `WhatsApp Video 2026-12-16 at 7.00.48 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-14` | market | 21.3 | 2.14 MB | `WhatsApp Video 2026-12-16 at 7.01.11 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-15` | market | 21.8 | 2.52 MB | `WhatsApp Video 2026-12-16 at 7.02.54 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-16` | market | 28.6 | 3.08 MB | `WhatsApp Video 2026-12-16 at 7.02.57 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-17` | market | 46.7 | 6.24 MB | `WhatsApp Video 2026-12-16 at 7.02.58 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-18` | market | 2.8 | 0.43 MB | `WhatsApp Video 2026-12-16 at 7.03.02 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-19` | market | 55.1 | 7.19 MB | `WhatsApp Video 2026-12-16 at 7.03.21 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-20` | market | 43.7 | 6.57 MB | `WhatsApp Video 2026-12-16 at 7.06.04 PM.mp4` | farmLife.sourcingVideos | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-21` | market | 58.4 | 4.25 MB | `WhatsApp Video 2026-12-16 at 7.06.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-22` | market | 15.9 | 1.91 MB | `WhatsApp Video 2026-12-16 at 7.06.19 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-23` | market | 21.4 | 1.68 MB | `WhatsApp Video 2026-12-16 at 7.06.27 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-24` | market | 29.4 | 2.23 MB | `WhatsApp Video 2026-12-16 at 7.06.44 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-25` | market | 33.8 | 2.78 MB | `WhatsApp Video 2026-12-16 at 7.06.50 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-26` | market | 67.7 | 5.61 MB | `WhatsApp Video 2026-12-16 at 7.07.02 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-27` | market | 6.1 | 0.37 MB | `WhatsApp Video 2026-12-16 at 7.07.12 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-28` | market | 17.8 | 0.92 MB | `WhatsApp Video 2026-12-16 at 7.09.00 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-29` | market | 27.0 | 2.48 MB | `WhatsApp Video 2026-12-16 at 7.09.06 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-30` | market | 50.2 | 3.34 MB | `WhatsApp Video 2026-12-16 at 7.09.14 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-31` | market | 12.9 | 1.18 MB | `WhatsApp Video 2026-12-16 at 7.09.23 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-32` | market | 26.1 | 1.83 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM (1).mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-33` | market | 21.6 | 2.11 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM (2).mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-34` | market | 94.2 | 6.33 MB | `WhatsApp Video 2026-12-16 at 7.09.46 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-35` | market | 25.4 | 1.86 MB | `WhatsApp Video 2026-12-16 at 7.09.47 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-36` | market | 39.6 | 1.46 MB | `WhatsApp Video 2026-12-16 at 7.09.48 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-37` | market | 14.1 | 0.9 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM (1).mp4` | purchaseSteps.videos | Cattle at the livestock market where Akunnama Farms selects stock |
+| `market-clip-38` | market | 15.6 | 1.16 MB | `WhatsApp Video 2026-12-16 at 7.09.49 PM.mp4` | Gallery | Cattle at the livestock market where Akunnama Farms selects stock |
 
 ## Notes on two files
 
@@ -200,8 +213,8 @@ reference and a link to the picture, so the farm can see which animal the custom
 
 ## Media still missing
 
-- **Ram and sheep photographs.** A confirmed preorder service with no picture of a ram anywhere.
 - **Goat video.** 18 goat photographs, no goat footage.
-- **Fresh meat media.** A confirmed service with no image of its own.
-- **Farm signage, gate or buildings.**
+- **More ram and sheep photographs.** Two market photographs and two stills cut from the farm's own video. Nothing yet showing a ram at the farm in a still photograph.
+- **Farm signage, gate or buildings.** Nothing establishes the premises.
 - **Customer photographs.** None, so no testimonial section is published.
+- **Better pig photographs.** All fourteen are frames cut from phone video, so they are soft.

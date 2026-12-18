@@ -42,9 +42,9 @@ stays silent or tells the visitor to ask.
 
 | # | Missing media | Effect |
 |---|---|---|
-| 18 | **Ram and sheep photographs.** | The rams and sheep page has no picture of a ram. It says so plainly rather than showing a goat and hoping nobody notices. This is the biggest remaining gap. |
-| 19 | **Goat video.** | 17 goat photographs, no goat footage, so the goats page has no video while cattle and pigs do. |
-| 20 | **Fresh meat photographs.** | Meat supply is a confirmed service with no image of its own. |
+| 18 | **Goat video.** | 18 goat photographs, no goat footage, so the goats page has no video while cattle and pigs do. This is now the biggest remaining gap. |
+| 19 | **A ram photographed at the farm.** | Supplied on 18 December: two photographs of sheep taken at the livestock market, and two clips filmed on the farm's own land. Still no still photograph of a ram at the farm itself. |
+| 20 | **Better pig photographs.** | All fourteen pig images are frames cut from phone video, so they are soft beside the real photographs. |
 | 21 | **Farm entrance, signage or buildings.** | Nothing establishes the premises for a first-time visitor. |
 | 22 | **Photographs of completed sales or deliveries**, with the customer's permission. | Would be the strongest trust evidence on the site. |
 

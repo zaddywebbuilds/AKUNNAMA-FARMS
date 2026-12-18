@@ -132,7 +132,8 @@ export default async function CategoryPage({
         </div>
       </Section>
 
-      {/* Photo evidence */}
+      {/* Photo evidence. Hidden for a category we have no photograph set for. */}
+      {c.gallery.length > 0 ? (
       <Section tone="soft" className="py-8 md:py-10">
         <div className="wrap">
           <SectionHead
@@ -160,6 +161,7 @@ export default async function CategoryPage({
           </div>
         </div>
       </Section>
+      ) : null}
 
       {/* Video */}
       {c.videos.length > 0 ? (

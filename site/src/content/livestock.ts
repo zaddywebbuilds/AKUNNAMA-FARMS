@@ -25,7 +25,6 @@ export type Category = {
   introImage: string;
   gallery: string[];
   videos: string[];
-  /** Rams have no photograph of their own yet, so the card is icon-led. */
   cardImage?: string;
   cardCopy: string;
   cardFocal: string;
@@ -200,7 +199,7 @@ export const categories: Category[] = [
     headline: "Preorder Rams and Sheep",
     lede: "Rams and sheep are available to preorder. Tell us your date and the size you want, and we will source it for you.",
     intro: [
-      "Rams and sheep are not kept as standing stock at the farm. We source them to order, which is why they are preorder only.",
+      "Rams and sheep are not kept as standing stock at the farm. We source them to order, which is why they are preorder only. The animals you can see on this page are the kind we buy for our customers.",
       "That suits the way most people buy them. A ram is usually bought for a fixed date: a ceremony, a festival, a family occasion. Tell us the date and the size you have in mind, and we work backwards from there.",
       "The earlier you ask, the better we can do on both availability and price. Speak to us as soon as your date is set.",
     ],
@@ -216,12 +215,13 @@ export const categories: Category[] = [
     heroFocal: "object-[50%_40%]",
     introImage: placements.rams.intro,
     gallery: [],
-    videos: [],
+    videos: [...placements.rams.videos],
+    cardImage: placements.rams.card,
     cardFocal: "object-center",
     icon: "/assets/ui/icon-goats.png",
     cardCopy: "Rams and sheep, sourced to order for your date.",
     evidence:
-      "We have no photographs of rams or sheep to show you yet, so this page uses pictures of the farm instead. We would rather tell you that than show you an animal that is not ours.",
+      "The sheep on this page were photographed at the market where we buy, and the video was filmed on our own land. We tell you where every picture was taken rather than letting you assume.",
     faqs: [
       {
         q: "Do you have rams available right now?",

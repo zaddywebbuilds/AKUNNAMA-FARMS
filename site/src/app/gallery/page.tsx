@@ -25,12 +25,16 @@ const imageFilter: Record<string, string> = {
   team: "people",
   herd: "farm",
   brand: "people",
+  sheep: "farm",
+  meat: "farm",
 };
 
 function headingFor(category: string) {
   if (category === "cattle" || category === "market" || category === "herd") return "cow";
   if (category === "goats") return "goat";
   if (category === "pigs") return "pig";
+  if (category === "sheep") return "ram";
+  if (category === "meat") return "fresh meat";
   return "animal";
 }
 

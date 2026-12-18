@@ -1,0 +1,231 @@
+[
+ {
+  "id": "pig-07",
+  "category": "pigs",
+  "source": "v051.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-07-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-07-480.webp"
+ },
+ {
+  "id": "pig-08",
+  "category": "pigs",
+  "source": "v053.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-08-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-08-480.webp"
+ },
+ {
+  "id": "pig-09",
+  "category": "pigs",
+  "source": "v054.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-09-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-09-480.webp"
+ },
+ {
+  "id": "pig-10",
+  "category": "pigs",
+  "source": "v052.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-10-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-10-480.webp"
+ },
+ {
+  "id": "pig-11",
+  "category": "pigs",
+  "source": "v051.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-11-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-11-480.webp"
+ },
+ {
+  "id": "pig-12",
+  "category": "pigs",
+  "source": "v052.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-12-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-12-480.webp"
+ },
+ {
+  "id": "pig-13",
+  "category": "pigs",
+  "source": "v053.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-13-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-13-480.webp"
+ },
+ {
+  "id": "pig-14",
+  "category": "pigs",
+  "source": "v054.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/pigs/pig-14-480.webp"
+   }
+  ],
+  "src": "/assets/pigs/pig-14-480.webp"
+ },
+ {
+  "id": "team-04",
+  "category": "team",
+  "source": "v022.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-04-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-04-480.webp"
+ },
+ {
+  "id": "team-05",
+  "category": "team",
+  "source": "v021.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-05-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-05-480.webp"
+ },
+ {
+  "id": "team-06",
+  "category": "team",
+  "source": "v031.mp4 frame",
+  "w": 900,
+  "h": 1600,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/team/team-06-480.webp"
+   }
+  ],
+  "src": "/assets/team/team-06-480.webp"
+ },
+ {
+  "id": "market-21",
+  "category": "market",
+  "source": "i059.jpg",
+  "w": 563,
+  "h": 1000,
+  "orientation": "portrait",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 853,
+    "file": "/assets/market/market-21-480.webp"
+   }
+  ],
+  "src": "/assets/market/market-21-480.webp"
+ },
+ {
+  "id": "brand-flyer",
+  "category": "brand",
+  "source": "i011.jpg",
+  "w": 1080,
+  "h": 1080,
+  "orientation": "square",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 480,
+    "file": "/assets/brand/brand-flyer-480.webp"
+   },
+   {
+    "w": 960,
+    "h": 960,
+    "file": "/assets/brand/brand-flyer-960.webp"
+   }
+  ],
+  "src": "/assets/brand/brand-flyer-960.webp"
+ },
+ {
+  "id": "goat-18",
+  "category": "goats",
+  "source": "i073.jpg (photograph cropped from a phone screenshot)",
+  "w": 720,
+  "h": 686,
+  "orientation": "landscape",
+  "srcset": [
+   {
+    "w": 480,
+    "h": 457,
+    "file": "/assets/goats/goat-18-480.webp"
+   }
+  ],
+  "src": "/assets/goats/goat-18-480.webp"
+ }
+]

@@ -36,10 +36,10 @@ export default function LivestockPage() {
           <SectionHead
             align="center"
             eyebrow="Choose a category"
-            title="Cattle, Goats and Pigs"
+            title="Cattle, Goats, Pigs and Rams"
             lede="Each category page shows our own animals and answers the questions buyers ask most about that kind of stock."
           />
-          <div className="mt-7 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 grid gap-6 sm:grid-cols-2">
             {categories.map((c, i) => (
               <div key={c.slug} className="reveal">
                 <CategoryCard

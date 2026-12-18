@@ -57,7 +57,7 @@ CARDS = {
     "livestock-pigs":           ("pig-01",     "Pigs Raised in Our Own Pens"),
     "livestock-rams-and-sheep": ("sheep-03",   "Rams and Sheep to Preorder"),
     "marketplace":              ("cattle-10",  "See What Is Available Now"),
-    "keeping":                  ("cattle-24",  "Buy Now, Collect Later"),
+    "keeping":                  ("cattle-24",  "We Keep It Free Until You Collect"),
     "fresh-meat":               ("meat-01",    "Fresh Meat Supply"),
     "bulk-orders":              ("cattle-19",  "Bulk Orders and Quotations"),
     "delivery":                 ("cattle-31",  "Delivery Across the Southeast"),

@@ -14,7 +14,7 @@ import { deliveryAreas, location, payment, waLink } from "@/config/site";
 export const metadata: Metadata = {
   title: "Buy Now, Collect Later | We Keep Your Animal at the Farm",
   description:
-    "Buy a cow, goat or ram from Akunnama Farms in Abia State and leave it with us. We feed and care for it at the farm until you are ready to collect it or have it delivered.",
+    "Buy a cow, goat or ram from Akunnama Farms in Abia State and leave it with us. We feed and keep it free for up to twelve months, and if anything happens to it we replace it at our own cost.",
   alternates: { canonical: "/keeping" },
   ...socialCard("keeping"),
 };
@@ -29,8 +29,12 @@ const steps = [
     "Once payment is settled the animal belongs to you. It is not a share in anything and it is not a promise of a future animal: it is the specific animal you picked.",
   ],
   [
-    "We keep it here",
-    "It stays in our pens at the farm, fed and watered alongside our own stock, and handled by the same people.",
+    "We mark it as yours",
+    "We mark your animal with paint, photograph it, send you the picture and write it in our book. You can see which one is yours, and so can we.",
+  ],
+  [
+    "We keep it, free, for up to twelve months",
+    "It stays in our pens at the farm, fed and watered alongside our own stock and handled by the same people. There is no keeping charge.",
   ],
   [
     "Come and see it whenever you like",
@@ -44,35 +48,39 @@ const steps = [
 
 const reasons = [
   [
+    "Keeping costs you nothing",
+    "No daily rate, no monthly charge, nothing on collection. We feed your animal for up to twelve months at our own expense.",
+  ],
+  [
     "Prices climb before the big dates",
     "Demand across the Southeast rises sharply before Christmas, Easter and ceremony season. Buying early fixes your animal and your price before it does.",
   ],
   [
+    "If anything happens, we replace it",
+    "If your animal falls sick or dies while it is with us, we replace it with another of the same size. The loss is ours, not yours.",
+  ],
+  [
     "You do not need space at home",
-    "Most buyers have nowhere to keep a cow or a ram for weeks. We already do.",
-  ],
-  [
-    "It keeps growing",
-    "An animal left with us carries on feeding and putting on size until the day you take it.",
-  ],
-  [
-    "Nothing is left to the last minute",
-    "The animal is already bought and already here. On your date there is nothing left to find.",
+    "Most buyers have nowhere to keep a cow or a ram for months. We already do, and it keeps growing while it is here.",
   ],
 ];
 
 const faqs = [
   {
     q: "What does it cost to keep my animal at the farm?",
-    a: "Keeping is agreed with you when you buy, because it depends on the animal and how long you want it kept. Ask us before you pay and we will tell you exactly what it comes to.",
+    a: "Nothing. There is no keeping charge, no daily rate and nothing to settle when you collect. You pay for the animal and we feed it.",
   },
   {
     q: "How long can I leave it?",
-    a: "Tell us the date you have in mind and we will tell you whether we can hold it that long. We would rather agree a date with you than publish a rule that does not fit your situation.",
+    a: "Up to twelve months. If you need longer than that, speak to us and we will tell you what is possible.",
   },
   {
     q: "How do I know which animal is mine?",
-    a: "We agree that with you at the point of sale and we keep a record of it. You are welcome to come to the farm and see your own animal at any time.",
+    a: "We mark it with paint, photograph it, send you the picture and record it in our book. If you come to the farm we will show you the same animal in the same marking.",
+  },
+  {
+    q: "What happens if my animal falls sick or dies while you are keeping it?",
+    a: "We replace it with another animal of the same size, at our own cost. The loss is ours rather than yours. That is the whole point of leaving it with us.",
   },
   {
     q: "Can I see it while it is with you?",
@@ -80,7 +88,7 @@ const faqs = [
   },
   {
     q: "Is this an investment scheme?",
-    a: "No. You are buying one animal and paying us to look after it. We do not take money to invest on your behalf and we do not promise you any return.",
+    a: "No. You are buying one animal and we look after it for you until you want it. We do not take money to invest on your behalf and we do not promise you any profit.",
   },
   {
     q: "Can I have it delivered instead of collecting it?",
@@ -96,7 +104,7 @@ export default function KeepingPage() {
       <PageHero
         eyebrow="Buy now, collect later"
         title="Buy Your Animal Now. We Will Keep It for You."
-        lede="Pick your animal and pay for it today. It stays here at the farm, fed and cared for by us, until the day you want it."
+        lede="Pick your animal and pay for it today. We keep it here, fed and cared for, free of charge for up to twelve months, until the day you want it."
         imageId={p.hero}
         crumbs={[{ name: "Buy Now, Collect Later", href: "/keeping" }]}
         actions={
@@ -119,7 +127,7 @@ export default function KeepingPage() {
             <SectionHead
               eyebrow="How it works"
               title="Yours From the Day You Pay"
-              lede="Buyers have been doing this with us for a while. You buy the animal, we keep it, and you take it when it suits you."
+              lede="Buyers have been doing this with us for a while. You buy the animal, we keep it and feed it for nothing, and you take it when it suits you."
             />
             <ol className="mt-7 space-y-5">
               {steps.map(([t, d], i) => (
@@ -172,14 +180,23 @@ export default function KeepingPage() {
           </div>
           <div className="mt-8 rounded-card border border-gold/45 bg-white p-7">
             <h3 className="font-display text-[1.05rem] font-bold text-forest">
-              What we agree with you, not on this page
+              The terms, in plain words
             </h3>
-            <p className="mt-3 leading-relaxed text-deep/72">
-              What the keeping costs, how long we hold the animal, how yours is
-              identified and what happens if anything goes wrong are all settled
-              with you when you buy. We would rather agree those with you
-              directly than publish terms we cannot promise for every animal.
-              Ask us before you pay. {payment.note}
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed text-deep/75 marker:text-gold">
+              <li>Keeping is free. There is no charge for it at any point.</li>
+              <li>We will keep an animal for up to twelve months.</li>
+              <li>
+                Your animal is marked with paint, photographed for you and
+                written into our book.
+              </li>
+              <li>
+                If it falls sick or dies with us, we replace it with one of the
+                same size at our own cost.
+              </li>
+            </ul>
+            <p className="mt-4 text-[0.92rem] leading-relaxed text-deep/65">
+              Confirm all of it with us before you pay, so you have it from us
+              directly as well as from this page. {payment.note}
             </p>
           </div>
         </div>
@@ -207,7 +224,7 @@ export default function KeepingPage() {
           <SectionHead
             eyebrow="Keeping enquiry"
             title="Tell Us What You Want Kept"
-            lede="We will reply with what is available, the price for the animal and what the keeping would cost you."
+            lede="We will reply with what is available and the price for the animal. The keeping itself costs you nothing."
           />
           <EnquiryForm
             heading="Buy now, collect later"

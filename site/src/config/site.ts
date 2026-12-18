@@ -140,7 +140,7 @@ export const services = [
   {
     id: "keeping",
     title: "Keeping at the farm",
-    detail: "Buy now, and collect when you are ready.",
+    detail: "We keep it free for up to a year, then you collect.",
     href: "/keeping",
   },
   {
@@ -194,7 +194,7 @@ export const whatsappMessages = {
   bulk: "Hello Akunnama Farms, I would like to request bulk pricing for a large livestock order.",
   meat: "Hello Akunnama Farms, I would like to enquire about your fresh meat supply.",
   keeping:
-    "Hello Akunnama Farms, I would like to buy an animal and leave it at the farm until I am ready to collect it. Please tell me how that works and what the keeping costs.",
+    "Hello Akunnama Farms, I would like to buy an animal and leave it at the farm until I am ready to collect it. Please tell me what is available and how the arrangement works.",
   visit:
     "Hello Akunnama Farms, I would like to arrange a visit to your farm to see the available livestock.",
   price:

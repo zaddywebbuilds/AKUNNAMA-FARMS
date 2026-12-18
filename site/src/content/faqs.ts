@@ -60,6 +60,10 @@ export const generalFaqs: { q: string; a: string }[] = [
     q: "Do you accept bulk orders?",
     a: "Yes. We supply bulk livestock orders for businesses, ceremonies and celebrations. Send us the type, quantity, size and date for a quotation.",
   },
+  {
+    q: "Can I buy an animal now and collect it later?",
+    a: "Yes. Buy it today and leave it with us. We feed and keep it free of charge for up to twelve months, mark it as yours and send you a photograph of it, and replace it at our own cost if it falls sick or dies while it is with us. Collect it, or have it delivered, whenever you are ready.",
+  },
 ];
 
 export const bulkFaqs: { q: string; a: string }[] = [

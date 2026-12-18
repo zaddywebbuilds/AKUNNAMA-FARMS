@@ -49,18 +49,24 @@ stays silent or tells the visitor to ask.
 
 ## 4b. The buy now, collect later service
 
-Confirmed 18 December: buyers can pay for an animal and leave it at the farm
-to be fed and cared for until they collect it. The page at `/keeping` is built
-and live. These terms are deliberately not published, because they have not
-been confirmed, and the page says plainly that they are agreed per animal:
+Confirmed 18 December, and all of it is now published on `/keeping`:
 
-| # | Question | Why it matters |
-|---|---|---|
-| 22 | **What does the keeping cost**, and is it per day, per week or a flat charge? | The first thing a buyer asks. Without it the page cannot close a sale on its own. |
-| 23 | **How long will the farm hold an animal?** | Buyers planning for Christmas need to know whether months are possible. |
-| 24 | **How is a buyer's own animal identified?** | A tag, a brand, a photograph and a record. This is what makes it ownership rather than a promise. |
-| 25 | **What happens if an animal dies or falls ill while it is being kept?** | The single question most likely to stop a buyer paying, and the one the page currently cannot answer. |
-| 26 | **Is the keeping fee paid up front or on collection?** | Affects how the enquiry is answered. |
+| Term | Confirmed answer |
+|---|---|
+| What keeping costs | **Nothing.** No daily rate, no monthly charge, nothing on collection. |
+| How long | **Up to twelve months.** |
+| How a buyer's animal is identified | Marked with paint, photographed, the picture sent to the buyer, and written into the farm's book. |
+| If an animal falls sick or dies | The farm replaces it with another of the same size, at its own cost. The loss is the farm's, not the buyer's. |
+
+Two things to keep an eye on rather than questions still open:
+
+- **The replacement promise is the strongest claim on the site**, and it is one
+  the farm has to be able to honour in a bad season as well as a good one. It is
+  worth confirming periodically that it still holds.
+- **Nothing records a sale and its keeping terms** beyond the farm's own book
+  and the photograph sent on WhatsApp. A one-page receipt naming the animal, its
+  marking, the date bought and the collect-by date would protect both sides, and
+  would cost nothing to start doing.
 
 ## 5. A note on the hero image
 

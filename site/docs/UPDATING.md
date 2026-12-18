@@ -110,6 +110,65 @@ Two traps worth knowing, because both have bitten this site:
 `npm run build:check` fails if any page has no preview picture, or points at one
 that is missing or is not a JPEG or PNG.
 
+## 5c. Turn on visit counting
+
+Nothing is measured until you switch it on, and nothing is loaded in the
+meantime. Two separate things are worth having, and both are free.
+
+### Cloudflare Web Analytics: how many people visit, and which pages
+
+It counts visits without cookies, without following anyone between websites and
+without anything that could be traced back to a person, which is why the site
+needs no consent banner. The script is about 5 KB and loads after the page has
+drawn, so it costs almost nothing on a slow connection.
+
+1. Make a free account at `dash.cloudflare.com`. You do not have to move the
+   website to Cloudflare or change anything about how it is hosted.
+2. In the sidebar choose **Analytics & Logs**, then **Web Analytics**, then
+   **Add a site**.
+3. Enter the website's address. It gives you a snippet of HTML with a long
+   token in it, something like `data-cf-beacon='{"token":"abc123..."}'`. Copy
+   only the token, the part between the last pair of quotes.
+4. Paste it into `CLOUDFLARE_TOKEN` near the bottom of `src/config/site.ts`,
+   then build and deploy as usual.
+
+Figures start appearing within a few minutes of the first visit. The privacy
+policy updates itself: with a token set it explains what is counted, and
+without one it says there is no tracking at all.
+
+**While the site is on the GitHub address**, Cloudflare groups everything by
+hostname, so the figures will include any other project published under
+`zaddywebbuilds.github.io`. Filter by path in the dashboard to see this site
+alone. A proper domain fixes it properly.
+
+### Google Search Console: what people typed to find the farm
+
+This is the more useful of the two for growing the business. It shows the
+actual searches that led people here, which pages Google shows, and anything
+Google cannot read.
+
+1. Go to `search.google.com/search-console` and add a **URL prefix** property
+   using the website's full address.
+2. Choose the **HTML tag** verification method. It gives you a tag containing a
+   code, like `content="AbC123..."`. Copy the code only.
+3. Paste it into `GOOGLE_VERIFICATION` in `src/config/site.ts`, build, deploy,
+   then press Verify.
+4. Afterwards, submit the sitemap at `/sitemap.xml` so Google finds every page.
+
+That code verifies ownership and measures nothing, so it does not change the
+privacy policy.
+
+If you would rather not edit code at all, both values can be set as repository
+variables on GitHub instead, under Settings, Secrets and variables, Actions,
+Variables, named `CF_ANALYTICS_TOKEN` and `GOOGLE_VERIFICATION`.
+
+### What this will not tell you
+
+Neither one records a tap on a WhatsApp button, because the visitor leaves the
+website at that moment. You already have something better for that: every
+WhatsApp button fills in a different opening message depending on the page it
+was pressed on, so the enquiry itself says where it came from.
+
 ## 6. Change FAQ answers
 
 `src/content/faqs.ts` for the general and bulk FAQs; `src/content/livestock.ts` for the

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Section } from "@/components/Section";
-import { contact, location, site } from "@/config/site";
+import { analyticsOn, contact, location, site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -30,9 +30,26 @@ export default function PrivacyPage() {
               </h2>
               <p className="mt-3">
                 This website does not run accounts, does not take payments and
-                does not store your details on a server. There is no analytics
-                or advertising tracking on it, and it does not set cookies.
+                does not store your details on a server. It sets no cookies and
+                carries no advertising.
               </p>
+              {analyticsOn ? (
+                <p className="mt-3">
+                  We do count visits, so that we know which pages people find
+                  useful. The counting is done by Cloudflare Web Analytics,
+                  which records the page visited, roughly where in the world the
+                  visit came from and what kind of device it was. It stores no
+                  cookie, keeps no identifier for you, and cannot recognise you
+                  again on this website or follow you to any other one. There is
+                  nothing in it that could be traced back to a person, which is
+                  why you are not being asked to agree to anything.
+                </p>
+              ) : (
+                <p className="mt-3">
+                  There is no analytics or advertising tracking on this website
+                  at all.
+                </p>
+              )}
             </section>
 
             <section>

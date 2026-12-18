@@ -6,7 +6,9 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { RevealProvider } from "@/components/Reveal";
 import { OrganizationSchema } from "@/components/Schema";
+import { analytics } from "@/config/site";
 import { site } from "@/config/site";
+import { Analytics } from "@/components/Analytics";
 import { socialCard } from "@/lib/social";
 
 const manrope = Manrope({
@@ -40,6 +42,11 @@ export const metadata: Metadata = {
   // WhatsApp, Facebook and TikTok will not read the WebP the site itself uses.
   ...socialCard("home"),
   robots: { index: true, follow: true },
+  // Proves to Google Search Console that the site is ours. Verification only:
+  // it measures nothing. Left out entirely when no code has been set.
+  ...(analytics.googleVerification
+    ? { verification: { google: analytics.googleVerification } }
+    : {}),
   icons: {
     icon: [{ url: "/assets/brand/logo-180.png", type: "image/png" }],
     apple: "/assets/brand/logo-180.png",
@@ -71,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <WhatsAppFloat />
         <RevealProvider />
+        <Analytics />
       </body>
     </html>
   );

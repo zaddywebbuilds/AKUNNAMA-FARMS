@@ -25,6 +25,13 @@ jobs:
       # Delete both of these once a custom domain is pointed at the site.
       NEXT_PUBLIC_BASE_PATH: /AKUNNAMA-FARMS
       NEXT_PUBLIC_SITE_URL: https://zaddywebbuilds.github.io/AKUNNAMA-FARMS
+      # Optional. Set these as repository variables (Settings, Secrets and
+      # variables, Actions, Variables) to turn on visit counting and Google
+      # Search Console without editing any code. Unset, they are empty and no
+      # analytics script is loaded at all. src/config/site.ts holds the same
+      # two values for anyone who would rather paste them into the file.
+      NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
+      NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
     steps:
       - uses: actions/checkout@v4
 

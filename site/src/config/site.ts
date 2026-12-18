@@ -226,6 +226,31 @@ export const telLink = `tel:+${contact.phone.e164}`;
  * the terms, risks and compliance position have not been documented. The page
  * stays switched off until that paperwork exists and has been reviewed.
  */
+/**
+ * Measurement. Both values are public: they appear in the page source by
+ * design, so neither is a secret and neither belongs in an environment
+ * variable, though one can still be used to override the value here.
+ *
+ * `cloudflareToken` turns on Cloudflare Web Analytics, which counts visits
+ * without cookies, without following anyone between websites and without a
+ * consent banner. Empty means nothing is loaded at all and the privacy policy
+ * says so. See docs/UPDATING.md for how to get one.
+ *
+ * `googleVerification` is the code Google Search Console gives you to prove
+ * the site is yours. It only verifies; it tracks nothing.
+ */
+/** Paste the Cloudflare Web Analytics token between the quotes. */
+const CLOUDFLARE_TOKEN = "";
+/** Paste the code Google Search Console gives you between the quotes. */
+const GOOGLE_VERIFICATION = "";
+
+export const analytics = {
+  cloudflareToken: process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? CLOUDFLARE_TOKEN,
+  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? GOOGLE_VERIFICATION,
+} as const;
+
+export const analyticsOn = analytics.cloudflareToken.length > 0;
+
 export const features = {
   investmentPage: false,
   testimonials: false,

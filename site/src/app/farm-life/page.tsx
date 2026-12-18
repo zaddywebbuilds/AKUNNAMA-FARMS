@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { Section, SectionHead } from "@/components/Section";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Inside Akunnama Farms in Umuajuju Village, Abia State: feeding, pens, water, handling and loading, filmed and photographed on the farm.",
   alternates: { canonical: "/farm-life" },
+  ...socialCard("farm-life"),
 };
 
 export default function FarmLifePage() {

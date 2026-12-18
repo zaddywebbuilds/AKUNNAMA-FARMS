@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { Section, SectionHead } from "@/components/Section";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Akunnama Farms was founded in July 2025 by Alozie Akudo Clementina to connect northern livestock sources with buyers across southeastern Nigeria.",
   alternates: { canonical: "/about" },
+  ...socialCard("about"),
 };
 
 const values = [

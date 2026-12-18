@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead } from "@/components/Section";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Browse the livestock we keep at Akunnama Farms in Abia State. Every listing opens a direct conversation with the farm about availability and price.",
   alternates: { canonical: "/marketplace" },
+  ...socialCard("marketplace"),
 };
 
 /**

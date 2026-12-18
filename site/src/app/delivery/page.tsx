@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { Section, SectionHead } from "@/components/Section";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "Akunnama Farms arranges livestock delivery across Abia, Imo, Anambra, Enugu and Ebonyi states, and to Port Harcourt. Request a delivery quote for your location.",
   alternates: { canonical: "/delivery" },
+  ...socialCard("delivery"),
 };
 
 export default function DeliveryPage() {

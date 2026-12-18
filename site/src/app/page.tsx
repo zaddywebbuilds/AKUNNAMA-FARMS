@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { Img } from "@/components/Img";
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Explore cattle, goats, pigs and fresh meat at Akunnama Farms in Abia State. Enquire about affordable livestock, bulk orders, reservations and regional delivery.",
   alternates: { canonical: "/" },
+  ...socialCard("home"),
 };
 
 export default function HomePage() {

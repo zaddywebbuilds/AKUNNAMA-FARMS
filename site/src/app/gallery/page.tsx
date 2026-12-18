@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { ProvenanceNote } from "@/components/ProvenanceNote";
 import { Section, SectionHead } from "@/components/Section";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Photographs and video from Akunnama Farms in Abia State: cattle, goats, pigs, the farm and the people who run it. All original media from the farm.",
   alternates: { canonical: "/gallery" },
+  ...socialCard("gallery"),
 };
 
 const imageFilter: Record<string, string> = {

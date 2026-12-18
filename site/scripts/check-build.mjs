@@ -23,6 +23,8 @@ const html = [];
 const problems = [];
 const seenLinks = new Set();
 const seenAssets = new Set();
+const seenCards = new Set();
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
 
 const pageExists = (href) => {
   const clean = strip(href.split("#")[0].split("?")[0]);
@@ -53,6 +55,26 @@ for (const file of html) {
     if (!pageExists(href)) problems.push(`${page}: broken link -> ${href}`);
   }
 
+  // The link preview card. It is an absolute URL, so it is checked apart from
+  // the rest: a card that 404s is invisible until somebody pastes the link
+  // into WhatsApp, which is exactly how the last one went unnoticed.
+  const card = src.match(/property="og:image" content="([^"]+)"/);
+  if (!card) {
+    problems.push(`${page}: no og:image, so a shared link previews with no picture`);
+  } else {
+    let url = card[1].split("?")[0];
+    if (SITE && url.startsWith(SITE)) url = url.slice(SITE.length);
+    else if (/^https?:\/\//.test(url)) url = url.replace(/^https?:\/\/[^/]+/, "");
+    const onDisk = strip(url);
+    seenCards.add(onDisk);
+    if (!onDisk.endsWith(".jpg") && !onDisk.endsWith(".png")) {
+      problems.push(`${page}: og:image is ${onDisk}. WhatsApp and Facebook read only JPEG and PNG`);
+    }
+    if (!existsSync(join(OUT, onDisk))) {
+      problems.push(`${page}: og:image points at ${card[1]}, which is not in the build`);
+    }
+  }
+
   for (const m of src.matchAll(/(?:src|srcSet|srcset|poster)="([^"]+)"/g)) {
     for (const part of m[1].split(",")) {
       const url = part.trim().split(" ")[0];
@@ -67,6 +89,7 @@ for (const file of html) {
 console.log(`Pages checked:   ${html.length}`);
 console.log(`Internal links:  ${seenLinks.size}`);
 console.log(`Local assets:    ${seenAssets.size}`);
+console.log(`Preview cards:   ${seenCards.size}`);
 
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);

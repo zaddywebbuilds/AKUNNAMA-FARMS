@@ -80,6 +80,36 @@ own.
 **The no-repeats rule is enforced by the code.** If you place the same photograph in two
 sections, the build fails with a message naming the duplicate. Remove one of them.
 
+## 5b. Change the picture that shows when a link is shared
+
+What Facebook, WhatsApp, Instagram, TikTok and X show when somebody pastes a link
+is a separate 1200x630 JPEG per page, in `public/assets/social`. They are built
+by a script, so do not edit them by hand:
+
+```bash
+python site/scripts/build-social.py
+```
+
+The list of cards is at the top of that script: for each one, the photograph it
+uses and the line printed on it. Change a photograph there and re-run it.
+
+A page names its card with `socialCard("<name>")` in `src/lib/social.ts`. The
+title and the description underneath the picture are the page's own, so there is
+nothing extra to write for those.
+
+Two traps worth knowing, because both have bitten this site:
+
+- **WhatsApp and Facebook do not read WebP**, which is what the site serves for
+  everything else. A preview picture has to be JPEG or PNG.
+- **These platforms cache what they fetched the first time.** After changing a
+  card, an old preview can keep appearing for days. Facebook's Sharing Debugger
+  at `developers.facebook.com/tools/debug` has a "Scrape Again" button that
+  clears it, and WhatsApp follows Facebook. On WhatsApp alone, adding `?v=2` to
+  the end of the link forces a fresh look.
+
+`npm run build:check` fails if any page has no preview picture, or points at one
+that is missing or is not a JPEG or PNG.
+
 ## 6. Change FAQ answers
 
 `src/content/faqs.ts` for the general and bulk FAQs; `src/content/livestock.ts` for the

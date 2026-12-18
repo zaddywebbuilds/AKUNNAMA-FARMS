@@ -15,3 +15,6 @@ WhatsApp Video*.mp4
 .env*
 .DS_Store
 *.tsbuildinfo
+
+# Scratch copies pulled down while checking the live site
+site/home-check.html

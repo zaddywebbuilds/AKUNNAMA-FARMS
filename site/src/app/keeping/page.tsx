@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { ProvenanceNote } from "@/components/ProvenanceNote";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "Buy a cow, goat or ram from Akunnama Farms in Abia State and leave it with us. We feed and care for it at the farm until you are ready to collect it or have it delivered.",
   alternates: { canonical: "/keeping" },
+  ...socialCard("keeping"),
 };
 
 const steps = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, WhatsAppIcon, ArrowRight } from "@/components/Button";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Contact Akunnama Farms in Umuajuju Village, Isiala Ngwa South, Abia State. WhatsApp or call the farm about cattle, goats, pigs, meat supply and bulk orders.",
   alternates: { canonical: "/contact" },
+  ...socialCard("contact"),
 };
 
 export default function ContactPage() {

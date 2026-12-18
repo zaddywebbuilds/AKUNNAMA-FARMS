@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { MediaTile } from "@/components/MediaTile";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Fresh meat supply from Akunnama Farms in Abia State, alongside live animals. Enquire about meat for your household, your event or your business.",
   alternates: { canonical: "/fresh-meat" },
+  ...socialCard("fresh-meat"),
 };
 
 const buyers = [

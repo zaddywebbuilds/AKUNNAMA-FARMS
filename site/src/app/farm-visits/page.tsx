@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { Section, SectionHead } from "@/components/Section";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Customers are welcome to visit Akunnama Farms in Isiala Ngwa South, Abia State, inspect the available livestock and speak to the team before buying.",
   alternates: { canonical: "/farm-visits" },
+  ...socialCard("farm-visits"),
 };
 
 export default function FarmVisitsPage() {

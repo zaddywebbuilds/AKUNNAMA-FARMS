@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
 import { CategoryCard } from "@/components/CategoryCard";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Cattle, goats and pigs for sale from Akunnama Farms in Abia State. Choose a category, see our animals and ask the farm for current availability and prices.",
   alternates: { canonical: "/livestock" },
+  ...socialCard("livestock"),
 };
 
 export default function LivestockPage() {

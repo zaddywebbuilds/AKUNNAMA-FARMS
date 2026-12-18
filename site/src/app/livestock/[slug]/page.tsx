@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
 import { MediaTile } from "@/components/MediaTile";
@@ -35,6 +36,11 @@ const meta: Record<string, { title: string; description: string }> = {
     description:
       "Pigs raised at Akunnama Farms in Abia State. See our pens, ask about available pigs and piglets, and buy direct from the farm.",
   },
+  "rams-and-sheep": {
+    title: "Rams & Sheep to Preorder in Abia State",
+    description:
+      "Rams and sheep sourced to order by Akunnama Farms in Abia State, for ceremonies, festive dates and resale. Tell us your date and the size you need.",
+  },
 };
 
 export async function generateMetadata({
@@ -49,6 +55,7 @@ export async function generateMetadata({
     title: m.title,
     description: m.description,
     alternates: { canonical: `/livestock/${slug}` },
+    ...socialCard(`livestock-${slug}`),
   };
 }
 

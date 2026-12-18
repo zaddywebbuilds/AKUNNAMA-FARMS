@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
 import { Button, ArrowRight, WhatsAppIcon } from "@/components/Button";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Reserve cattle, goats, pigs, rams or sheep for a wedding, funeral, ceremony or festive date. Akunnama Farms holds livestock against an agreed deposit.",
   alternates: { canonical: "/reservations" },
+  ...socialCard("reservations"),
 };
 
 const occasions = [

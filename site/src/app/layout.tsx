@@ -7,6 +7,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { RevealProvider } from "@/components/Reveal";
 import { OrganizationSchema } from "@/components/Schema";
 import { site } from "@/config/site";
+import { socialCard } from "@/lib/social";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -31,28 +32,13 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: site.locale,
-    siteName: site.name,
-    title: "Akunnama Farms | Cattle, Goats & Pigs in Abia State",
-    description: site.description,
-    url: site.url,
-    images: [
-      {
-        url: "/assets/brand/flyer-900.webp",
-        width: 900,
-        height: 900,
-        alt: "Akunnama Farms, quality livestock, greater value",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Akunnama Farms | Cattle, Goats & Pigs in Abia State",
-    description: site.description,
-    images: ["/assets/brand/flyer-900.webp"],
-  },
+  // No title, description or image here on purpose. Left out, Next fills each
+  // page's og:title and og:description from that page's own title and
+  // description, so a shared link to the cattle page no longer previews as the
+  // home page. The picture comes from the opengraph-image.jpg sitting in each
+  // route folder, which build-social.py writes: a 1200x630 JPEG, because
+  // WhatsApp, Facebook and TikTok will not read the WebP the site itself uses.
+  ...socialCard("home"),
   robots: { index: true, follow: true },
   icons: {
     icon: [{ url: "/assets/brand/logo-180.png", type: "image/png" }],

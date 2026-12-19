@@ -16,6 +16,7 @@ const state = {
   categories: [],
   statuses: [],
   media: [],
+  storage: null,
   library: [],
   libraryCategories: [],
   editing: null,
@@ -426,7 +427,7 @@ function renderPicker() {
             image: { kind: "library", id: e.id },
           }))
       : state.media
-          .filter((m) => m.kind === "image" && m.status === "ready")
+          .filter((m) => m.kind === "image")
           .map((m) => ({
             key: m.id,
             src: (m.srcset[0] || { file: m.src }).file,
@@ -436,6 +437,7 @@ function renderPicker() {
               w: m.w,
               h: m.h,
               alt: m.alt,
+              srcset: m.srcset,
             },
           }));
 
@@ -472,12 +474,13 @@ $("picker-use").addEventListener("click", () => {
 });
 
 /* ------------------------------------------------------------------ *
- * pictures and video
+ * pictures
  * ------------------------------------------------------------------ */
 
 async function loadMedia() {
   const data = await api("/api/media");
   state.media = data.media;
+  state.storage = data.storage;
 }
 
 function renderMedia() {
@@ -485,9 +488,11 @@ function renderMedia() {
   host.innerHTML = "";
   if (!state.media.length) {
     host.innerHTML =
-      '<p class="empty">No uploads yet. Everything on the website so far came from the folder you sent.</p>';
+      '<p class="empty">No uploads yet. Every photo on the website so far came from the folder you sent.</p>';
+    showStorage();
     return;
   }
+  showStorage();
   for (const item of state.media) {
     const card = document.createElement("button");
     card.type = "button";
@@ -498,8 +503,7 @@ function renderMedia() {
     img.className = "thumb";
     img.loading = "lazy";
     img.alt = "";
-    if (item.kind === "image") img.src = (item.srcset[0] || { file: item.src }).file;
-    else if (item.poster) img.src = item.poster;
+    img.src = (item.srcset[0] || { file: item.src }).file;
 
     const body = document.createElement("div");
     body.className = "body";
@@ -508,12 +512,7 @@ function renderMedia() {
     title.textContent = item.title;
     const meta = document.createElement("p");
     meta.className = "meta";
-    meta.textContent = item.kind === "video" ? "Video" : "Photo";
-    if (item.status === "processing") {
-      meta.textContent += " - being prepared, check back in a few minutes";
-    } else if (item.status === "failed") {
-      meta.textContent += ` - could not be prepared. ${item.note}`;
-    }
+    meta.textContent = `${item.w} by ${item.h}`;
     body.append(title, meta);
     card.append(img, body);
     host.append(card);
@@ -521,7 +520,21 @@ function renderMedia() {
 }
 
 $("add-photo").addEventListener("click", () => $("photo-input").click());
-$("add-video").addEventListener("click", () => $("video-input").click());
+
+/** How much of the database the pictures are using. */
+function showStorage() {
+  const note = $("storage-note");
+  if (!state.storage) {
+    note.textContent = "";
+    return;
+  }
+  const usedMb = state.storage.usedBytes / (1024 * 1024);
+  const limitMb = state.storage.limitBytes / (1024 * 1024);
+  const left = Math.max(0, Math.floor((limitMb - usedMb) / 0.25));
+  note.textContent =
+    `Using ${usedMb.toFixed(1)} MB of ${limitMb.toFixed(0)} MB. ` +
+    `Room for roughly ${left.toLocaleString("en-GB")} more photos.`;
+}
 
 /**
  * Shrinks a photograph in the browser before it is sent.
@@ -613,93 +626,35 @@ $("photo-input").addEventListener("change", async (event) => {
   }
 });
 
-$("video-input").addEventListener("change", async (event) => {
-  const file = event.target.files[0];
-  event.target.value = "";
-  if (!file) return;
-
-  const alt = prompt("Describe what this video shows, in a few words.", "");
-  if (alt === null) return;
-  if (!alt.trim()) {
-    say("banner", "bad", "A video needs a description.");
-    return;
-  }
-  if (file.size > 95 * 1024 * 1024) {
-    say(
-      "banner",
-      "bad",
-      "That video is too big. Trim it to about a minute and a half and try again.",
-    );
-    return;
-  }
-
-  try {
-    showProgress(`Sending ${file.name}. This can take a while on mobile data.`, 0.3);
-    const form = new FormData();
-    form.set("alt", alt.trim());
-    form.set("title", alt.trim().slice(0, 60));
-    form.set("file", file, file.name);
-    await api("/api/media/video", { method: "POST", body: form });
-    hideProgress();
-    await loadMedia();
-    renderMedia();
-    say(
-      "banner",
-      "ok",
-      "Video received. It is being prepared for the website, which takes a few minutes.",
-    );
-  } catch (error) {
-    hideProgress();
-    say("banner", "bad", error.message);
-  }
-});
-
 let openMediaItem = null;
 
 function openMedia(item) {
   openMediaItem = item;
   say("media-note", "", "");
-  $("media-sheet-title").textContent = item.kind === "video" ? "Video" : "Photo";
   const preview = $("media-preview");
   preview.innerHTML = "";
-  if (item.kind === "image") {
-    const img = document.createElement("img");
-    img.src = item.src;
-    img.alt = item.alt;
-    img.style.maxWidth = "100%";
-    img.style.borderRadius = "10px";
-    preview.append(img);
-  } else if (item.status === "ready") {
-    const video = document.createElement("video");
-    video.src = item.src;
-    video.poster = item.poster;
-    video.controls = true;
-    video.playsInline = true;
-    video.style.maxWidth = "100%";
-    video.style.borderRadius = "10px";
-    preview.append(video);
-  } else {
-    say(
-      "media-note",
-      item.status === "failed" ? "bad" : "info",
-      item.status === "failed"
-        ? `This video could not be prepared. ${item.note}`
-        : "This video is still being prepared. Check back in a few minutes.",
-    );
-  }
+  const img = document.createElement("img");
+  img.src = item.src;
+  img.alt = item.alt;
+  img.style.maxWidth = "100%";
+  img.style.borderRadius = "10px";
+  preview.append(img);
 
   const facts = $("media-facts");
   facts.innerHTML = "";
   const rows = [
     ["Description", item.alt],
-    ["Added", new Date(item.createdAt).toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    })],
-    ["Size", `${Math.max(1, Math.round(item.bytes / 1024))} KB`],
+    [
+      "Added",
+      new Date(item.createdAt).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+    ],
+    ["Size on screen", `${item.w} by ${item.h}`],
+    ["Weight", `${Math.max(1, Math.round(item.bytes / 1024))} KB`],
   ];
-  if (item.w) rows.push(["Dimensions", `${item.w} by ${item.h}`]);
   for (const [name, value] of rows) {
     const dt = document.createElement("dt");
     dt.textContent = name;

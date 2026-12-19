@@ -14,6 +14,11 @@ WhatsApp Video*.mp4
 # Wrangler's local state and test database
 .wrangler/
 
+# Pictures the farm uploaded. These live in the editor's database and are
+# copied in at build time, so they are part of the built site but not of
+# the repository.
+site/public/assets/uploads/
+
 # Local env / editor
 .env*
 .DS_Store

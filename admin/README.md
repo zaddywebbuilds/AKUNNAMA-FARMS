@@ -1,21 +1,28 @@
 # The Akunnama Farms editor
 
 A small Cloudflare Worker that lets the farm change her own marketplace:
-prices, availability, descriptions, and new photographs and video, from a
-phone, without sending anything to a developer.
+prices, availability, descriptions and photographs, from a phone, without
+sending anything to a developer.
 
-It is deliberately plain. One Worker, one database, one bucket, and a few
-hundred lines of browser JavaScript with no framework and no build step, so
+It is deliberately plain. One Worker, one database, and a few hundred
+lines of browser JavaScript with no framework and no build step, so
 whoever looks after it next can read the whole thing in an afternoon.
+
+**There is no R2 and no object storage, on purpose.** Enabling R2 puts a
+payment card on the farm's Cloudflare account and starts a renewing
+subscription with no spending cap. Nothing here needs one: the pictures
+live in the database and the build copies them into the site. The whole
+arrangement runs on free tiers that never ask for a card.
 
 ## How a change reaches the website
 
 Saving an edit does two things at once, because they answer two different
 needs.
 
-1. **The feed, in seconds.** The Worker writes the current listings to
-   `feed/listings.json` in R2. The marketplace page fetches it in the
-   browser, so she sees her own change on the live site almost immediately.
+1. **The feed, in seconds.** The Worker writes the current listings into
+   the database and serves them at `/feed/listings.json`. The marketplace
+   page fetches it in the browser, so she sees her own change on the live
+   site almost immediately.
 2. **A rebuild, in about two minutes.** The Worker asks GitHub to rebuild
    the site, which bakes the new prices into the HTML itself. That is what
    Google, WhatsApp link previews and anyone without JavaScript will read.
@@ -36,7 +43,7 @@ Nothing, on Cloudflare's free tiers, with a lot of room to spare.
 | Workers | 100,000 requests a day | a handful |
 | Workers CPU | 10 ms per request | see the note on passwords |
 | D1 | 5 GB, 100,000 writes a day | a few kilobytes, a few writes |
-| R2 | 10 GB, free egress | the uploads, and nothing to serve them |
+| D1 storage | 500 MB a database | roughly 2,000 photographs |
 
 ## The one unusual decision: where passwords are stretched
 
@@ -60,13 +67,15 @@ a weaker path.
 From this folder, signed in to **her** Cloudflare account:
 
 ```
-npx wrangler login
-npx wrangler d1 create akunnama          # paste the id into wrangler.jsonc
-npx wrangler r2 bucket create akunnama-media
-npm run db:schema
-npm run seed                             # loads the seven existing listings
-npm run deploy
+npm run provision
 ```
+
+That creates the database, writes its id into `wrangler.jsonc`, builds the
+tables, loads the seven existing listings and deploys. It needs
+`CLOUDFLARE_API_TOKEN` in the environment, from a token with three account
+permissions: Workers Scripts Edit, D1 Edit and Account Settings Read. An
+R2 permission does no harm but is not used. Every step checks whether it has already been done,
+so a failure halfway through is fixed by running it again.
 
 Then create her account. The password is printed once and stored nowhere:
 
@@ -78,7 +87,6 @@ node scripts/add-user.mjs her@email.example "Alozie Akudo Clementina"
 
 ```
 npx wrangler secret put GITHUB_TOKEN   # fine-grained, Contents: read and write
-npx wrangler secret put HOOK_SECRET    # any long random string
 ```
 
 Without `GITHUB_TOKEN` everything still works; the site just waits for its
@@ -91,12 +99,7 @@ Repository **variable**:
 - `ADMIN_URL` the deployed Worker's address, e.g.
   `https://akunnama-admin.<account>.workers.dev`
 
-Repository **secrets**, only needed for video:
-
-- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`
-- `ADMIN_URL`, `HOOK_SECRET`
-
-## Pictures and video
+## Pictures
 
 Photographs are resized **in the browser** before anything is sent: three
 WebP files at 480, 960 and 1600 pixels, quality 72, which is what every
@@ -104,10 +107,16 @@ other photograph on the site uses. A four megabyte camera picture leaves the
 phone as a few hundred kilobytes. Nothing is cropped, ever, which is the
 rule the rest of the site follows.
 
-Video cannot be done that way. The original goes to R2 and a GitHub Action
-converts it with the same settings as the rest of the site's clips, capped
-at 854 pixels, CRF 28 under thirty seconds and 31 over. Until it finishes
-the clip shows as "being prepared" rather than as a broken player.
+The bytes go into the database, and the build copies every upload into
+`site/public/assets/uploads` so the deployed site serves them from GitHub's
+network like every other photograph. The Worker only serves a picture in
+the couple of minutes between an upload and the next build.
+
+**Video is not in the editor.** Turning a phone recording into something
+that will play over 3G needs ffmpeg, and there is nowhere free to run it
+without object storage to stage the file in. So clips still come through
+the developer, which is also a check on a 50 MB upload reaching the site
+untouched. If R2 is ever enabled, that is the piece to add.
 
 ## Running it locally
 

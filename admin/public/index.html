@@ -58,12 +58,9 @@
     </div>
 
     <div id="panel-pictures" role="tabpanel" aria-labelledby="tab-pictures" hidden>
-      <div class="actions" style="margin-top:0">
-        <button class="btn gold" id="add-photo" type="button">Add a photo</button>
-        <button class="btn secondary" id="add-video" type="button">Add a video</button>
-      </div>
+      <button class="btn gold wide" id="add-photo" type="button">Add a photo</button>
       <input id="photo-input" type="file" accept="image/*" hidden multiple>
-      <input id="video-input" type="file" accept="video/*" hidden>
+      <p class="hint" id="storage-note" style="margin:.75rem 0 0"></p>
       <div id="upload-progress" hidden>
         <p class="note info" id="upload-text">Working...</p>
         <div class="bar-progress"><i id="upload-bar"></i></div>
@@ -194,7 +191,7 @@
 <!-- Details of an uploaded file -->
 <dialog class="sheet" id="media-sheet">
   <form method="dialog" class="sheet-head">
-    <strong id="media-sheet-title">Picture</strong>
+    <strong>Picture</strong>
     <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
   </form>
   <div class="sheet-body">

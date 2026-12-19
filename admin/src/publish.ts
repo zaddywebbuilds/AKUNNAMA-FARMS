@@ -7,16 +7,15 @@ import { nowIso } from "./util";
  *
  * Two things happen on every save, and they answer two different needs.
  *
- * The feed in R2 is live within seconds. The marketplace page fetches it in
- * the browser, so the farm sees a price change on her own phone immediately
+ * The feed is live within seconds. The marketplace page fetches it in the
+ * browser, so the farm sees a price change on her own phone immediately
  * after saving it, which is what makes the editor feel like it works.
  *
- * The rebuild is slower, about two minutes, and it is what puts the new price
- * into the HTML itself. That matters for Google, for link previews and for
- * anyone whose browser never runs the fetch. The page is correct either way;
- * the rebuild just makes it correct without JavaScript.
+ * The rebuild is slower, about two minutes, and it is what puts the new
+ * price into the HTML itself. That matters for Google, for link previews
+ * and for anyone whose browser never runs the fetch. The page is correct
+ * either way; the rebuild just makes it correct without JavaScript.
  */
-export const FEED_KEY = "feed/listings.json";
 
 /** No more than one rebuild in this many minutes, however many saves happen. */
 const REBUILD_COOLDOWN_MINUTES = 3;
@@ -35,29 +34,40 @@ export async function publish(env: Env): Promise<PublishResult> {
     .filter((r) => !r.hidden)
     .map(toPublic)
     .map((listing) => {
-      // An uploaded picture is stored here, not on the website, so the feed
-      // carries its full address rather than a path the site cannot resolve.
-      const image = listing.image as { kind?: string; url?: string };
-      if (image && image.kind === "upload" && image.url?.startsWith("/m/")) {
-        return { ...listing, image: { ...image, url: base + image.url } };
+      // An uploaded picture is held here, not on the website, so the feed
+      // carries its full address rather than a path the site cannot
+      // resolve. The build replaces these with local copies.
+      const image = listing.image as {
+        kind?: string;
+        url?: string;
+        srcset?: { w: number; h: number; file: string }[];
+      };
+      if (image && image.kind === "upload") {
+        const absolute = (path: string) =>
+          path.startsWith("/m/") ? base + path : path;
+        return {
+          ...listing,
+          image: {
+            ...image,
+            url: absolute(image.url ?? ""),
+            srcset: (image.srcset ?? []).map((entry) => ({
+              ...entry,
+              file: absolute(entry.file),
+            })),
+          },
+        };
       }
       return listing;
     });
 
-  const payload = JSON.stringify(
-    { generatedAt: nowIso(), listings: visible },
-    null,
-    1,
-  );
+  const payload = JSON.stringify({ generatedAt: nowIso(), listings: visible });
 
-  await env.MEDIA.put(FEED_KEY, payload, {
-    httpMetadata: {
-      contentType: "application/json; charset=utf-8",
-      // Short, because the point of the feed is that it is current. The
-      // browser revalidates often and the edge absorbs the traffic.
-      cacheControl: "public, max-age=60, stale-while-revalidate=600",
-    },
-  });
+  await env.DB.prepare(
+    `INSERT INTO meta (key, value) VALUES ('feed', ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+  )
+    .bind(payload)
+    .run();
 
   const rebuild = await requestRebuild(env);
   return { feed: true, rebuild, count: visible.length };
@@ -101,9 +111,13 @@ async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
 
 /** Serves the feed to the website, from any of the addresses it runs on. */
 export async function serveFeed(request: Request, env: Env): Promise<Response> {
-  const object = await env.MEDIA.get(FEED_KEY);
+  const row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
+    .first<{ value: string }>();
+
   const headers = new Headers();
   headers.set("content-type", "application/json; charset=utf-8");
+  // Short, because the point of the feed is that it is current. The browser
+  // revalidates often and the edge absorbs the traffic.
   headers.set("cache-control", "public, max-age=60, stale-while-revalidate=600");
 
   const origin = request.headers.get("origin") ?? "";
@@ -113,12 +127,8 @@ export async function serveFeed(request: Request, env: Env): Promise<Response> {
     headers.set("vary", "origin");
   }
 
-  if (!object) {
-    // Nothing published yet. An empty list is the honest answer, and the
-    // website falls back to the copy built into the page.
-    return new Response(JSON.stringify({ generatedAt: null, listings: [] }), {
-      headers,
-    });
-  }
-  return new Response(object.body, { headers });
+  // Nothing published yet. An empty list is the honest answer, and the
+  // website falls back to the copy built into the page.
+  const body = row?.value ?? JSON.stringify({ generatedAt: null, listings: [] });
+  return new Response(body, { headers });
 }

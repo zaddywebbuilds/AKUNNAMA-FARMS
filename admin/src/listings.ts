@@ -138,12 +138,24 @@ function readListing(body: Record<string, unknown>):
   if (image.kind === "library" && clean(image.id, 60)) {
     stored = JSON.stringify({ kind: "library", id: clean(image.id, 60) });
   } else if (image.kind === "upload" && clean(image.url, 400)) {
+    // The sizes the browser made, so a phone is not sent the largest file.
+    const srcset = Array.isArray(image.srcset)
+      ? (image.srcset as Record<string, unknown>[])
+          .map((entry) => ({
+            w: Number(entry.w) || 0,
+            h: Number(entry.h) || 0,
+            file: clean(entry.file, 400),
+          }))
+          .filter((entry) => entry.w > 0 && entry.file)
+          .slice(0, 4)
+      : [];
     stored = JSON.stringify({
       kind: "upload",
       url: clean(image.url, 400),
       w: Number(image.w) || 0,
       h: Number(image.h) || 0,
       alt: clean(image.alt, 300),
+      srcset,
     });
   } else {
     return { ok: false, message: "Pick a picture for this animal." };

@@ -12,7 +12,8 @@
     "binding": "ASSETS"
   },
 
-  // Listings, users, sessions. Created with:
+  // Listings, users, sessions, and the bytes of every uploaded picture.
+  // Created with:
   //   npx wrangler d1 create akunnama
   // then paste the id it prints here.
   "d1_databases": [
@@ -20,15 +21,6 @@
       "binding": "DB",
       "database_name": "akunnama",
       "database_id": "8c889367-5074-46eb-9349-7bec95c998c0"
-    }
-  ],
-
-  // Uploaded pictures and video. Created with:
-  //   npx wrangler r2 bucket create akunnama-media
-  "r2_buckets": [
-    {
-      "binding": "MEDIA",
-      "bucket_name": "akunnama-media"
     }
   ],
 

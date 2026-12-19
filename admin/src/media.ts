@@ -3,24 +3,29 @@ import type { Session } from "./auth";
 import { clean, fail, json, nowIso, shortId } from "./util";
 
 /**
- * Pictures and video the farm uploads herself.
+ * Photographs the farm uploads herself.
  *
- * Pictures arrive already resized. The browser does that work on the phone
- * before anything is sent, which keeps a 4 MB camera photograph from being
- * uploaded over a Nigerian mobile connection and means no image library has
- * to run on the server. What reaches here is three small WebP files.
+ * They arrive already resized. The browser does that work on the phone
+ * before anything is sent, which keeps a four megabyte camera photograph
+ * from being pushed over a Nigerian mobile connection and means no image
+ * library has to run on the server. What reaches here is three small WebP
+ * files, the largest around 150 KB.
  *
- * Video cannot be done that way, so the original is stored and a GitHub
- * Action converts it with the same settings the rest of the site's video
- * uses. Until that finishes the clip is marked "processing" and the editor
- * says so plainly rather than showing a broken player.
+ * The bytes go into the database. That is an odd home for an image and
+ * with object storage available it would be object storage, but R2 needs
+ * a payment card on the account and this does not. The build then copies
+ * every upload into the static site, so visitors are served from GitHub's
+ * network and this Worker is only the fallback while a build catches up.
+ *
+ * Video is not handled here. Converting a phone recording into something
+ * that will play over 3G needs ffmpeg, and there is nowhere free to run
+ * it in this arrangement, so clips still go through the developer. Better
+ * that than putting a 50 MB upload straight onto the site.
  */
 
-/** The sizes the browser aims for. A smaller original produces fewer. */
-const MAX_WIDTHS = 4;
 /** A single resized WebP should never be anywhere near this. */
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 95 * 1024 * 1024;
+const MAX_WIDTHS = 4;
 
 type MediaRow = {
   id: string;
@@ -32,10 +37,8 @@ type MediaRow = {
   h: number;
   src: string;
   srcset: string;
-  poster: string;
   status: string;
   note: string;
-  source_key: string;
   bytes: number;
   created_at: string;
 };
@@ -72,7 +75,6 @@ function publicMedia(row: MediaRow) {
     h: row.h,
     src: row.src,
     srcset,
-    poster: row.poster,
     status: row.status,
     note: row.note,
     bytes: row.bytes,
@@ -81,14 +83,22 @@ function publicMedia(row: MediaRow) {
 }
 
 export async function listMedia(request: Request, env: Env): Promise<Response> {
-  const kind = new URL(request.url).searchParams.get("kind") ?? "";
-  const query = kind
-    ? env.DB.prepare(
-        `SELECT * FROM media WHERE kind = ? ORDER BY created_at DESC`,
-      ).bind(kind)
-    : env.DB.prepare(`SELECT * FROM media ORDER BY created_at DESC`);
-  const { results } = await query.all<MediaRow>();
-  return json({ media: (results ?? []).map(publicMedia) });
+  const { results } = await env.DB.prepare(
+    `SELECT id, kind, title, alt, category, w, h, src, srcset, status, note,
+            bytes, created_at
+       FROM media ORDER BY created_at DESC`,
+  ).all<MediaRow>();
+
+  // How much of the database the pictures are using, so nobody has to
+  // discover the limit by hitting it.
+  const used = await env.DB.prepare(
+    `SELECT COALESCE(SUM(bytes), 0) AS total FROM files`,
+  ).first<{ total: number }>();
+
+  return json({
+    media: (results ?? []).map(publicMedia),
+    storage: { usedBytes: used?.total ?? 0, limitBytes: 500 * 1024 * 1024 },
+  });
 }
 
 export async function uploadImage(
@@ -125,6 +135,7 @@ export async function uploadImage(
 
   const id = `up-${shortId()}`;
   const srcset: { w: number; h: number; file: string }[] = [];
+  const writes: D1PreparedStatement[] = [];
   let total = 0;
 
   for (const width of widths) {
@@ -134,30 +145,31 @@ export async function uploadImage(
       return fail(400, "One of those files is far too big. Try a smaller picture.");
     }
     const height = Math.round((fullHeight / fullWidth) * width);
-    const key = `img/${id}-${width}.webp`;
-    await env.MEDIA.put(key, file.stream(), {
-      httpMetadata: {
-        contentType: "image/webp",
-        // The id is unique per upload and a file is never replaced in place,
-        // so this can be cached hard and forever.
-        cacheControl: "public, max-age=31536000, immutable",
-      },
-    });
+    const key = `${id}-${width}.webp`;
+    const bytes = await file.arrayBuffer();
+
+    writes.push(
+      env.DB.prepare(
+        `INSERT INTO files (key, media_id, content_type, bytes, content, created_at)
+         VALUES (?, ?, 'image/webp', ?, ?, ?)`,
+      ).bind(key, id, bytes.byteLength, bytes, nowIso()),
+    );
     srcset.push({ w: width, h: height, file: `/m/${key}` });
-    total += file.size;
+    total += bytes.byteLength;
   }
 
   if (!srcset.length) return fail(400, "No picture came through. Try again.");
 
   srcset.sort((a, b) => a.w - b.w);
   const largest = srcset[srcset.length - 1];
-  await env.DB.prepare(
-    `INSERT INTO media
-       (id, kind, title, alt, category, w, h, src, srcset, poster, status,
-        note, bytes, created_at)
-     VALUES (?, 'image', ?, ?, ?, ?, ?, ?, ?, '', 'ready', '', ?, ?)`,
-  )
-    .bind(
+
+  writes.push(
+    env.DB.prepare(
+      `INSERT INTO media
+         (id, kind, title, alt, category, w, h, src, srcset, status, note,
+          bytes, created_at)
+       VALUES (?, 'image', ?, ?, ?, ?, ?, ?, ?, 'ready', '', ?, ?)`,
+    ).bind(
       id,
       title,
       alt,
@@ -168,152 +180,21 @@ export async function uploadImage(
       JSON.stringify(srcset),
       total,
       nowIso(),
-    )
-    .run();
+    ),
+    env.DB.prepare(
+      `INSERT INTO audit (at, email, action, detail) VALUES (?, ?, ?, ?)`,
+    ).bind(nowIso(), user.email, "media.image", `${id} ${title}`),
+  );
 
-  await env.DB.prepare(
-    `INSERT INTO audit (at, email, action, detail) VALUES (?, ?, ?, ?)`,
+  await env.DB.batch(writes);
+
+  const row = await env.DB.prepare(
+    `SELECT id, kind, title, alt, category, w, h, src, srcset, status, note,
+            bytes, created_at FROM media WHERE id = ?`,
   )
-    .bind(nowIso(), user.email, "media.image", `${id} ${title}`)
-    .run();
-
-  const row = await env.DB.prepare(`SELECT * FROM media WHERE id = ?`)
     .bind(id)
     .first<MediaRow>();
   return json({ media: publicMedia(row!) });
-}
-
-export async function uploadVideo(
-  request: Request,
-  env: Env,
-  user: Session,
-): Promise<Response> {
-  const form = await request.formData().catch(() => null);
-  if (!form) return fail(400, "That upload did not arrive in one piece.");
-
-  const alt = clean(form.get("alt"), 300);
-  if (!alt) return fail(400, "Describe what the video shows, in a few words.");
-  const title = clean(form.get("title"), 120) || alt.slice(0, 60);
-  const category = clean(form.get("category"), 40);
-
-  const file = fileFrom(form, "file");
-  if (!file) return fail(400, "No video came through.");
-  if (file.size > MAX_VIDEO_BYTES) {
-    return fail(
-      400,
-      "That video is too big to send in one go. Please trim it to under a minute and a half.",
-    );
-  }
-
-  const id = `vid-${shortId()}`;
-  const extension = (file.name.split(".").pop() ?? "mp4")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "")
-    .slice(0, 5);
-  const sourceKey = `video-src/${id}.${extension || "mp4"}`;
-
-  await env.MEDIA.put(sourceKey, file.stream(), {
-    httpMetadata: { contentType: file.type || "video/mp4" },
-  });
-
-  await env.DB.prepare(
-    `INSERT INTO media
-       (id, kind, title, alt, category, w, h, src, srcset, poster, status,
-        note, source_key, bytes, created_at)
-     VALUES (?, 'video', ?, ?, ?, 0, 0, '', '[]', '', 'processing', '', ?, ?, ?)`,
-  )
-    .bind(
-      id,
-      title,
-      alt,
-      category,
-      sourceKey,
-      file.size,
-      nowIso(),
-    )
-    .run();
-
-  await env.DB.prepare(
-    `INSERT INTO audit (at, email, action, detail) VALUES (?, ?, ?, ?)`,
-  )
-    .bind(nowIso(), user.email, "media.video", `${id} ${title}`)
-    .run();
-
-  const queued = await queueConversion(env, id, sourceKey);
-
-  const row = await env.DB.prepare(`SELECT * FROM media WHERE id = ?`)
-    .bind(id)
-    .first<MediaRow>();
-  return json({ media: publicMedia(row!), queued });
-}
-
-async function queueConversion(
-  env: Env,
-  id: string,
-  sourceKey: string,
-): Promise<boolean> {
-  if (!env.GITHUB_TOKEN || !env.SITE_REPO) return false;
-  const response = await fetch(
-    `https://api.github.com/repos/${env.SITE_REPO}/dispatches`,
-    {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        accept: "application/vnd.github+json",
-        "content-type": "application/json",
-        "user-agent": "akunnama-admin",
-      },
-      body: JSON.stringify({
-        event_type: "video-uploaded",
-        client_payload: { id, sourceKey },
-      }),
-    },
-  );
-  return response.ok;
-}
-
-/**
- * Called by the GitHub Action once a clip has been converted.
- *
- * Guarded by a shared secret rather than a session, because there is no
- * person involved. The secret is set with:
- *   npx wrangler secret put HOOK_SECRET
- */
-export async function videoConverted(
-  request: Request,
-  env: Env,
-): Promise<Response> {
-  const secret = env.HOOK_SECRET;
-  if (!secret || request.headers.get("x-hook-secret") !== secret) {
-    return fail(401, "Not allowed.");
-  }
-  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
-  const id = clean(body.id, 60);
-  if (!id) return fail(400, "Which clip?");
-
-  if (body.error) {
-    await env.DB.prepare(
-      `UPDATE media SET status = 'failed', note = ? WHERE id = ?`,
-    )
-      .bind(clean(body.error, 300), id)
-      .run();
-    return json({ ok: true });
-  }
-
-  await env.DB.prepare(
-    `UPDATE media SET status = 'ready', src = ?, poster = ?, w = ?, h = ?,
-       bytes = ?, note = '' WHERE id = ?`,
-  )
-    .bind(
-      clean(body.src, 300),
-      clean(body.poster, 300),
-      Number(body.w) || 0,
-      Number(body.h) || 0,
-      Number(body.bytes) || 0,
-      id,
-    )
-    .run();
-  return json({ ok: true });
 }
 
 export async function deleteMedia(
@@ -321,79 +202,67 @@ export async function deleteMedia(
   user: Session,
   id: string,
 ): Promise<Response> {
-  const row = await env.DB.prepare(`SELECT * FROM media WHERE id = ?`)
+  const row = await env.DB.prepare(`SELECT title FROM media WHERE id = ?`)
     .bind(id)
-    .first<MediaRow>();
+    .first<{ title: string }>();
   if (!row) return fail(404, "That file is already gone.");
 
   // Refuse while a listing still points at it, rather than leaving the
   // marketplace with a hole where a picture used to be.
   const { results } = await env.DB.prepare(
-    `SELECT id, title FROM listings WHERE image LIKE ?`,
+    `SELECT title FROM listings WHERE image LIKE ?`,
   )
-    .bind(`%"${id}-%`)
-    .all<{ id: string; title: string }>();
+    .bind(`%/m/${id}-%`)
+    .all<{ title: string }>();
   if (results && results.length) {
     const names = results.map((r) => r.title).join(", ");
     return fail(409, `Still used by: ${names}. Change those first.`);
   }
 
-  const keys: string[] = [];
-  try {
-    for (const entry of JSON.parse(row.srcset) as { file: string }[]) {
-      keys.push(entry.file.replace(/^\/m\//, ""));
-    }
-  } catch {
-    /* nothing to remove */
-  }
-  if (row.src.startsWith("/m/")) keys.push(row.src.slice(3));
-  if (row.poster.startsWith("/m/")) keys.push(row.poster.slice(3));
-  if (row.source_key) keys.push(row.source_key);
-
-  for (const key of [...new Set(keys)]) {
-    await env.MEDIA.delete(key);
-  }
-  await env.DB.prepare(`DELETE FROM media WHERE id = ?`).bind(id).run();
-  await env.DB.prepare(
-    `INSERT INTO audit (at, email, action, detail) VALUES (?, ?, ?, ?)`,
-  )
-    .bind(nowIso(), user.email, "media.delete", `${id} ${row.title}`)
-    .run();
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM files WHERE media_id = ?`).bind(id),
+    env.DB.prepare(`DELETE FROM media WHERE id = ?`).bind(id),
+    env.DB.prepare(
+      `INSERT INTO audit (at, email, action, detail) VALUES (?, ?, ?, ?)`,
+    ).bind(nowIso(), user.email, "media.delete", `${id} ${row.title}`),
+  ]);
   return json({ ok: true });
 }
 
-/** Serves an uploaded file out of R2. Public, and cached hard at the edge. */
+/**
+ * Serves an uploaded picture.
+ *
+ * Public, and cached hard: the key carries the upload's own id and a file
+ * is never replaced in place, so a given address always means the same
+ * bytes. Most requests never arrive at all, because the built site carries
+ * its own copy.
+ */
 export async function serveFile(request: Request, env: Env): Promise<Response> {
   const key = decodeURIComponent(new URL(request.url).pathname.slice(3));
-  if (!key || key.includes("..")) return fail(404, "Not found.");
+  if (!key || !/^[A-Za-z0-9._-]{1,80}$/.test(key)) {
+    return new Response("Not found", { status: 404 });
+  }
 
-  const object = await env.MEDIA.get(key, {
-    range: request.headers,
-    onlyIf: request.headers,
+  const row = await env.DB.prepare(
+    `SELECT content, content_type, bytes FROM files WHERE key = ?`,
+  )
+    .bind(key)
+    .first<{ content: ArrayBuffer | number[]; content_type: string; bytes: number }>();
+  if (!row) return new Response("Not found", { status: 404 });
+
+  // D1 hands a BLOB back as an ArrayBuffer on the real thing and as a plain
+  // array of bytes in some local builds, so both are accepted.
+  const body =
+    row.content instanceof ArrayBuffer
+      ? row.content
+      : new Uint8Array(row.content as number[]);
+
+  return new Response(body, {
+    headers: {
+      "content-type": row.content_type,
+      "cache-control": "public, max-age=31536000, immutable",
+      "access-control-allow-origin": "*",
+      "x-content-type-options": "nosniff",
+    },
   });
-  if (!object) return new Response("Not found", { status: 404 });
-
-  const headers = new Headers();
-  object.writeHttpMetadata(headers);
-  headers.set("etag", object.httpEtag);
-  headers.set("accept-ranges", "bytes");
-  if (!headers.has("cache-control")) {
-    headers.set("cache-control", "public, max-age=31536000, immutable");
-  }
-  headers.set("access-control-allow-origin", "*");
-
-  if (!("body" in object) || !object.body) {
-    return new Response(null, { status: 304, headers });
-  }
-  const range = (object as R2ObjectBody).range as
-    | { offset: number; length: number }
-    | undefined;
-  if (range && request.headers.has("range")) {
-    headers.set(
-      "content-range",
-      `bytes ${range.offset}-${range.offset + range.length - 1}/${object.size}`,
-    );
-    return new Response(object.body, { status: 206, headers });
-  }
-  return new Response(object.body, { headers });
 }

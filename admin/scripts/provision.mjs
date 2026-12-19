@@ -22,7 +22,6 @@ const configPath = resolve(root, "wrangler.jsonc");
 const BINARY = resolve(root, "node_modules/wrangler/bin/wrangler.js");
 
 const DATABASE = "akunnama";
-const BUCKET = "akunnama-media";
 
 if (!process.env.CLOUDFLARE_API_TOKEN) {
   console.error("\n  CLOUDFLARE_API_TOKEN is not set. Nothing was changed.\n");
@@ -117,39 +116,24 @@ if (updated !== config) {
   console.log("     Already correct.");
 }
 
-/* 4. the bucket ------------------------------------------------------ */
+/* 4. tables ---------------------------------------------------------- */
 
-step(4, `Bucket "${BUCKET}"`);
-const buckets = tryRun(["r2", "bucket", "list"]);
-if (buckets.ok && buckets.out.includes(BUCKET)) {
-  console.log("     Already there.");
-} else {
-  const made = tryRun(["r2", "bucket", "create", BUCKET]);
-  if (!made.ok && !/already (exists|owned)/i.test(made.out)) {
-    console.error(made.out);
-    process.exit(1);
-  }
-  console.log("     Created.");
-}
-
-/* 5. tables ---------------------------------------------------------- */
-
-step(5, "Creating the tables");
+step(4, "Creating the tables");
 run(["d1", "execute", DATABASE, "--remote", "--file=./schema.sql", "-y"]);
 console.log("     Done.");
 
-/* 6. the listings already on the site -------------------------------- */
+/* 5. the listings already on the site -------------------------------- */
 
-step(6, "Loading the seven listings that are already on the site");
+step(5, "Loading the seven listings that are already on the site");
 execFileSync(process.execPath, [resolve(here, "seed-listings.mjs")], {
   cwd: root,
   stdio: "inherit",
   env: process.env,
 });
 
-/* 7. deploy ---------------------------------------------------------- */
+/* 6. deploy ---------------------------------------------------------- */
 
-step(7, "Deploying the editor");
+step(6, "Deploying the editor");
 const deployed = run(["deploy"], { quiet: true });
 console.log(deployed.split("\n").filter((l) => l.trim()).slice(-6).join("\n"));
 const url = /https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/i.exec(deployed)?.[0];
@@ -165,8 +149,6 @@ console.log("        creates her sign-in and prints the password once\n");
 console.log("    npx wrangler secret put GITHUB_TOKEN");
 console.log("        so a save also rebuilds the site. Fine-grained token,");
 console.log("        Contents: read and write on the site repository\n");
-console.log("    npx wrangler secret put HOOK_SECRET");
-console.log("        any long random string, needed only for video\n");
 console.log(`    Set the repository variable ADMIN_URL to ${url ?? "the address above"}`);
 console.log("        so the built pages read the live prices\n");
-if (accountId) console.log(`  Account id, for the R2 secrets later: ${accountId}\n`);
+if (accountId) console.log(`  Account id: ${accountId}\n`);

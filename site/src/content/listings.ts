@@ -11,8 +11,18 @@ import data from "./listings.json";
 export type ListingImage =
   /** A photograph already on the site, by its id in the media manifest. */
   | { kind: "library"; id: string }
-  /** A photograph uploaded through the editor, served from its own address. */
-  | { kind: "upload"; url: string; w: number; h: number; alt: string };
+  /**
+   * A photograph uploaded through the editor. srcset holds the smaller
+   * copies, so a phone is not sent the full size one.
+   */
+  | {
+      kind: "upload";
+      url: string;
+      w: number;
+      h: number;
+      alt: string;
+      srcset?: { w: number; h: number; file: string }[];
+    };
 
 export type Listing = {
   id: string;

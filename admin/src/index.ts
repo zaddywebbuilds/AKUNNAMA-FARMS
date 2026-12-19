@@ -16,14 +16,7 @@ import {
   reorderListings,
   updateListing,
 } from "./listings";
-import {
-  deleteMedia,
-  listMedia,
-  serveFile,
-  uploadImage,
-  uploadVideo,
-  videoConverted,
-} from "./media";
+import { deleteMedia, listMedia, serveFile, uploadImage } from "./media";
 import { serveFeed } from "./publish";
 import { fail, json } from "./util";
 
@@ -85,9 +78,6 @@ async function api(
   // Open routes.
   if (path === "/api/login" && method === "POST") return handleLogin(request, env);
   if (path === "/api/logout" && method === "POST") return handleLogout(request, env);
-  if (path === "/api/hooks/video-done" && method === "POST") {
-    return videoConverted(request, env);
-  }
   // How the browser must stretch a password before sending it. Asked for
   // before signing in, so it carries nothing about who has an account.
   if (path === "/api/kdf" && method === "GET") {
@@ -124,9 +114,6 @@ async function api(
   if (path === "/api/media" && method === "GET") return listMedia(request, env);
   if (path === "/api/media/image" && method === "POST") {
     return uploadImage(request, env, who);
-  }
-  if (path === "/api/media/video" && method === "POST") {
-    return uploadVideo(request, env, who);
   }
   const mediaMatch = /^\/api\/media\/([A-Za-z0-9-]{1,60})$/.exec(path);
   if (mediaMatch && method === "DELETE") {

@@ -51,9 +51,27 @@ CREATE TABLE IF NOT EXISTS listings (
 );
 CREATE INDEX IF NOT EXISTS listings_order ON listings (hidden, position);
 
+-- The bytes of every uploaded picture.
+--
+-- A database is an odd place to keep images, and with a bucket available
+-- this would be a bucket. R2 needs a card on the account, this does not,
+-- and the whole of the farm's existing media library is about 157 MB
+-- against a 500 MB database, so there is room for roughly two thousand
+-- uploads. The build pulls them into the static site, so visitors are
+-- served from GitHub's network and almost never touch this table.
+CREATE TABLE IF NOT EXISTS files (
+  key           TEXT PRIMARY KEY,   -- e.g. up-k7p2m9qx-960.webp
+  media_id      TEXT NOT NULL,
+  content_type  TEXT NOT NULL,
+  bytes         INTEGER NOT NULL,
+  content       BLOB NOT NULL,
+  created_at    TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS files_media ON files (media_id);
+
 CREATE TABLE IF NOT EXISTS media (
   id          TEXT PRIMARY KEY,
-  kind        TEXT NOT NULL,                    -- image | video
+  kind        TEXT NOT NULL,                    -- image
   title       TEXT NOT NULL DEFAULT '',
   alt         TEXT NOT NULL DEFAULT '',
   category    TEXT NOT NULL DEFAULT '',
@@ -61,14 +79,8 @@ CREATE TABLE IF NOT EXISTS media (
   h           INTEGER NOT NULL DEFAULT 0,
   src         TEXT NOT NULL,                    -- the path it is served at
   srcset      TEXT NOT NULL DEFAULT '[]',       -- JSON [{w,h,file}]
-  poster      TEXT NOT NULL DEFAULT '',
-  -- ready: usable now. processing: a video waiting to be converted.
-  -- failed: conversion did not work, the message is in note.
   status      TEXT NOT NULL DEFAULT 'ready',
   note        TEXT NOT NULL DEFAULT '',
-  -- The untouched file as it was uploaded. Kept so a clip can be converted
-  -- again if the settings change, and so deleting tidies it away too.
-  source_key  TEXT NOT NULL DEFAULT '',
   bytes       INTEGER NOT NULL DEFAULT 0,
   created_at  TEXT NOT NULL
 );

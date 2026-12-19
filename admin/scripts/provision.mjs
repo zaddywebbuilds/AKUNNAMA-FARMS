@@ -118,9 +118,12 @@ if (updated !== config) {
 
 /* 4. tables ---------------------------------------------------------- */
 
-step(4, "Creating the tables");
-run(["d1", "execute", DATABASE, "--remote", "--file=./schema.sql", "-y"]);
-console.log("     Done.");
+step(4, "Creating and updating the tables");
+execFileSync(process.execPath, [resolve(here, "migrate.mjs")], {
+  cwd: root,
+  stdio: "inherit",
+  env: process.env,
+});
 
 /* 5. the listings already on the site -------------------------------- */
 

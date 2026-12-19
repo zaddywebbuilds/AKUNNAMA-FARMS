@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "db:schema": "wrangler d1 execute akunnama --remote --file=./schema.sql",
     "db:schema:local": "wrangler d1 execute akunnama --local --file=./schema.sql",
+    "provision": "node scripts/provision.mjs",
     "user:add": "node scripts/add-user.mjs",
     "seed": "node scripts/seed-listings.mjs"
   },

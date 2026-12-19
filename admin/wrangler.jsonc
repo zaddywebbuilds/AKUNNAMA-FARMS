@@ -9,7 +9,11 @@
   // matters is behind /api, which the Worker guards.
   "assets": {
     "directory": "./public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Without this the edge serves the pages before the Worker runs, and
+    // the Worker's security headers never reach the browser. There are
+    // only three files, so the extra invocations cost nothing.
+    "run_worker_first": true
   },
 
   // Listings, users, sessions, and the bytes of every uploaded picture.
@@ -33,7 +37,7 @@
     // This Worker's own public address. Uploaded pictures are written into
     // the feed with their full address, so the website can show them
     // whatever address it is being served from itself.
-    "ADMIN_URL": "https://akunnama-admin.workers.dev",
+    "ADMIN_URL": "https://akunnama-admin.akunnama-admin.workers.dev",
     // Allowed to read the published listings feed from the browser.
     "SITE_ORIGINS": "https://akunnamafarms.com,https://www.akunnamafarms.com,https://zaddywebbuilds.github.io"
   },

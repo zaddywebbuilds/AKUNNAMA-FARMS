@@ -111,8 +111,17 @@ async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
 
 /** Serves the feed to the website, from any of the addresses it runs on. */
 export async function serveFeed(request: Request, env: Env): Promise<Response> {
-  const row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
+  let row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
     .first<{ value: string }>();
+
+  // Nothing has been saved yet, which is what a database that was just
+  // seeded looks like. Build the feed now rather than telling the website
+  // there are no animals.
+  if (!row?.value) {
+    await publish(env);
+    row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
+      .first<{ value: string }>();
+  }
 
   const headers = new Headers();
   headers.set("content-type", "application/json; charset=utf-8");
@@ -127,8 +136,6 @@ export async function serveFeed(request: Request, env: Env): Promise<Response> {
     headers.set("vary", "origin");
   }
 
-  // Nothing published yet. An empty list is the honest answer, and the
-  // website falls back to the copy built into the page.
   const body = row?.value ?? JSON.stringify({ generatedAt: null, listings: [] });
   return new Response(body, { headers });
 }

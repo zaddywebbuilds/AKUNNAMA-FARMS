@@ -3,9 +3,13 @@
 
     node scripts/add-user.mjs alozie@example.com "Alozie Akudo Clementina"
 
-  A strong password is generated and printed once. Give it to her by hand,
+  A strong password is generated and shown once. Give it to her by hand,
   not by email, and have her change it from the editor's account screen the
   first time she signs in.
+
+  Pass --out <file> to write the credentials to a file instead of printing
+  them, which is what you want if anything else can see this terminal.
+  Delete the file once she has the password.
 
   Pass --local to work on the test database instead of the live one.
 */
@@ -14,13 +18,19 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { webcrypto as crypto } from "node:crypto";
+import { writeFileSync } from "node:fs";
 
 const CLIENT_ITERATIONS = 310_000;
 const KDF_VERSION = 1;
 
 const args = process.argv.slice(2);
 const local = args.includes("--local");
-const [email, name = ""] = args.filter((a) => !a.startsWith("--"));
+const outAt = args.indexOf("--out");
+const outFile = outAt === -1 ? "" : args[outAt + 1];
+const positional = args.filter(
+  (a, i) => !a.startsWith("--") && i !== outAt + 1,
+);
+const [email, name = ""] = positional;
 
 if (!email || !email.includes("@")) {
   console.error('Usage: node scripts/add-user.mjs <email> "<name>" [--local]');
@@ -111,13 +121,28 @@ wrangler([
   sql,
 ]);
 
+const credentials = [
+  "Akunnama Farms website editor",
+  "",
+  `  Address   ${process.env.ADMIN_URL ?? "the editor's address"}`,
+  `  Email     ${address}`,
+  `  Password  ${password}`,
+  "",
+  "This password is not stored anywhere and cannot be shown again.",
+  "Hand it over in person or by voice, not by email or WhatsApp, and have",
+  "her change it from the gear icon in the editor once she is signed in.",
+  "Then delete this file.",
+  "",
+].join("\n");
+
 console.log("");
 console.log("  Account ready.");
-console.log("");
-console.log(`    Email     ${address}`);
-console.log(`    Password  ${password}`);
-console.log("");
-console.log("  This password is not stored anywhere and is not shown again.");
-console.log("  Hand it over in person or by voice, and have her change it");
-console.log("  from the gear icon in the editor once she is signed in.");
+if (outFile) {
+  writeFileSync(outFile, credentials);
+  console.log(`  Email and password written to ${outFile}`);
+  console.log("  Nothing was printed here. Open that file to read them.");
+} else {
+  console.log("");
+  console.log(credentials);
+}
 console.log("");

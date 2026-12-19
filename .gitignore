@@ -11,6 +11,9 @@ _source/
 WhatsApp Image*.jpeg
 WhatsApp Video*.mp4
 
+# Wrangler's local state and test database
+.wrangler/
+
 # Local env / editor
 .env*
 .DS_Store

@@ -6,6 +6,7 @@ import { ListingPhoto } from "./ListingPhoto";
 import { WhatsAppIcon, ArrowRight } from "./Button";
 import { contact } from "@/config/site";
 import { priceLabel, updatedLabel, type Listing } from "@/content/listings";
+import { useLiveListings } from "@/lib/live";
 
 const FILTERS = ["All", "Cattle", "Goats", "Pigs", "Rams & Sheep"] as const;
 
@@ -25,8 +26,11 @@ const statusStyles: Record<Listing["status"], string> = {
  * invents a figure, and a price carries the day it was last checked, so an
  * old one is visibly old rather than quietly wrong.
  */
-export function Marketplace({ listings }: { listings: Listing[] }) {
+export function Marketplace({ listings: built }: { listings: Listing[] }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  // What was built into the page, replaced by the editor's feed if the farm
+  // has changed anything since the last rebuild.
+  const listings = useLiveListings(built);
   const shown =
     filter === "All" ? listings : listings.filter((l) => l.category === filter);
 

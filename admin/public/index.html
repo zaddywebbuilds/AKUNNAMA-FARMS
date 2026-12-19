@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B3018">
+<title>Akunnama Farms editor</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Sign in -->
+<section id="signin" hidden>
+  <div class="centred">
+    <p class="logo">Akunnama Farms<span>Website editor</span></p>
+    <div id="signin-note"></div>
+    <form id="signin-form" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="username"
+               inputmode="email" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+      </div>
+      <button class="btn wide" type="submit">Sign in</button>
+    </form>
+  </div>
+</section>
+
+<!-- The editor -->
+<section id="app" hidden>
+  <header class="bar">
+    <strong>Akunnama Farms</strong>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="menu-button" type="button"
+            aria-label="Account and settings">&#9881;</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-animals" aria-selected="true"
+            aria-controls="panel-animals">Animals</button>
+    <button role="tab" id="tab-pictures" aria-selected="false"
+            aria-controls="panel-pictures">Pictures</button>
+  </nav>
+
+  <main>
+    <div id="banner"></div>
+
+    <div id="panel-animals" role="tabpanel" aria-labelledby="tab-animals">
+      <button class="btn gold wide" id="add-listing" type="button">
+        Add an animal
+      </button>
+      <div id="listing-list" style="margin-top:1rem"></div>
+    </div>
+
+    <div id="panel-pictures" role="tabpanel" aria-labelledby="tab-pictures" hidden>
+      <div class="actions" style="margin-top:0">
+        <button class="btn gold" id="add-photo" type="button">Add a photo</button>
+        <button class="btn secondary" id="add-video" type="button">Add a video</button>
+      </div>
+      <input id="photo-input" type="file" accept="image/*" hidden multiple>
+      <input id="video-input" type="file" accept="video/*" hidden>
+      <div id="upload-progress" hidden>
+        <p class="note info" id="upload-text">Working...</p>
+        <div class="bar-progress"><i id="upload-bar"></i></div>
+      </div>
+      <div id="media-list" style="margin-top:1rem"></div>
+    </div>
+  </main>
+</section>
+
+<!-- Add or change an animal -->
+<dialog class="sheet" id="listing-sheet">
+  <form method="dialog" class="sheet-head">
+    <strong id="listing-sheet-title">Add an animal</strong>
+    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+  </form>
+  <div class="sheet-body">
+    <div id="listing-note"></div>
+    <form id="listing-form" novalidate>
+      <div class="field">
+        <label for="l-title">Name
+          <span class="hint">What a buyer would call it, such as "Fulani White cow".</span>
+        </label>
+        <input id="l-title" type="text" maxlength="120" required>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="l-category">Kind</label>
+          <select id="l-category"></select>
+        </div>
+        <div class="field">
+          <label for="l-status">Status</label>
+          <select id="l-status"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="l-price">Price in naira
+          <span class="hint">Leave this empty and the website says "On enquiry".
+            Never put a price you are not ready to sell at.</span>
+        </label>
+        <input id="l-price" type="text" inputmode="numeric" maxlength="12"
+               placeholder="Empty means on enquiry">
+      </div>
+
+      <div class="field">
+        <label for="l-price-note">Words after the price
+          <span class="hint">Such as "per head" or "from". Leave empty if not needed.</span>
+        </label>
+        <input id="l-price-note" type="text" maxlength="60" placeholder="per head">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="l-breed">Breed <span class="hint">Optional.</span></label>
+          <input id="l-breed" type="text" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="l-size">Size <span class="hint">Optional.</span></label>
+          <input id="l-size" type="text" maxlength="80">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="l-note">Description
+          <span class="hint">A sentence or two. Say only what is true of this animal.</span>
+        </label>
+        <textarea id="l-note" maxlength="600"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Picture</label>
+        <div class="picked">
+          <img id="l-image-preview" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          <div style="flex:1">
+            <p class="hint" id="l-image-label" style="margin:0 0 .5rem">
+              No picture chosen yet.
+            </p>
+            <button class="btn secondary" id="choose-image" type="button">
+              Choose a picture
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="l-hidden" style="display:flex;gap:.6rem;align-items:center">
+          <input id="l-hidden" type="checkbox" style="width:24px;height:24px;min-height:0">
+          <span>Hide from the website
+            <span class="hint">Keeps it here without showing it to buyers.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn gold" type="submit" id="l-save">Save</button>
+        <button class="btn danger" type="button" id="l-delete" hidden>Delete</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- Choose a picture -->
+<dialog class="sheet" id="picker-sheet">
+  <form method="dialog" class="sheet-head">
+    <strong>Choose a picture</strong>
+    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+  </form>
+  <div class="sheet-body">
+    <div class="field">
+      <label for="picker-source">Where from</label>
+      <select id="picker-source">
+        <option value="library">Photos already on the website</option>
+        <option value="uploads">Photos you have added</option>
+      </select>
+    </div>
+    <div class="field" id="picker-category-field">
+      <label for="picker-category">Kind</label>
+      <select id="picker-category"></select>
+    </div>
+    <div class="grid" id="picker-grid"></div>
+    <div class="actions">
+      <button class="btn gold wide" type="button" id="picker-use">Use this picture</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Details of an uploaded file -->
+<dialog class="sheet" id="media-sheet">
+  <form method="dialog" class="sheet-head">
+    <strong id="media-sheet-title">Picture</strong>
+    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+  </form>
+  <div class="sheet-body">
+    <div id="media-note"></div>
+    <div id="media-preview" style="text-align:center;margin:0 0 1rem"></div>
+    <dl id="media-facts" style="margin:0 0 1rem;color:var(--muted);font-size:.9rem"></dl>
+    <button class="btn danger wide" type="button" id="media-delete">
+      Delete this file
+    </button>
+  </div>
+</dialog>
+
+<!-- Account -->
+<dialog class="sheet" id="account-sheet">
+  <form method="dialog" class="sheet-head">
+    <strong>Your account</strong>
+    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+  </form>
+  <div class="sheet-body">
+    <p id="account-who" style="font-weight:700"></p>
+    <div id="account-note"></div>
+    <form id="password-form" novalidate>
+      <div class="field">
+        <label for="p-current">Current password</label>
+        <input id="p-current" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="p-next">New password
+          <span class="hint">At least 10 characters.</span>
+        </label>
+        <input id="p-next" type="password" autocomplete="new-password" required>
+      </div>
+      <button class="btn wide" type="submit">Change password</button>
+    </form>
+    <div class="actions">
+      <button class="btn secondary wide" type="button" id="sign-out">Sign out</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

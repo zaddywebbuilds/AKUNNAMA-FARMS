@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Sent by the editor when the farm changes a price, a status or a
+  # picture, so the built pages catch up with what she just saved.
+  repository_dispatch:
+    types: [listings-changed]
 
 permissions:
   contents: read
@@ -38,6 +42,12 @@ jobs:
       # two values for anyone who would rather paste them into the file.
       NEXT_PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
       NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
+      # Where the editor publishes the current listings. Set it as the
+      # repository variable ADMIN_URL once the editor is deployed. Unset,
+      # the site simply builds the listings held in the repository and the
+      # marketplace does not look for anything at run time.
+      FEED_URL: ${{ vars.ADMIN_URL && format('{0}/feed/listings.json', vars.ADMIN_URL) || '' }}
+      NEXT_PUBLIC_FEED_URL: ${{ vars.ADMIN_URL && format('{0}/feed/listings.json', vars.ADMIN_URL) || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +58,9 @@ jobs:
           cache-dependency-path: site/package-lock.json
 
       - run: npm ci
+
+      - name: Take the current listings from the editor
+        run: node scripts/sync-listings.mjs
 
       - name: Build static site
         run: npm run build

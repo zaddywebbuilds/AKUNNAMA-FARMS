@@ -1,0 +1,19 @@
+{
+  "name": "akunnama-admin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The editor Akunnama Farms uses to change prices, stock and pictures.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:schema": "wrangler d1 execute akunnama --remote --file=./schema.sql",
+    "db:schema:local": "wrangler d1 execute akunnama --local --file=./schema.sql",
+    "user:add": "node scripts/add-user.mjs",
+    "seed": "node scripts/seed-listings.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
+  }
+}

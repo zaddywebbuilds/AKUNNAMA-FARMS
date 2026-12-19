@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "akunnama-admin",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The editor's own pages. Served straight from the edge; everything that
+  // matters is behind /api, which the Worker guards.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // Listings, users, sessions. Created with:
+  //   npx wrangler d1 create akunnama
+  // then paste the id it prints here.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "akunnama",
+      "database_id": "PASTE_DATABASE_ID_HERE"
+    }
+  ],
+
+  // Uploaded pictures and video. Created with:
+  //   npx wrangler r2 bucket create akunnama-media
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "akunnama-media"
+    }
+  ],
+
+  "vars": {
+    // Where a rebuild is triggered, so the static site catches up with an edit.
+    "SITE_REPO": "zaddywebbuilds/AKUNNAMA-FARMS",
+    // Where the live website is, so the editor can show the photographs it
+    // already has. Change this when the site moves back to the domain.
+    "SITE_URL": "https://zaddywebbuilds.github.io/AKUNNAMA-FARMS",
+    // This Worker's own public address. Uploaded pictures are written into
+    // the feed with their full address, so the website can show them
+    // whatever address it is being served from itself.
+    "ADMIN_URL": "https://akunnama-admin.workers.dev",
+    // Allowed to read the published listings feed from the browser.
+    "SITE_ORIGINS": "https://akunnamafarms.com,https://www.akunnamafarms.com,https://zaddywebbuilds.github.io"
+  },
+
+  "observability": { "enabled": true }
+}

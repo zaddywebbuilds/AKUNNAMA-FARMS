@@ -1,0 +1,145 @@
+# Converts a video the farm uploaded through the editor.
+#
+# The editor stores the original in R2 and asks GitHub to run this. Workers
+# cannot run ffmpeg, and this needs none of the paid video services: a
+# GitHub runner has ffmpeg already and public repositories get free minutes.
+#
+# The settings are the same ones the rest of the site's video uses, so a clip
+# she adds herself is no heavier than the ones already there.
+#
+# Needs these repository secrets:
+#   R2_ACCOUNT_ID          the Cloudflare account id
+#   R2_ACCESS_KEY_ID       an R2 API token with read and write on the bucket
+#   R2_SECRET_ACCESS_KEY
+#   R2_BUCKET              akunnama-media
+#   ADMIN_URL              where the editor is, e.g. https://akunnama-admin.workers.dev
+#   HOOK_SECRET            the same value as the Worker's HOOK_SECRET
+
+name: Convert an uploaded video
+
+on:
+  repository_dispatch:
+    types: [video-uploaded]
+
+concurrency:
+  group: video-${{ github.event.client_payload.id }}
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ID: ${{ github.event.client_payload.id }}
+      SOURCE_KEY: ${{ github.event.client_payload.sourceKey }}
+      BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+
+    steps:
+      - name: Check the request looks sane
+        run: |
+          set -euo pipefail
+          case "$ID" in
+            vid-[a-z0-9]*) ;;
+            *) echo "Refusing an id that is not one of ours: $ID"; exit 1 ;;
+          esac
+          case "$SOURCE_KEY" in
+            video-src/*) ;;
+            *) echo "Refusing a key outside video-src/: $SOURCE_KEY"; exit 1 ;;
+          esac
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Fetch the original
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          aws s3 cp "s3://$BUCKET/$SOURCE_KEY" work/source --endpoint-url "$ENDPOINT"
+          ls -l work/source
+
+      - name: Convert
+        id: convert
+        run: |
+          set -euo pipefail
+          seconds=$(ffprobe -v error -show_entries format=duration \
+            -of default=noprint_wrappers=1:nokey=1 work/source)
+          echo "Length: ${seconds}s"
+
+          # Longer clips are squeezed harder. Over about thirty seconds the
+          # extra detail is not worth the download on a mobile connection.
+          crf=28
+          if awk "BEGIN{exit !($seconds > 30)}"; then crf=31; fi
+
+          fit="scale='min(854,iw)':'min(854,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2"
+
+          ffmpeg -nostdin -y -i work/source \
+            -vf "$fit" \
+            -c:v libx264 -profile:v main -pix_fmt yuv420p \
+            -preset slow -crf "$crf" \
+            -an \
+            -movflags +faststart \
+            work/out.mp4
+
+          # A still for the player to show before anything is downloaded.
+          ffmpeg -nostdin -y -ss 1 -i work/out.mp4 -frames:v 1 \
+            -q:v 4 work/poster.jpg || \
+          ffmpeg -nostdin -y -i work/out.mp4 -frames:v 1 -q:v 4 work/poster.jpg
+
+          width=$(ffprobe -v error -select_streams v:0 -show_entries stream=width \
+            -of default=noprint_wrappers=1:nokey=1 work/out.mp4)
+          height=$(ffprobe -v error -select_streams v:0 -show_entries stream=height \
+            -of default=noprint_wrappers=1:nokey=1 work/out.mp4)
+          bytes=$(stat -c%s work/out.mp4)
+
+          {
+            echo "width=$width"
+            echo "height=$height"
+            echo "bytes=$bytes"
+          } >> "$GITHUB_OUTPUT"
+          echo "Result: ${width}x${height}, $((bytes / 1024)) KB, crf $crf"
+
+      - name: Store the result
+        run: |
+          set -euo pipefail
+          aws s3 cp work/out.mp4 "s3://$BUCKET/video/$ID.mp4" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type video/mp4 \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp work/poster.jpg "s3://$BUCKET/video/$ID-poster.jpg" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type image/jpeg \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Tell the editor it is ready
+        run: |
+          set -euo pipefail
+          curl --fail-with-body -sS -X POST "${{ secrets.ADMIN_URL }}/api/hooks/video-done" \
+            -H "content-type: application/json" \
+            -H "x-hook-secret: ${{ secrets.HOOK_SECRET }}" \
+            --data @- <<JSON
+          {
+            "id": "$ID",
+            "src": "/m/video/$ID.mp4",
+            "poster": "/m/video/$ID-poster.jpg",
+            "w": ${{ steps.convert.outputs.width }},
+            "h": ${{ steps.convert.outputs.height }},
+            "bytes": ${{ steps.convert.outputs.bytes }}
+          }
+          JSON
+
+      - name: Say so if it did not work
+        if: failure()
+        run: |
+          curl -sS -X POST "${{ secrets.ADMIN_URL }}/api/hooks/video-done" \
+            -H "content-type: application/json" \
+            -H "x-hook-secret: ${{ secrets.HOOK_SECRET }}" \
+            --data "{\"id\":\"$ID\",\"error\":\"The video could not be converted. It may be in a format we cannot read.\"}" \
+            || true

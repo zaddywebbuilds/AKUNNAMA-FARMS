@@ -1,0 +1,124 @@
+import type { Env } from "./env";
+import { allRows, toPublic } from "./listings";
+import { nowIso } from "./util";
+
+/**
+ * Puts the current listings where the website can read them.
+ *
+ * Two things happen on every save, and they answer two different needs.
+ *
+ * The feed in R2 is live within seconds. The marketplace page fetches it in
+ * the browser, so the farm sees a price change on her own phone immediately
+ * after saving it, which is what makes the editor feel like it works.
+ *
+ * The rebuild is slower, about two minutes, and it is what puts the new price
+ * into the HTML itself. That matters for Google, for link previews and for
+ * anyone whose browser never runs the fetch. The page is correct either way;
+ * the rebuild just makes it correct without JavaScript.
+ */
+export const FEED_KEY = "feed/listings.json";
+
+/** No more than one rebuild in this many minutes, however many saves happen. */
+const REBUILD_COOLDOWN_MINUTES = 3;
+
+export type PublishResult = {
+  feed: boolean;
+  rebuild: "queued" | "cooling-down" | "not-configured" | "failed";
+  count: number;
+};
+
+export async function publish(env: Env): Promise<PublishResult> {
+  const rows = await allRows(env);
+  const base = (env.ADMIN_URL || "").replace(/\/$/, "");
+
+  const visible = rows
+    .filter((r) => !r.hidden)
+    .map(toPublic)
+    .map((listing) => {
+      // An uploaded picture is stored here, not on the website, so the feed
+      // carries its full address rather than a path the site cannot resolve.
+      const image = listing.image as { kind?: string; url?: string };
+      if (image && image.kind === "upload" && image.url?.startsWith("/m/")) {
+        return { ...listing, image: { ...image, url: base + image.url } };
+      }
+      return listing;
+    });
+
+  const payload = JSON.stringify(
+    { generatedAt: nowIso(), listings: visible },
+    null,
+    1,
+  );
+
+  await env.MEDIA.put(FEED_KEY, payload, {
+    httpMetadata: {
+      contentType: "application/json; charset=utf-8",
+      // Short, because the point of the feed is that it is current. The
+      // browser revalidates often and the edge absorbs the traffic.
+      cacheControl: "public, max-age=60, stale-while-revalidate=600",
+    },
+  });
+
+  const rebuild = await requestRebuild(env);
+  return { feed: true, rebuild, count: visible.length };
+}
+
+async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
+  if (!env.GITHUB_TOKEN || !env.SITE_REPO) return "not-configured";
+
+  const last = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?`)
+    .bind("last_rebuild")
+    .first<{ value: string }>();
+  if (last) {
+    const age = Date.now() - new Date(last.value).getTime();
+    if (age < REBUILD_COOLDOWN_MINUTES * 60_000) return "cooling-down";
+  }
+
+  const response = await fetch(
+    `https://api.github.com/repos/${env.SITE_REPO}/dispatches`,
+    {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "content-type": "application/json",
+        "user-agent": "akunnama-admin",
+      },
+      body: JSON.stringify({ event_type: "listings-changed" }),
+    },
+  );
+
+  if (!response.ok) return "failed";
+
+  await env.DB.prepare(
+    `INSERT INTO meta (key, value) VALUES (?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+  )
+    .bind("last_rebuild", nowIso())
+    .run();
+  return "queued";
+}
+
+/** Serves the feed to the website, from any of the addresses it runs on. */
+export async function serveFeed(request: Request, env: Env): Promise<Response> {
+  const object = await env.MEDIA.get(FEED_KEY);
+  const headers = new Headers();
+  headers.set("content-type", "application/json; charset=utf-8");
+  headers.set("cache-control", "public, max-age=60, stale-while-revalidate=600");
+
+  const origin = request.headers.get("origin") ?? "";
+  const allowed = env.SITE_ORIGINS.split(",").map((s) => s.trim());
+  if (origin && allowed.includes(origin)) {
+    headers.set("access-control-allow-origin", origin);
+    headers.set("vary", "origin");
+  }
+
+  if (!object) {
+    // Nothing published yet. An empty list is the honest answer, and the
+    // website falls back to the copy built into the page.
+    return new Response(JSON.stringify({ generatedAt: null, listings: [] }), {
+      headers,
+    });
+  }
+  return new Response(object.body, { headers });
+}

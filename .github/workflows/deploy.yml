@@ -21,10 +21,16 @@ jobs:
       run:
         working-directory: site
     env:
-      # Served from the root of its own domain, so no base path is set. If the
-      # site ever moves back under a sub-folder, add NEXT_PUBLIC_BASE_PATH here
-      # and every link, asset and preview follows it.
-      NEXT_PUBLIC_SITE_URL: https://akunnamafarms.com
+      # TEMPORARY, 19 December 2026. akunnamafarms.com is suspended by its
+      # registrar, Hostinger, with a clientHold, so it resolves nowhere. The
+      # site is served from the GitHub project page again until that is lifted.
+      #
+      # To put it back on the domain: delete these two lines, set
+      # NEXT_PUBLIC_SITE_URL to https://akunnamafarms.com, and set the custom
+      # domain again under the repository's Settings, Pages. The DNS at
+      # Hostinger was left untouched and is still correct.
+      NEXT_PUBLIC_BASE_PATH: /AKUNNAMA-FARMS
+      NEXT_PUBLIC_SITE_URL: https://zaddywebbuilds.github.io/AKUNNAMA-FARMS
       # Optional. Set these as repository variables (Settings, Secrets and
       # variables, Actions, Variables) to turn on visit counting and Google
       # Search Console without editing any code. Unset, they are empty and no

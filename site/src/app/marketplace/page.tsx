@@ -19,9 +19,6 @@ export const metadata: Metadata = {
 };
 
 export default function MarketplacePage() {
-  // The page explains itself differently once the farm has started entering
-  // prices, so it never claims not to publish prices while showing one.
-  const anyPriced = listings.some((l) => l.price !== null);
   return (
     <>
       <ListingSchema listings={listings} />
@@ -44,11 +41,12 @@ export default function MarketplacePage() {
           <SectionHead
             eyebrow="Available livestock"
             title="Browse by Category"
-            lede={
-              anyPriced
-                ? "Where a price is shown, it is the price we last checked, and the date we checked it is on the card. Livestock prices move, so confirm with us before you pay. Anything without a price is quoted on the size you need."
-                : "We do not publish fixed prices or stock numbers, because both change week to week. Pick what is closest to your need and we will tell you exactly what we have."
-            }
+            // One sentence that holds whether or not anything is priced
+            // yet. It used to switch on that, decided when the page was
+            // built, but the cards are now refreshed from the editor in the
+            // browser. A price entered between builds would have appeared
+            // directly beneath a line saying we do not publish prices.
+            lede="Where a price is shown, it is the price we last checked, and the date we checked it is on the card. Livestock prices move, so confirm with us before you pay. Anything without a price is quoted on the size you need."
           />
           <ProvenanceNote className="mt-7" />
           <div className="mt-8">

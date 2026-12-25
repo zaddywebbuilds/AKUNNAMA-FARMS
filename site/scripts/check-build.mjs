@@ -11,12 +11,17 @@ const OUT = resolve("out");
 // that prefix while the files on disk do not.
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const strip = (u) => (BASE && u.startsWith(BASE) ? u.slice(BASE.length) || "/" : u);
+// Every page Next produced: an index.html inside its own folder, plus the
+// 404 page, which sits at the top on its own. Any other bare .html was
+// dropped in by hand, such as the file Google asks you to upload to prove
+// you own the site. Those have no reader and are not judged as pages.
+const PAGE_FILES = new Set(["index.html", "404.html"]);
 const html = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p);
-    else if (name.endsWith(".html")) html.push(p);
+    else if (PAGE_FILES.has(name)) html.push(p);
   }
 })(OUT);
 

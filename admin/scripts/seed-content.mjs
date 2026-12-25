@@ -62,6 +62,9 @@ for (const [pageSlug, sections] of Object.entries(data.sections)) {
   });
 }
 
+// Throw away what the website last read, so it is rebuilt from this.
+statements.push(`DELETE FROM meta WHERE key = 'content';`);
+
 execFileSync(
   process.execPath,
   [

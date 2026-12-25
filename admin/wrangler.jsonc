@@ -32,8 +32,8 @@
     // Where a rebuild is triggered, so the static site catches up with an edit.
     "SITE_REPO": "zaddywebbuilds/AKUNNAMA-FARMS",
     // Where the live website is, so the editor can show the photographs it
-    // already has. Change this when the site moves back to the domain.
-    "SITE_URL": "https://zaddywebbuilds.github.io/AKUNNAMA-FARMS",
+    // already has.
+    "SITE_URL": "https://akunnamafarms.com",
     // This Worker's own public address. Uploaded pictures are written into
     // the feed with their full address, so the website can show them
     // whatever address it is being served from itself.

@@ -28,6 +28,8 @@ const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const MAX_WIDTHS = 4;
 
 type MediaRow = {
+  sha256: string;
+  caption: string;
   id: string;
   kind: string;
   title: string;
@@ -70,6 +72,7 @@ function publicMedia(row: MediaRow) {
     kind: row.kind,
     title: row.title,
     alt: row.alt,
+    caption: row.caption,
     category: row.category,
     w: row.w,
     h: row.h,
@@ -82,10 +85,51 @@ function publicMedia(row: MediaRow) {
   };
 }
 
+/**
+ * Where each picture is used.
+ *
+ * Worked out by looking, every time it is asked for, rather than kept in
+ * a table of its own. A table would drift the first time somebody changed
+ * a listing, and then the warning about deleting a picture in use would
+ * be the thing that was wrong.
+ */
+async function usageMap(env: Env): Promise<Map<string, string[]>> {
+  const used = new Map<string, string[]>();
+  const add = (id: string, where: string) => {
+    if (!id) return;
+    const list = used.get(id) ?? [];
+    if (!list.includes(where)) list.push(where);
+    used.set(id, list);
+  };
+  // Anything referring to an upload mentions its id in the address.
+  const mention = (text: string, where: string) => {
+    for (const match of text.matchAll(/\/m\/(up-[a-z0-9]+)-/g)) add(match[1], where);
+  };
+
+  const [listings, sections, reviews] = await env.DB.batch([
+    env.DB.prepare(`SELECT title, image, gallery FROM listings`),
+    env.DB.prepare(`SELECT name, page_slug, published, draft FROM sections`),
+    env.DB.prepare(`SELECT name, media_id FROM testimonials`),
+  ]);
+
+  for (const row of (listings.results ?? []) as { title: string; image: string; gallery: string }[]) {
+    mention(`${row.image} ${row.gallery}`, row.title);
+  }
+  for (const row of (sections.results ?? []) as {
+    name: string; page_slug: string; published: string; draft: string;
+  }[]) {
+    mention(`${row.published} ${row.draft}`, `${row.page_slug}: ${row.name}`);
+  }
+  for (const row of (reviews.results ?? []) as { name: string; media_id: string }[]) {
+    add(row.media_id, `review from ${row.name}`);
+  }
+  return used;
+}
+
 export async function listMedia(request: Request, env: Env): Promise<Response> {
   const { results } = await env.DB.prepare(
-    `SELECT id, kind, title, alt, category, w, h, src, srcset, status, note,
-            bytes, created_at
+    `SELECT id, kind, title, alt, caption, category, w, h, src, srcset, status,
+            note, sha256, bytes, created_at
        FROM media ORDER BY created_at DESC`,
   ).all<MediaRow>();
 
@@ -95,8 +139,12 @@ export async function listMedia(request: Request, env: Env): Promise<Response> {
     `SELECT COALESCE(SUM(bytes), 0) AS total FROM files`,
   ).first<{ total: number }>();
 
+  const usage = await usageMap(env);
   return json({
-    media: (results ?? []).map(publicMedia),
+    media: (results ?? []).map((row) => ({
+      ...publicMedia(row),
+      usedIn: usage.get(row.id) ?? [],
+    })),
     storage: { usedBytes: used?.total ?? 0, limitBytes: 500 * 1024 * 1024 },
   });
 }
@@ -132,6 +180,36 @@ export async function uploadImage(
     .filter((value) => Number.isInteger(value) && value > 0 && value <= 4000)
     .slice(0, MAX_WIDTHS);
   if (!widths.length) return fail(400, "That picture did not come through. Try again.");
+
+  // The largest file is fingerprinted, so the same photograph uploaded
+  // twice is spotted rather than quietly stored again. She is told and
+  // can go ahead anyway, because sometimes a near duplicate is wanted.
+  const biggest = fileFrom(form, `w${Math.max(...widths)}`);
+  let fingerprint = "";
+  if (biggest) {
+    const digest = await crypto.subtle.digest("SHA-256", await biggest.arrayBuffer());
+    fingerprint = Array.from(new Uint8Array(digest), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
+    if (!clean(form.get("anyway"), 10)) {
+      const twin = await env.DB.prepare(
+        `SELECT id, title FROM media WHERE sha256 = ? LIMIT 1`,
+      )
+        .bind(fingerprint)
+        .first<{ id: string; title: string }>();
+      if (twin) {
+        return json(
+          {
+            duplicate: true,
+            of: twin.id,
+            title: twin.title,
+            error: `You have already uploaded this exact photograph, as "${twin.title}".`,
+          },
+          { status: 409 },
+        );
+      }
+    }
+  }
 
   const id = `up-${shortId()}`;
   const srcset: { w: number; h: number; file: string }[] = [];
@@ -189,12 +267,41 @@ export async function uploadImage(
   await env.DB.batch(writes);
 
   const row = await env.DB.prepare(
-    `SELECT id, kind, title, alt, category, w, h, src, srcset, status, note,
-            bytes, created_at FROM media WHERE id = ?`,
+    `SELECT id, kind, title, alt, caption, category, w, h, src, srcset, status,
+            note, sha256, bytes, created_at FROM media WHERE id = ?`,
   )
     .bind(id)
     .first<MediaRow>();
   return json({ media: publicMedia(row!) });
+}
+
+/** The words that go with a picture. */
+export async function updateMedia(
+  request: Request,
+  env: Env,
+  user: Session,
+  id: string,
+): Promise<Response> {
+  const row = await env.DB.prepare(`SELECT id FROM media WHERE id = ?`).bind(id).first();
+  if (!row) return fail(404, "That picture is no longer here.");
+
+  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+  const alt = clean(body.alt, 300);
+  if (!alt) {
+    return fail(400, "A picture needs a description for anyone who cannot see it.");
+  }
+  await env.DB.prepare(
+    `UPDATE media SET title = ?, alt = ?, caption = ?, category = ? WHERE id = ?`,
+  )
+    .bind(clean(body.title, 120) || alt.slice(0, 60), alt, clean(body.caption, 300),
+          clean(body.category, 40), id)
+    .run();
+  await env.DB.prepare(
+    `INSERT INTO audit (at, email, action, target, detail) VALUES (?, ?, ?, ?, ?)`,
+  )
+    .bind(nowIso(), user.email, "media.edit", id, alt.slice(0, 60))
+    .run();
+  return json({ ok: true });
 }
 
 export async function deleteMedia(
@@ -207,16 +314,11 @@ export async function deleteMedia(
     .first<{ title: string }>();
   if (!row) return fail(404, "That file is already gone.");
 
-  // Refuse while a listing still points at it, rather than leaving the
-  // marketplace with a hole where a picture used to be.
-  const { results } = await env.DB.prepare(
-    `SELECT title FROM listings WHERE image LIKE ?`,
-  )
-    .bind(`%/m/${id}-%`)
-    .all<{ title: string }>();
-  if (results && results.length) {
-    const names = results.map((r) => r.title).join(", ");
-    return fail(409, `Still used by: ${names}. Change those first.`);
+  // Refuse while anything still points at it, rather than leaving a hole
+  // on the website where a picture used to be.
+  const usage = (await usageMap(env)).get(id) ?? [];
+  if (usage.length) {
+    return fail(409, `Still used by: ${usage.join(", ")}. Change those first.`);
   }
 
   await env.DB.batch([

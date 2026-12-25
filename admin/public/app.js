@@ -49,6 +49,12 @@ const state = {
   libraryCategories: [],
   editing: null,
   pickedImage: null,
+  enquiries: [], enquiryCounts: [], enquiryStatuses: [], enquirySources: [],
+  enquiryFilter: "All",
+  reservations: [], reservationStatuses: [], fulfilment: [], reservationFilter: "All",
+  reviews: [], editingReview: null,
+  settingGroups: [], settingValues: {}, users: [],
+  priceModes: [], states: [], sexes: [], breeds: [],
 };
 
 /* ------------------------------------------------------------------ *
@@ -273,6 +279,8 @@ const SCREENS = [
     sub: "Everyone who has asked about an animal." },
   { id: "reservations", label: "Reservations", icon: "reservations", title: "Reservations",
     sub: "Animals held for a customer, and what has been paid." },
+  { id: "reviews", label: "Reviews", icon: "question", title: "Customer Reviews",
+    sub: "Real words from real buyers, shown only with their permission." },
   { id: "media", label: "Media Library", icon: "media", title: "Media Library",
     sub: "Every photograph, and where each one is used." },
   { id: "settings", label: "Settings", icon: "settings", title: "Settings",
@@ -306,12 +314,14 @@ function go(id) {
   if (id === "content") drawContent();
   if (id === "livestock") drawListings();
   if (id === "media") drawMedia();
-  if (id === "enquiries") $("enquiries-empty").textContent =
-    "No enquiries are being recorded yet. The website's contact form still opens WhatsApp, so nothing reaches this list. Say the word and it can post here as well.";
-  if (id === "reservations") $("reservations-empty").textContent =
-    "No reservations yet. This is where an animal held for a customer, the deposit taken and the balance due will be kept.";
-  if (id === "settings") $("settings-empty").textContent =
-    "Business details are still held in the website's own files. Moving them here is the next piece of work.";
+  if (id === "enquiries") loadEnquiries().then(drawEnquiries).catch(showFailure);
+  if (id === "reservations") loadReservations().then(drawReservations).catch(showFailure);
+  if (id === "reviews") loadReviews().then(drawReviews).catch(showFailure);
+  if (id === "settings") loadSettings().then(drawSettings).catch(showFailure);
+}
+
+function showFailure(error) {
+  say("banner", "bad", error.message);
 }
 
 function drawTools() {
@@ -339,6 +349,45 @@ function drawTools() {
     const add = el("button", { className: "btn gold", type: "button" },
       [icon("upload"), el("span", { textContent: "Add a photo" })]);
     add.addEventListener("click", () => $("photo-input").click());
+    tools.append(add);
+  }
+  if (state.screen === "livestock") {
+    const bulk = el("button", { className: "btn", type: "button" },
+      [icon("price"), el("span", { textContent: "Change several prices" })]);
+    bulk.addEventListener("click", openBulkPrice);
+    tools.append(bulk);
+  }
+  if (state.screen === "enquiries") {
+    const add = el("button", { className: "btn gold", type: "button" },
+      [icon("plus"), el("span", { textContent: "Write one down" })]);
+    add.addEventListener("click", () => {
+      fillSelect($("e-source"), state.enquirySources || ["whatsapp"], "whatsapp");
+      say("add-enquiry-note", "", "");
+      $("add-enquiry-sheet").showModal();
+    });
+    tools.append(add);
+  }
+  if (state.screen === "reservations") {
+    const add = el("button", { className: "btn gold", type: "button" },
+      [icon("plus"), el("span", { textContent: "Hold an animal" })]);
+    add.addEventListener("click", () => {
+      const options = ["", ...state.listings.map((l) => l.id)];
+      const select = $("r-listing");
+      select.innerHTML = "";
+      select.append(el("option", { value: "", textContent: "Not a specific listing" }));
+      for (const l of state.listings) {
+        select.append(el("option", { value: l.id, textContent: `${l.title} (${l.id})` }));
+      }
+      fillSelect($("r-fulfilment"), ["", ...(state.fulfilment || [])], "");
+      say("add-reservation-note", "", "");
+      $("add-reservation-sheet").showModal();
+    });
+    tools.append(add);
+  }
+  if (state.screen === "reviews") {
+    const add = el("button", { className: "btn gold", type: "button" },
+      [icon("plus"), el("span", { textContent: "Add a review" })]);
+    add.addEventListener("click", () => editReview(null));
     tools.append(add);
   }
 }
@@ -487,7 +536,79 @@ function drawContent() {
       ]),
     ]));
   }
+  host.append(seoCard(page));
   drawPreview();
+}
+
+/**
+ * What this page says in a search result.
+ *
+ * The limits are Google's, and they are enforced rather than suggested,
+ * because a title it cuts in half costs clicks and nobody can see that
+ * happening from in here.
+ */
+function seoCard(page) {
+  const body = el("div", { className: "card-body" });
+  body.append(el("p", { className: "panel-sub", style: "margin-bottom:.9rem",
+    textContent: "How this page appears in Google. Leave these empty to keep what the page already uses." }));
+
+  const titleField = el("div", { className: "field" });
+  const titleLabel = el("label", { textContent: "Search title" });
+  const titleCount = el("span", { className: "counter" });
+  titleLabel.append(titleCount);
+  titleLabel.append(el("span", { className: "hint", textContent: "Google shows about 60 characters." }));
+  const title = el("input", { type: "text", maxLength: 70, value: page.seo_title ?? "" });
+  const countTitle = () => {
+    titleCount.textContent = `${title.value.length} / 60`;
+    titleCount.classList.toggle("over", title.value.length > 60);
+  };
+  title.addEventListener("input", countTitle);
+  countTitle();
+  titleField.append(titleLabel, title);
+
+  const descField = el("div", { className: "field" });
+  const descLabel = el("label", { textContent: "Search description" });
+  const descCount = el("span", { className: "counter" });
+  descLabel.append(descCount);
+  descLabel.append(el("span", { className: "hint", textContent: "Between 70 and 160 characters." }));
+  const desc = el("textarea", { maxLength: 180, value: page.seo_description ?? "" });
+  const countDesc = () => {
+    descCount.textContent = `${desc.value.length} / 160`;
+    descCount.classList.toggle("over", desc.value.length > 160 || (desc.value.length > 0 && desc.value.length < 70));
+  };
+  desc.addEventListener("input", countDesc);
+  countDesc();
+  descField.append(descLabel, desc);
+
+  const hideField = el("div", { className: "field" });
+  const hideLabel = el("label", { style: "display:flex;gap:.6rem;align-items:center" });
+  const hide = el("input", { type: "checkbox", checked: !!page.noindex,
+    style: "width:22px;height:22px;min-height:0" });
+  hideLabel.append(hide, el("span", { textContent: "Keep this page out of Google" }));
+  hideField.append(hideLabel);
+
+  const save = el("button", { className: "btn", type: "button", textContent: "Save the search wording",
+    style: "width:100%" });
+  save.addEventListener("click", async () => {
+    try {
+      const result = await busy(save, "Saving...", () =>
+        api(`/api/seo/${page.slug}`, { method: "POST", body: JSON.stringify({
+          seoTitle: title.value, seoDescription: desc.value, noindex: hide.checked }) }));
+      page.seo_title = title.value;
+      page.seo_description = desc.value;
+      page.noindex = hide.checked ? 1 : 0;
+      say("editor-note", "ok", publishedMessage(result.site));
+    } catch (error) {
+      say("editor-note", "bad", error.message);
+    }
+  });
+
+  body.append(titleField, descField, hideField, save);
+  return el("div", { className: "card" }, [
+    el("div", { className: "card-head" }, [icon("search"),
+      el("span", { className: "grow", textContent: "Finding this page on Google" })]),
+    body,
+  ]);
 }
 
 /** Values currently on screen for a section: typed, or draft, or published. */
@@ -883,6 +1004,19 @@ async function loadListings() {
   state.listings = data.listings;
   state.categories = data.categories;
   state.statuses = data.statuses;
+  state.states = data.states;
+  state.priceModes = data.priceModes;
+  state.sexes = data.sexes;
+  state.breeds = data.breeds;
+}
+
+/** "₦180,000", "From ₦180,000", "₦180,000 to ₦220,000", "On enquiry". */
+function priceLabel(l) {
+  if (!l.priceMode || l.priceMode === "quote" || l.price === null) return "On enquiry";
+  const base = naira(l.price);
+  if (l.priceMode === "from") return `From ${base}`;
+  if (l.priceMode === "range" && l.priceMax) return `${base} to ${naira(l.priceMax)}`;
+  return base;
 }
 
 function drawListings() {
@@ -903,10 +1037,15 @@ function drawListings() {
       el("span", { className: `tag ${l.status === "Sold" ? "" : "live"}`, textContent: l.status }),
       el("span", { className: "tag", textContent: l.category }),
     ]);
-    if (l.hidden) tags.append(el("span", { className: "tag draft", textContent: "Draft" }));
+    if (l.state === "draft") tags.append(el("span", { className: "tag draft", textContent: "Draft" }));
+    if (l.state === "archived") tags.append(el("span", { className: "tag", textContent: "Archived" }));
+    if (l.featured) tags.append(el("span", { className: "tag live", textContent: "Featured" }));
+    if (l.reserved > 0) {
+      tags.append(el("span", { className: "tag", textContent: `${l.reserved} reserved` }));
+    }
     row.append(el("div", { className: "text" }, [
       el("b", { textContent: l.title }),
-      el("span", { textContent: `${naira(l.price)}${l.priceNote ? " " + l.priceNote : ""}  ·  ${l.id}` }),
+      el("span", { textContent: `${priceLabel(l)}${l.priceNote ? " " + l.priceNote : ""}  ·  ${l.id}` }),
       tags,
     ]));
     const edit = el("button", { className: "btn small", type: "button" }, [icon("edit", 15), el("span", { textContent: "Edit" })]);
@@ -952,34 +1091,199 @@ function updateSaveLabel() {
 
 $("l-hidden").addEventListener("change", updateSaveLabel);
 
+
+/** Plain words for each way of pricing an animal. */
+const PRICE_MODE_WORDS = {
+  quote: "On enquiry, no price shown",
+  fixed: "One fixed price",
+  from: "A starting price, shown as \"From\"",
+  range: "A range, from one price to another",
+};
+
+function fillPriceModes(select, chosen) {
+  select.innerHTML = "";
+  for (const mode of state.priceModes || ["quote", "fixed", "from", "range"]) {
+    const o = el("option", { value: mode, textContent: PRICE_MODE_WORDS[mode] ?? mode });
+    if (mode === chosen) o.selected = true;
+    select.append(o);
+  }
+}
+
+/** Only shows the price boxes the chosen method actually needs. */
+function syncPriceFields() {
+  const mode = $("l-price-mode").value;
+  $("l-price-field").hidden = mode === "quote";
+  $("l-price-max-field").hidden = mode !== "range";
+  $("l-price-reason-field").hidden = !state.editing || mode === "quote";
+}
+
+$("l-price-mode").addEventListener("change", syncPriceFields);
+
 function editListing(listing) {
   state.editing = listing;
   say("listing-note", "", "");
   $("listing-sheet-title").textContent = listing ? "Change this animal" : "Add an animal";
   fillSelect($("l-category"), state.categories, listing?.category);
   fillSelect($("l-status"), state.statuses, listing?.status || "Available");
+  fillSelect($("l-sex"), state.sexes || ["", "Male", "Female", "Mixed"], listing?.sex || "");
+  fillPriceModes($("l-price-mode"), listing?.priceMode || "quote");
   $("l-title").value = listing?.title || "";
   $("l-price").value = listing?.price ?? "";
+  $("l-price-max").value = listing?.priceMax ?? "";
   $("l-price-note").value = listing?.priceNote || "";
+  $("l-price-reason").value = "";
   $("l-breed").value = listing?.breed || "";
   $("l-size").value = listing?.size || "";
+  $("l-age").value = listing?.age || "";
+  $("l-weight").value = listing?.weight || "";
+  $("l-quantity").value = listing?.quantity ? String(listing.quantity) : "";
   $("l-note").value = listing?.note || "";
-  $("l-hidden").checked = !!listing?.hidden;
+  $("l-featured").checked = !!listing?.featured;
+  $("l-hidden").checked = listing?.state === "draft";
+  syncPriceFields();
+
+  // Breeds already used for this kind of animal, offered as suggestions.
+  const list = $("breed-list");
+  list.innerHTML = "";
+  for (const b of state.breeds || []) {
+    list.append(el("option", { value: b.name }));
+  }
+
   updateSaveLabel();
-  $("l-delete").hidden = !listing;
+  $("l-delete").hidden = !listing || state.user.role !== "owner";
+  $("l-history").hidden = !listing;
+  $("l-archive").hidden = !listing;
+  if (listing) {
+    $("l-archive").textContent = listing.state === "archived" ? "Bring it back" : "Archive";
+  }
   setPicked(listing?.image || null);
   $("listing-sheet").showModal();
 }
 
+/** Everything the form is saying, in the shape the server expects. */
+function listingPayload(overrides = {}) {
+  const priceRaw = $("l-price").value.replace(/[^\d]/g, "");
+  const maxRaw = $("l-price-max").value.replace(/[^\d]/g, "");
+  const quantityRaw = $("l-quantity").value.replace(/[^\d]/g, "");
+  const archived = state.editing?.state === "archived" && !overrides.unarchive;
+  return {
+    title: $("l-title").value,
+    category: $("l-category").value,
+    status: $("l-status").value,
+    priceMode: $("l-price-mode").value,
+    price: priceRaw === "" ? null : Number(priceRaw),
+    priceMax: maxRaw === "" ? null : Number(maxRaw),
+    priceNote: $("l-price-note").value,
+    priceReason: $("l-price-reason").value,
+    breed: $("l-breed").value,
+    size: $("l-size").value,
+    sex: $("l-sex").value,
+    age: $("l-age").value,
+    weight: $("l-weight").value,
+    quantity: quantityRaw === "" ? "" : Number(quantityRaw),
+    note: $("l-note").value,
+    featured: $("l-featured").checked,
+    image: state.pickedImage,
+    state: overrides.state
+      ?? (archived ? "archived" : $("l-hidden").checked ? "draft" : "published"),
+    ...overrides,
+  };
+}
+
+$("l-archive").addEventListener("click", async () => {
+  if (!state.editing) return;
+  const bringBack = state.editing.state === "archived";
+  try {
+    const result = await busy($("l-archive"), bringBack ? "Restoring..." : "Archiving...", () =>
+      api(`/api/listings/${state.editing.id}`, { method: "PUT",
+        body: JSON.stringify(listingPayload({
+          state: bringBack ? "draft" : "archived", unarchive: bringBack })) }));
+    await Promise.all([loadListings(), loadOverview()]);
+    drawListings(); drawNav();
+    $("listing-sheet").close();
+    say("banner", "ok", bringBack
+      ? "Brought back as a draft. Publish it when you are ready."
+      : "Archived. It is off the website but still on your records.");
+  } catch (error) {
+    say("listing-note", "bad", error.message);
+  }
+});
+
+$("l-history").addEventListener("click", async () => {
+  if (!state.editing) return;
+  const list = $("price-history-list");
+  list.innerHTML = "<p class='empty'>Loading...</p>";
+  $("price-history-sheet").showModal();
+  try {
+    const { history } = await api(`/api/listings/${state.editing.id}/price-history`);
+    list.innerHTML = "";
+    if (!history.length) {
+      list.append(el("p", { className: "empty", textContent: "This price has never been changed." }));
+      return;
+    }
+    for (const h of history) {
+      const was = h.old_mode
+        ? priceLabel({ priceMode: h.old_mode, price: h.old_price, priceMax: h.old_price_max })
+        : "nothing";
+      const now = priceLabel({ priceMode: h.new_mode, price: h.new_price, priceMax: h.new_price_max });
+      list.append(el("div", { className: "srow" }, el("div", { className: "text" }, [
+        el("b", { textContent: `${was} to ${now}` }),
+        el("span", { textContent: [
+          new Date(h.at).toLocaleString("en-GB", { day:"numeric", month:"short", year:"numeric" }),
+          h.email, h.note,
+        ].filter(Boolean).join("  ·  ") }),
+      ])));
+    }
+  } catch (error) {
+    list.innerHTML = "";
+    list.append(el("p", { className: "note bad", textContent: error.message }));
+  }
+});
+
+/* ---- several prices at once ---- */
+
+function openBulkPrice() {
+  say("bulk-note", "", "");
+  fillPriceModes($("b-mode"), "fixed");
+  $("b-max-field").hidden = true;
+  const list = $("bulk-list");
+  list.innerHTML = "";
+  for (const l of state.listings) {
+    const label = el("label", { style: "display:flex;gap:.55rem;align-items:center;padding:.3rem 0" });
+    const box = el("input", { type: "checkbox", value: l.id,
+      style: "width:20px;height:20px;min-height:0" });
+    label.append(box, el("span", { textContent: `${l.title} — ${priceLabel(l)}` }));
+    list.append(label);
+  }
+  $("bulk-price-sheet").showModal();
+}
+
+$("b-mode").addEventListener("change", () => {
+  $("b-max-field").hidden = $("b-mode").value !== "range";
+});
+
+$("bulk-apply").addEventListener("click", async () => {
+  const ids = [...$("bulk-list").querySelectorAll("input:checked")].map((i) => i.value);
+  if (!ids.length) return say("bulk-note", "bad", "Tick at least one animal.");
+  try {
+    const result = await busy($("bulk-apply"), "Changing...", () =>
+      api("/api/listings/bulk-price", { method: "POST", body: JSON.stringify({
+        ids, priceMode: $("b-mode").value, price: $("b-price").value,
+        priceMax: $("b-max").value, priceReason: $("b-reason").value }) }));
+    $("bulk-price-sheet").close();
+    await Promise.all([loadListings(), loadOverview()]);
+    drawListings();
+    say("banner", "ok", result.changed
+      ? `${result.changed} price${result.changed === 1 ? "" : "s"} changed. ${publishedMessage(result.published)}`
+      : "Those already had that price.");
+  } catch (error) {
+    say("bulk-note", "bad", error.message);
+  }
+});
+
 $("listing-form").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const priceRaw = $("l-price").value.replace(/[^\d]/g, "");
-  const payload = {
-    title: $("l-title").value, category: $("l-category").value, status: $("l-status").value,
-    price: priceRaw === "" ? null : Number(priceRaw), priceNote: $("l-price-note").value,
-    breed: $("l-breed").value, size: $("l-size").value, note: $("l-note").value,
-    hidden: $("l-hidden").checked, image: state.pickedImage,
-  };
+  const payload = listingPayload();
   if (!payload.image) return say("listing-note", "bad", "Pick a picture for this animal.");
   try {
     const result = await busy($("l-save"), "Saving...", () =>
@@ -1101,7 +1405,9 @@ function drawMedia() {
       style: "width:100%;aspect-ratio:1;object-fit:contain;background:var(--neutral);border-radius:8px" }));
     b.append(el("b", { style: "display:block;font-size:.82rem;margin-top:.4rem", textContent: item.title }));
     b.append(el("span", { style: "display:block;font-size:.73rem;color:var(--muted)",
-      textContent: `${item.w} by ${item.h}` }));
+      textContent: item.usedIn?.length
+        ? `Used in ${item.usedIn.length} place${item.usedIn.length === 1 ? "" : "s"}`
+        : "Not used anywhere yet" }));
     b.addEventListener("click", () => openMedia(item));
     grid.append(b);
   }
@@ -1166,7 +1472,16 @@ $("photo-input").addEventListener("change", async (event) => {
       form.set("widths", parts.map((p) => p.width).join(","));
       for (const part of parts) form.set(`w${part.width}`, part.blob, `w${part.width}.webp`);
       $("upload-text").textContent = `Sending ${file.name}...`;
-      await api("/api/media/image", { method: "POST", body: form });
+      try {
+        await api("/api/media/image", { method: "POST", body: form });
+      } catch (error) {
+        // The same photograph is already here. She is told, and can go
+        // ahead anyway, because sometimes a near duplicate is wanted.
+        if (error.status !== 409) throw error;
+        if (!confirm(`${error.message}\n\nAdd it again anyway?`)) continue;
+        form.set("anyway", "yes");
+        await api("/api/media/image", { method: "POST", body: form });
+      }
       done += 1;
     } catch (error) {
       say("banner", "bad", `${file.name}: ${error.message}`);
@@ -1186,18 +1501,52 @@ function openMedia(item) {
   const preview = $("media-preview");
   preview.innerHTML = "";
   preview.append(el("img", { src: item.src, alt: item.alt, style: "max-width:100%;border-radius:10px" }));
+
   const facts = $("media-facts");
   facts.innerHTML = "";
   const rows = [
-    ["Description", item.alt],
     ["Added", new Date(item.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })],
     ["Size on screen", `${item.w} by ${item.h}`],
     ["Weight", `${Math.max(1, Math.round(item.bytes / 1024))} KB`],
+    ["Used in", item.usedIn?.length ? item.usedIn.join(", ") : "nothing yet"],
   ];
   for (const [name, value] of rows) {
     facts.append(el("dt", { textContent: name, style: "font-weight:700" }));
     facts.append(el("dd", { textContent: value, style: "margin:0 0 .5rem" }));
   }
+
+  // The words that go with it, which can be changed after the fact.
+  const altField = el("div", { className: "field" });
+  const altLabel = el("label", { textContent: "Description" });
+  altLabel.append(el("span", { className: "hint",
+    textContent: "For anyone who cannot see the picture, and for Google." }));
+  const alt = el("textarea", { maxLength: 300, value: item.alt });
+  altField.append(altLabel, alt);
+
+  const capField = el("div", { className: "field" });
+  const capLabel = el("label", { textContent: "Caption" });
+  capLabel.append(el("span", { className: "hint", textContent: "Optional, shown beneath the picture." }));
+  const caption = el("input", { type: "text", maxLength: 300, value: item.caption ?? "" });
+  capField.append(capLabel, caption);
+
+  const save = el("button", { className: "btn primary", type: "button",
+    textContent: "Save these words", style: "width:100%;margin-bottom:.6rem" });
+  save.addEventListener("click", async () => {
+    try {
+      await busy(save, "Saving...", () => api(`/api/media/${item.id}`, { method: "PUT",
+        body: JSON.stringify({ alt: alt.value, caption: caption.value,
+          title: alt.value.slice(0, 60), category: item.category }) }));
+      await loadMedia();
+      drawMedia();
+      say("media-note", "ok", "Saved.");
+    } catch (error) { say("media-note", "bad", error.message); }
+  });
+
+  const extra = $("media-extra");
+  extra.innerHTML = "";
+  extra.append(altField, capField, save);
+
+  $("media-delete").hidden = state.user.role !== "owner";
   $("media-sheet").showModal();
 }
 
@@ -1256,3 +1605,632 @@ $("password-form").addEventListener("submit", async (event) => {
   } catch { /* not signed in */ }
   $("signin").hidden = false;
 })();
+
+/* ================================================================== *
+ * enquiries
+ *
+ * Everyone who has asked about an animal. The website posts a copy of
+ * every form here; anything that arrived by phone or in person is typed
+ * in and marked as such, so the source of each record is honest.
+ * ================================================================== */
+
+async function loadEnquiries(status = state.enquiryFilter) {
+  const data = await api(`/api/enquiries?status=${encodeURIComponent(status || "All")}`);
+  state.enquiries = data.enquiries;
+  state.enquiryCounts = data.counts;
+  state.enquiryStatuses = data.statuses;
+  state.enquirySources = data.sources;
+}
+
+const STATUS_TONE = {
+  New: "draft", Contacted: "", Quoted: "", "Awaiting payment": "draft",
+  Confirmed: "live", Completed: "live", Cancelled: "",
+  Held: "draft", "Deposit paid": "draft", "Paid in full": "live",
+};
+
+function drawEnquiries() {
+  const counts = new Map((state.enquiryCounts || []).map((c) => [c.status, c.n]));
+  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  const filters = $("enquiry-filters");
+  filters.innerHTML = "";
+  for (const name of ["All", ...(state.enquiryStatuses || [])]) {
+    const b = el("button", { type: "button" }, el("span", { textContent: name }));
+    const n = name === "All" ? total : counts.get(name) ?? 0;
+    b.append(el("span", { className: "n", textContent: String(n) }));
+    b.setAttribute("aria-pressed", String((state.enquiryFilter || "All") === name));
+    b.addEventListener("click", async () => {
+      state.enquiryFilter = name;
+      await loadEnquiries(name);
+      drawEnquiries();
+    });
+    filters.append(b);
+  }
+
+  const host = $("enquiry-list");
+  host.innerHTML = "";
+  if (!state.enquiries.length) {
+    host.append(el("div", { className: "card" }, el("div", { className: "card-body" },
+      el("p", { className: "empty", textContent:
+        state.enquiryFilter && state.enquiryFilter !== "All"
+          ? "Nothing with that status."
+          : "No enquiries yet. Every message sent through the website's forms will appear here." }))));
+    return;
+  }
+
+  const rows = el("div", { className: "rows" });
+  for (const e of state.enquiries) {
+    const row = el("div", { className: "srow" });
+    row.append(el("span", { className: "ico" }, icon("enquiries", 19)));
+    const tags = el("div", { style: "display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.25rem" }, [
+      el("span", { className: `tag ${STATUS_TONE[e.status] ?? ""}`, textContent: e.status }),
+      el("span", { className: "tag", textContent: e.source }),
+    ]);
+    row.append(el("div", { className: "text" }, [
+      el("b", { textContent: e.name }),
+      el("span", { textContent: [e.phone, e.interest].filter(Boolean).join("  ·  ") || e.email }),
+      tags,
+    ]));
+    row.append(el("span", { className: "when", style: "color:var(--muted);font-size:.78rem",
+      textContent: when(e.createdAt) }));
+    const open = el("button", { className: "btn small", type: "button", textContent: "Open" });
+    open.addEventListener("click", () => openEnquiry(e.id));
+    row.append(open);
+    rows.append(row);
+  }
+  host.append(el("div", { className: "card" }, [
+    el("div", { className: "card-head" }, [icon("enquiries"),
+      el("span", { className: "grow", textContent: `${state.enquiries.length} shown` })]),
+    el("div", { className: "card-body" }, rows),
+  ]));
+}
+
+async function openEnquiry(id) {
+  const box = $("enquiry-detail");
+  box.innerHTML = "<p class='empty'>Loading...</p>";
+  say("enquiry-note", "", "");
+  $("enquiry-sheet").showModal();
+  try {
+    const { enquiry, notes } = await api(`/api/enquiries/${id}`);
+    $("enquiry-sheet-title").textContent = enquiry.name;
+    box.innerHTML = "";
+
+    const facts = el("dl", { className: "facts" });
+    const rows = [
+      ["Phone", enquiry.phone], ["Email", enquiry.email],
+      ["Wants", enquiry.interest], ["How many", enquiry.quantity],
+      ["Budget", enquiry.budget], ["When", enquiry.wantedFor],
+      ["Going to", enquiry.destination],
+      ["Came by", enquiry.source],
+      ["Received", new Date(enquiry.createdAt).toLocaleString("en-GB",
+        { day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" })],
+    ].filter(([, v]) => v);
+    for (const [k, v] of rows) {
+      facts.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
+    }
+    box.append(facts);
+
+    if (enquiry.message) {
+      box.append(el("p", { style: "white-space:pre-wrap;background:var(--neutral);padding:.8rem;border-radius:10px;font-size:.9rem",
+        textContent: enquiry.message }));
+    }
+
+    // Reaching the customer, from whatever they gave us.
+    const reach = el("div", { style: "display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0" });
+    if (enquiry.phone) {
+      const digits = enquiry.phone.replace(/[^\d]/g, "").replace(/^0/, "234");
+      reach.append(el("a", { className: "btn small", href: `https://wa.me/${digits}`,
+        target: "_blank", rel: "noopener", textContent: "WhatsApp them" }));
+      reach.append(el("a", { className: "btn small", href: `tel:${enquiry.phone.replace(/\s/g, "")}`,
+        textContent: "Call them" }));
+    }
+    if (enquiry.email) {
+      reach.append(el("a", { className: "btn small", href: `mailto:${enquiry.email}`,
+        textContent: "Email them" }));
+    }
+    if (reach.childNodes.length) box.append(reach);
+
+    const statusField = el("div", { className: "field" }, [
+      el("label", { textContent: "Where this has got to" }),
+    ]);
+    const select = el("select");
+    fillSelect(select, state.enquiryStatuses, enquiry.status);
+    select.addEventListener("change", async () => {
+      try {
+        await api(`/api/enquiries/${id}/status`, { method: "POST",
+          body: JSON.stringify({ status: select.value }) });
+        await Promise.all([loadEnquiries(), loadOverview()]);
+        drawEnquiries(); drawNav();
+        say("enquiry-note", "ok", "Saved.");
+      } catch (error) { say("enquiry-note", "bad", error.message); }
+    });
+    statusField.append(select);
+    box.append(statusField);
+
+    box.append(el("p", { style: "font-weight:800;margin:1rem 0 .5rem", textContent: "Notes" }));
+    const list = el("div", { className: "rows" });
+    if (!notes.length) {
+      list.append(el("p", { className: "empty", style: "padding:1rem", textContent: "Nothing written yet." }));
+    }
+    for (const n of notes) {
+      list.append(el("div", { className: "srow" }, el("div", { className: "text" }, [
+        el("span", { style: "white-space:pre-wrap", textContent: n.note }),
+        el("span", { textContent: `${n.email}  ·  ${when(n.at)}` }),
+      ])));
+    }
+    box.append(list);
+
+    const noteField = el("textarea", { placeholder: "What happened, what was agreed...", maxLength: 1200 });
+    const addNote = el("button", { className: "btn", type: "button", textContent: "Add this note",
+      style: "width:100%;margin-top:.5rem" });
+    addNote.addEventListener("click", async () => {
+      if (!noteField.value.trim()) return;
+      try {
+        await busy(addNote, "Saving...", () => api(`/api/enquiries/${id}/note`,
+          { method: "POST", body: JSON.stringify({ note: noteField.value }) }));
+        openEnquiry(id);
+      } catch (error) { say("enquiry-note", "bad", error.message); }
+    });
+    box.append(el("div", { className: "field", style: "margin-top:.8rem" }, [noteField, addNote]));
+  } catch (error) {
+    box.innerHTML = "";
+    box.append(el("p", { className: "note bad", textContent: error.message }));
+  }
+}
+
+$("add-enquiry-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const payload = {
+    name: $("e-name").value, source: $("e-source").value, phone: $("e-phone").value,
+    email: $("e-email").value, interest: $("e-interest").value,
+    quantity: $("e-quantity").value, budget: $("e-budget").value,
+    wantedFor: $("e-wanted").value, destination: $("e-destination").value,
+    message: $("e-message").value,
+  };
+  try {
+    await busy(button, "Saving...", () => api("/api/enquiries",
+      { method: "POST", body: JSON.stringify(payload) }));
+    for (const id of ["e-name","e-phone","e-email","e-interest","e-quantity","e-budget","e-wanted","e-destination","e-message"]) {
+      $(id).value = "";
+    }
+    $("add-enquiry-sheet").close();
+    await Promise.all([loadEnquiries(), loadOverview()]);
+    drawEnquiries(); drawNav();
+    say("banner", "ok", "Enquiry written down.");
+  } catch (error) {
+    say("add-enquiry-note", "bad", error.message);
+  }
+});
+
+/* ================================================================== *
+ * reservations
+ * ================================================================== */
+
+async function loadReservations(status = state.reservationFilter) {
+  const data = await api(`/api/reservations?status=${encodeURIComponent(status || "All")}`);
+  state.reservations = data.reservations;
+  state.reservationStatuses = data.statuses;
+  state.fulfilment = data.fulfilment;
+}
+
+function drawReservations() {
+  const filters = $("reservation-filters");
+  filters.innerHTML = "";
+  for (const name of ["All", ...(state.reservationStatuses || [])]) {
+    const b = el("button", { type: "button", textContent: name });
+    b.setAttribute("aria-pressed", String((state.reservationFilter || "All") === name));
+    b.addEventListener("click", async () => {
+      state.reservationFilter = name;
+      await loadReservations(name);
+      drawReservations();
+    });
+    filters.append(b);
+  }
+
+  const host = $("reservation-list");
+  host.innerHTML = "";
+  if (!state.reservations.length) {
+    host.append(el("div", { className: "card" }, el("div", { className: "card-body" },
+      el("p", { className: "empty", textContent:
+        "Nothing held at the moment. Use the button above when you agree to keep an animal for somebody." }))));
+    return;
+  }
+
+  const rows = el("div", { className: "rows" });
+  for (const r of state.reservations) {
+    const row = el("div", { className: "srow" });
+    row.append(el("span", { className: "ico" }, icon("reservations", 19)));
+    const money = r.agreedPrice === null
+      ? "No price agreed"
+      : `${naira(r.agreedPrice)} agreed  ·  ${naira(r.paid)} paid  ·  ${naira(r.outstanding)} left`;
+    row.append(el("div", { className: "text" }, [
+      el("b", { textContent: `${r.customerName}${r.listingTitle ? " — " + r.listingTitle : ""}` }),
+      el("span", { textContent: money }),
+      el("div", { style: "margin-top:.25rem" },
+        el("span", { className: `tag ${STATUS_TONE[r.status] ?? ""}`, textContent: r.status })),
+    ]));
+    if (r.dueOn) {
+      row.append(el("span", { style: "color:var(--muted);font-size:.78rem;white-space:nowrap",
+        textContent: new Date(r.dueOn).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) }));
+    }
+    const open = el("button", { className: "btn small", type: "button", textContent: "Open" });
+    open.addEventListener("click", () => openReservation(r.id));
+    row.append(open);
+    rows.append(row);
+  }
+  host.append(el("div", { className: "card" }, [
+    el("div", { className: "card-head" }, [icon("reservations"),
+      el("span", { className: "grow", textContent: `${state.reservations.length} shown` })]),
+    el("div", { className: "card-body" }, rows),
+  ]));
+}
+
+async function openReservation(id) {
+  const box = $("reservation-detail");
+  box.innerHTML = "<p class='empty'>Loading...</p>";
+  say("reservation-note", "", "");
+  $("reservation-sheet").showModal();
+  try {
+    const { reservation: r, payments } = await api(`/api/reservations/${id}`);
+    $("reservation-sheet-title").textContent = r.customerName;
+    box.innerHTML = "";
+
+    const facts = el("dl", { className: "facts" });
+    for (const [k, v] of [
+      ["Phone", r.customerPhone], ["Animal", r.listingTitle],
+      ["How many", r.quantity > 1 ? String(r.quantity) : ""],
+      ["Agreed", r.agreedPrice === null ? "Not agreed" : naira(r.agreedPrice)],
+      ["Paid so far", naira(r.paid)],
+      ["Still owing", r.outstanding === null ? "Not known" : naira(r.outstanding)],
+      ["Reserved on", r.reservedOn], ["Due", r.dueOn], ["How", r.fulfilment],
+    ].filter(([, v]) => v)) {
+      facts.append(el("dt", { textContent: k }), el("dd", { textContent: v }));
+    }
+    box.append(facts);
+    if (r.notes) {
+      box.append(el("p", { style: "white-space:pre-wrap;background:var(--neutral);padding:.8rem;border-radius:10px;font-size:.9rem",
+        textContent: r.notes }));
+    }
+
+    const statusField = el("div", { className: "field", style: "margin-top:1rem" },
+      el("label", { textContent: "Where this has got to" }));
+    const select = el("select");
+    fillSelect(select, state.reservationStatuses, r.status);
+    select.addEventListener("change", async () => {
+      try {
+        await api(`/api/reservations/${id}/status`, { method: "POST",
+          body: JSON.stringify({ status: select.value }) });
+        await Promise.all([loadReservations(), loadListings(), loadOverview()]);
+        drawReservations(); drawNav();
+        say("reservation-note", "ok",
+          select.value === "Completed"
+            ? "Marked complete, and the animal is now shown as sold."
+            : "Saved.");
+      } catch (error) { say("reservation-note", "bad", error.message); }
+    });
+    statusField.append(select);
+    box.append(statusField);
+
+    box.append(el("p", { style: "font-weight:800;margin:1rem 0 .5rem", textContent: "Money received" }));
+    box.append(el("p", { className: "panel-sub", style: "margin-bottom:.6rem",
+      textContent: "Nothing here talks to a bank. Record a payment only once you have seen it arrive." }));
+    const list = el("div", { className: "rows" });
+    if (!payments.length) {
+      list.append(el("p", { className: "empty", style: "padding:1rem", textContent: "Nothing received yet." }));
+    }
+    for (const p of payments) {
+      list.append(el("div", { className: "srow" }, el("div", { className: "text" }, [
+        el("b", { textContent: `${naira(p.amount)}${p.method ? " by " + p.method : ""}` }),
+        el("span", { textContent: [p.at, p.reference, `recorded by ${p.recorded_by}`].filter(Boolean).join("  ·  ") }),
+      ])));
+    }
+    box.append(list);
+
+    const amount = el("input", { type: "text", inputMode: "numeric", placeholder: "Amount in naira", maxLength: 12 });
+    const method = el("input", { type: "text", placeholder: "Bank transfer, cash...", maxLength: 60 });
+    const reference = el("input", { type: "text", placeholder: "Reference, if any", maxLength: 120 });
+    const record = el("button", { className: "btn primary", type: "button",
+      textContent: "Record this payment", style: "width:100%;margin-top:.5rem" });
+    record.addEventListener("click", async () => {
+      if (!amount.value.trim()) return say("reservation-note", "bad", "How much was received?");
+      try {
+        await busy(record, "Recording...", () => api(`/api/reservations/${id}/payment`,
+          { method: "POST", body: JSON.stringify({
+            amount: amount.value, method: method.value, reference: reference.value }) }));
+        await loadReservations();
+        drawReservations();
+        openReservation(id);
+      } catch (error) { say("reservation-note", "bad", error.message); }
+    });
+    box.append(el("div", { className: "two", style: "margin-top:.8rem" }, [
+      el("div", { className: "field" }, [el("label", { textContent: "Amount" }), amount]),
+      el("div", { className: "field" }, [el("label", { textContent: "How it was paid" }), method]),
+    ]));
+    box.append(el("div", { className: "field" }, [el("label", { textContent: "Reference" }), reference]));
+    box.append(record);
+  } catch (error) {
+    box.innerHTML = "";
+    box.append(el("p", { className: "note bad", textContent: error.message }));
+  }
+}
+
+$("add-reservation-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const payload = {
+    customerName: $("r-name").value, customerPhone: $("r-phone").value,
+    listingId: $("r-listing").value, quantity: $("r-quantity").value,
+    agreedPrice: $("r-price").value, dueOn: $("r-due").value,
+    fulfilment: $("r-fulfilment").value, notes: $("r-notes").value,
+  };
+  try {
+    await busy(button, "Holding...", () => api("/api/reservations",
+      { method: "POST", body: JSON.stringify(payload) }));
+    $("add-reservation-sheet").close();
+    for (const id of ["r-name","r-phone","r-price","r-due","r-notes"]) $(id).value = "";
+    $("r-quantity").value = "1";
+    await Promise.all([loadReservations(), loadListings(), loadOverview()]);
+    drawReservations(); drawNav();
+    say("banner", "ok", "Held for them.");
+  } catch (error) {
+    say("add-reservation-note", "bad", error.message);
+  }
+});
+
+/* ================================================================== *
+ * customer reviews
+ *
+ * Nothing here invents one, and nothing is published without somebody
+ * confirming the customer agreed to it being shown.
+ * ================================================================== */
+
+async function loadReviews() {
+  state.reviews = (await api("/api/testimonials")).testimonials;
+}
+
+function drawReviews() {
+  const host = $("review-list");
+  host.innerHTML = "";
+  const rows = el("div", { className: "rows" });
+
+  if (!state.reviews.length) {
+    rows.append(el("p", { className: "empty", textContent:
+      "No reviews yet. Written feedback from a happy buyer, or a screenshot of a message they are happy for you to use, is the strongest thing you can put on the website." }));
+  }
+  for (const r of state.reviews) {
+    const row = el("div", { className: "srow" });
+    row.append(el("span", { className: "ico" }, icon("question", 19)));
+    const tags = el("div", { style: "display:flex;gap:.35rem;margin-top:.25rem" });
+    tags.append(el("span", { className: `tag ${r.published ? "live" : "draft"}`,
+      textContent: r.published ? "On the website" : "Not shown" }));
+    if (!r.consent) tags.append(el("span", { className: "tag", textContent: "No permission yet" }));
+    if (r.rating) tags.append(el("span", { className: "tag", textContent: `${r.rating} out of 5` }));
+    row.append(el("div", { className: "text" }, [
+      el("b", { textContent: `${r.name}${r.place ? ", " + r.place : ""}` }),
+      el("span", { textContent: r.words.slice(0, 90) + (r.words.length > 90 ? "..." : "") }),
+      tags,
+    ]));
+    const edit = el("button", { className: "btn small", type: "button" },
+      [icon("edit", 15), el("span", { textContent: "Edit" })]);
+    edit.addEventListener("click", () => editReview(r));
+    row.append(edit);
+    rows.append(row);
+  }
+
+  host.append(el("div", { className: "card" }, [
+    el("div", { className: "card-head" }, [icon("question"),
+      el("span", { className: "grow", textContent: "What customers have said" })]),
+    el("div", { className: "card-body" }, rows),
+  ]));
+}
+
+function editReview(review) {
+  state.editingReview = review;
+  say("review-note", "", "");
+  $("review-sheet-title").textContent = review ? "Change this review" : "Add a review";
+  $("v-name").value = review?.name || "";
+  $("v-place").value = review?.place || "";
+  $("v-words").value = review?.words || "";
+  $("v-rating").value = review?.rating ? String(review.rating) : "";
+  $("v-consent").checked = !!review?.consent;
+  $("v-published").checked = !!review?.published;
+  $("v-delete").hidden = !review;
+  $("review-sheet").showModal();
+}
+
+$("review-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const payload = {
+    name: $("v-name").value, place: $("v-place").value, words: $("v-words").value,
+    rating: $("v-rating").value, consent: $("v-consent").checked,
+    published: $("v-published").checked,
+  };
+  try {
+    await busy(button, "Saving...", () =>
+      state.editingReview
+        ? api(`/api/testimonials/${state.editingReview.id}`, { method: "PUT", body: JSON.stringify(payload) })
+        : api("/api/testimonials", { method: "POST", body: JSON.stringify(payload) }));
+    $("review-sheet").close();
+    await loadReviews();
+    drawReviews();
+    say("banner", "ok", "Saved.");
+  } catch (error) {
+    say("review-note", "bad", error.message);
+  }
+});
+
+$("v-delete").addEventListener("click", async () => {
+  if (!state.editingReview) return;
+  if (!confirm("Delete this review? This cannot be undone.")) return;
+  try {
+    await busy($("v-delete"), "Deleting...", () =>
+      api(`/api/testimonials/${state.editingReview.id}`, { method: "DELETE" }));
+    $("review-sheet").close();
+    await loadReviews();
+    drawReviews();
+    say("banner", "ok", "Deleted.");
+  } catch (error) {
+    say("review-note", "bad", error.message);
+  }
+});
+
+/* ================================================================== *
+ * settings, and who can sign in
+ * ================================================================== */
+
+async function loadSettings() {
+  if (state.user.role !== "owner") return;
+  const [settings, users] = await Promise.all([api("/api/settings"), api("/api/users")]);
+  state.settingGroups = settings.groups;
+  state.settingValues = settings.values;
+  state.users = users.users;
+}
+
+function drawSettings() {
+  const host = $("settings-body");
+  host.innerHTML = "";
+
+  if (state.user.role !== "owner") {
+    host.append(el("div", { className: "card" }, el("div", { className: "card-body" },
+      el("p", { className: "empty", textContent:
+        "The business details and the accounts are the owner's to change." }))));
+    return;
+  }
+
+  const edited = {};
+  for (const group of state.settingGroups || []) {
+    const body = el("div", { className: "card-body" });
+    for (const field of group.fields) {
+      const key = `${group.key}.${field.key}`;
+      const wrap = el("div", { className: "field" });
+      const label = el("label", { htmlFor: `s-${key}`, textContent: field.label });
+      if (field.private) {
+        label.append(el("span", { className: "tag draft", style: "margin-left:.4rem",
+          textContent: "Never on the website" }));
+      }
+      if (field.hint) label.append(el("span", { className: "hint", textContent: field.hint }));
+      wrap.append(label);
+
+      const value = state.settingValues[key] ?? "";
+      const input = field.type === "textarea" || field.type === "list"
+        ? el("textarea", { id: `s-${key}`, value })
+        : el("input", { id: `s-${key}`, type: "text", value,
+            inputMode: field.type === "tel" ? "tel" : field.type === "email" ? "email" : "text" });
+      if (field.max) input.maxLength = field.max;
+      input.addEventListener("input", () => { edited[key] = input.value; });
+      wrap.append(input);
+      body.append(wrap);
+    }
+
+    const save = el("button", { className: "btn primary", type: "button",
+      textContent: "Save these", style: "width:100%;margin-top:.4rem" });
+    save.addEventListener("click", async () => {
+      if (!Object.keys(edited).length) return say("settings-note", "info", "Nothing has changed.");
+      try {
+        const result = await busy(save, "Saving...", () =>
+          api("/api/settings", { method: "POST", body: JSON.stringify(edited) }));
+        Object.assign(state.settingValues, edited);
+        for (const k of Object.keys(edited)) delete edited[k];
+        say("settings-note", "ok", publishedMessage(result.site));
+      } catch (error) {
+        say("settings-note", "bad", error.message);
+      }
+    });
+    body.append(save);
+
+    host.append(el("div", { className: "card" }, [
+      el("div", { className: "card-head" }, [icon(group.icon),
+        el("span", { className: "grow", textContent: group.name })]),
+      body,
+    ]));
+  }
+
+  // who can sign in
+  const rows = el("div", { className: "rows" });
+  for (const u of state.users || []) {
+    const row = el("div", { className: "srow" });
+    row.append(el("span", { className: "ico" }, icon("person", 19)));
+    const tags = el("div", { style: "display:flex;gap:.35rem;margin-top:.25rem" }, [
+      el("span", { className: "tag", textContent: u.role }),
+      el("span", { className: `tag ${u.active ? "live" : ""}`,
+        textContent: u.active ? "Can sign in" : "Switched off" }),
+    ]);
+    if (!u.hasRecoveryCode) {
+      tags.append(el("span", { className: "tag draft", textContent: "No recovery code" }));
+    }
+    row.append(el("div", { className: "text" }, [
+      el("b", { textContent: u.name }),
+      el("span", { textContent: `${u.email}${u.lastSeenAt ? "  ·  last here " + when(u.lastSeenAt) : ""}` }),
+      tags,
+    ]));
+
+    const code = el("button", { className: "btn small", type: "button", textContent: "New code" });
+    code.addEventListener("click", async () => {
+      if (!confirm(`Give ${u.name} a new recovery code? Their old one stops working.`)) return;
+      try {
+        const result = await api(`/api/users/${encodeURIComponent(u.email)}/recovery`, { method: "POST" });
+        showCode("settings-note", result.recoveryCode,
+          `New recovery code for ${u.name}. Shown once, so write it down now.`);
+        await loadSettings();
+        drawSettings();
+      } catch (error) { say("settings-note", "bad", error.message); }
+    });
+    row.append(code);
+
+    if (u.email !== state.user.email) {
+      const toggle = el("button", { className: `btn small ${u.active ? "danger" : ""}`, type: "button",
+        textContent: u.active ? "Switch off" : "Switch on" });
+      toggle.addEventListener("click", async () => {
+        try {
+          await api(`/api/users/${encodeURIComponent(u.email)}/active`,
+            { method: "POST", body: JSON.stringify({ active: !u.active }) });
+          await loadSettings();
+          drawSettings();
+          say("settings-note", "ok", u.active ? "Switched off and signed out." : "Switched back on.");
+        } catch (error) { say("settings-note", "bad", error.message); }
+      });
+      row.append(toggle);
+    }
+    rows.append(row);
+  }
+
+  const addUser = el("button", { className: "btn", type: "button",
+    style: "width:100%;margin-top:.7rem" },
+    [icon("plus", 15), el("span", { textContent: "Add somebody" })]);
+  addUser.addEventListener("click", () => {
+    say("add-user-note", "", "");
+    $("add-user-sheet").showModal();
+  });
+
+  host.append(el("div", { className: "card" }, [
+    el("div", { className: "card-head" }, [icon("person"),
+      el("span", { className: "grow", textContent: "Who can sign in" })]),
+    el("div", { className: "card-body" }, [rows, addUser]),
+  ]));
+}
+
+$("add-user-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const email = $("u-email").value.trim().toLowerCase();
+  const password = $("u-password").value;
+  if (password.length < 10) {
+    return say("add-user-note", "bad", "The password needs to be at least 10 characters.");
+  }
+  try {
+    const result = await busy(button, "Creating...", async () => {
+      const dk = await derivePassword(email, password);
+      return api("/api/users", { method: "POST", body: JSON.stringify({
+        email, name: $("u-name").value, role: $("u-role").value, dk }) });
+    });
+    $("add-user-sheet").close();
+    await loadSettings();
+    drawSettings();
+    showCode("settings-note", result.recoveryCode,
+      `Account made for ${$("u-name").value}. This is their recovery code, shown once. Give them the password you typed in person.`);
+    $("u-name").value = ""; $("u-email").value = ""; $("u-password").value = "";
+  } catch (error) {
+    say("add-user-note", "bad", error.message);
+  }
+});

@@ -321,3 +321,47 @@ export async function restoreVersion(
   await note(env, user, "content.restore", id, `version ${versionId}`);
   return json({ ok: true, values: parse(version.payload, {}) });
 }
+
+
+/** The search wording for one page. */
+export async function savePageSeo(
+  request: Request,
+  env: Env,
+  user: Session,
+  slug: string,
+): Promise<Response> {
+  const page = await env.DB.prepare(`SELECT name FROM pages WHERE slug = ?`)
+    .bind(slug)
+    .first<{ name: string }>();
+  if (!page) return fail(404, "There is no such page.");
+
+  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+  const title = clean(body.seoTitle, 70);
+  const description = clean(body.seoDescription, 180);
+
+  // Google cuts a title at roughly sixty characters and a description at
+  // about a hundred and sixty. Past that the end of the sentence never
+  // reaches the person deciding whether to click, so it is refused here
+  // rather than quietly truncated by somebody else.
+  if (title.length > 60) {
+    return fail(400, `That title is ${title.length} characters. Google shows about 60.`);
+  }
+  if (description && description.length > 160) {
+    return fail(
+      400,
+      `That description is ${description.length} characters. Google shows about 160.`,
+    );
+  }
+  if (description && description.length < 70) {
+    return fail(400, "That description is too short to be useful. Aim for 70 to 160.");
+  }
+
+  await env.DB.prepare(
+    `UPDATE pages SET seo_title = ?, seo_description = ?, noindex = ? WHERE slug = ?`,
+  )
+    .bind(title, description, body.noindex ? 1 : 0, slug)
+    .run();
+  await note(env, user, "seo.save", slug, page.name);
+  const site = await publish(env);
+  return json({ ok: true, site });
+}

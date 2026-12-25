@@ -25,8 +25,24 @@ export type ManagedImage = {
 
 type Values = Record<string, string | ManagedImage | null>;
 
-const published = (data as { pages?: Record<string, Record<string, Values>> }).pages ?? {};
-const hidden = new Set((data as { hidden?: string[] }).hidden ?? []);
+type Feed = {
+  pages?: Record<string, Record<string, Values>>;
+  hidden?: string[];
+  settings?: Record<string, string>;
+  seo?: Record<string, { title?: string; description?: string; noindex?: boolean }>;
+  testimonials?: {
+    id: string;
+    name: string;
+    place: string;
+    words: string;
+    rating: number | null;
+  }[];
+};
+
+const feed = data as Feed;
+const published = feed.pages ?? {};
+const hidden = new Set(feed.hidden ?? []);
+const settings = feed.settings ?? {};
 
 /** One piece of wording, or the page's own if it has never been changed. */
 export function copy(
@@ -58,4 +74,39 @@ export function picture(
  */
 export function shown(page: string, section: string): boolean {
   return !hidden.has(`${page}.${section}`);
+}
+
+
+/**
+ * A business detail she manages herself, such as a phone number.
+ *
+ * Same rule as the wording: the site's own value is used until she has
+ * put something in, so nothing can go missing because a field was left
+ * blank.
+ */
+export function setting(key: string, fallback: string): string {
+  const value = settings[key];
+  return typeof value === "string" && value.trim() ? value : fallback;
+}
+
+/** A phone number with the spaces taken out, ready for a link. */
+export function dialable(key: string, fallback: string): string {
+  const value = setting(key, fallback).replace(/[^\d+]/g, "");
+  if (value.startsWith("+")) return value.slice(1);
+  // A Nigerian number written as 0916... dials as 234916...
+  if (value.startsWith("0")) return `234${value.slice(1)}`;
+  return value;
+}
+
+/** Search wording she has overridden for a page, if any. */
+export function pageSeo(page: string) {
+  return feed.seo?.[page] ?? null;
+}
+
+/**
+ * Reviews. Only ones published and marked as consented to reach the feed
+ * at all, so anything here is both real and allowed to be shown.
+ */
+export function testimonials() {
+  return feed.testimonials ?? [];
 }

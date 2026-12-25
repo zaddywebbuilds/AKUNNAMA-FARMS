@@ -1,5 +1,7 @@
 import type { Env } from "./env";
 import { allRows, toPublic } from "./listings";
+import { publishedSettings } from "./settings";
+import { publishedTestimonials } from "./testimonials";
 import { nowIso } from "./util";
 
 /**
@@ -97,6 +99,7 @@ async function buildContent(env: Env): Promise<string> {
 
   const pages: Record<string, Record<string, unknown>> = {};
   const hidden: string[] = [];
+  const seo: Record<string, unknown> = {};
 
   for (const row of results ?? []) {
     if (!row.visible) {
@@ -113,7 +116,27 @@ async function buildContent(env: Env): Promise<string> {
     pages[row.page_slug][row.key] = values;
   }
 
-  return JSON.stringify({ generatedAt: nowIso(), pages, hidden });
+  // Per page search wording, and the business details the site shows.
+  const { results: pageRows } = await env.DB.prepare(
+    `SELECT slug, seo_title, seo_description, noindex FROM pages`,
+  ).all<{ slug: string; seo_title: string; seo_description: string; noindex: number }>();
+  for (const row of pageRows ?? []) {
+    if (!row.seo_title && !row.seo_description && !row.noindex) continue;
+    seo[row.slug] = {
+      ...(row.seo_title ? { title: row.seo_title } : {}),
+      ...(row.seo_description ? { description: row.seo_description } : {}),
+      ...(row.noindex ? { noindex: true } : {}),
+    };
+  }
+
+  return JSON.stringify({
+    generatedAt: nowIso(),
+    pages,
+    hidden,
+    seo,
+    settings: await publishedSettings(env),
+    testimonials: await publishedTestimonials(env),
+  });
 }
 
 async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
@@ -187,7 +210,7 @@ export async function serveFeed(
 
   const empty =
     key === "content"
-      ? { generatedAt: null, pages: {}, hidden: [] }
+      ? { generatedAt: null, pages: {}, hidden: [], seo: {}, settings: {}, testimonials: [] }
       : { generatedAt: null, listings: [] };
   const body = row?.value ?? JSON.stringify(empty);
   return new Response(body, { headers });

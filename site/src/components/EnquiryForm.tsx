@@ -17,12 +17,33 @@ type Field = {
 /**
  * Enquiry form.
  *
- * There is no server behind this website, so the form does not pretend to
- * submit anything. It validates the visitor's answers, assembles them into a
- * readable message and hands that message to WhatsApp, where the visitor
- * presses send themselves. No success message is shown unless WhatsApp
- * actually opened.
+ * WhatsApp is still how the conversation happens: the visitor presses send
+ * themselves, and no success message is shown unless WhatsApp actually
+ * opened. What has changed is that a copy is also posted to the farm's own
+ * records first, so an enquiry that never reaches WhatsApp, or arrives
+ * when nobody is looking, is not simply lost.
+ *
+ * That copy is sent quietly. If it fails, or there is no address
+ * configured, the visitor is not told and WhatsApp opens exactly as
+ * before. Their enquiry is not the place to surface our plumbing.
  */
+
+const FEED_URL = process.env.NEXT_PUBLIC_FEED_URL ?? "";
+const RECORD_URL = FEED_URL
+  ? FEED_URL.replace(/\/feed\/listings\.json$/, "/api/enquiry")
+  : "";
+
+/** Finds a field by the words in its label, whatever page it is on. */
+function pick(values: Record<string, string>, fields: Field[], words: string[]) {
+  for (const field of fields) {
+    const label = field.label.toLowerCase();
+    if (words.some((w) => label.includes(w))) {
+      const value = (values[field.name] ?? "").trim();
+      if (value) return value;
+    }
+  }
+  return "";
+}
 export function EnquiryForm({
   fields,
   heading,
@@ -64,6 +85,38 @@ export function EnquiryForm({
     return Object.keys(next).length === 0;
   };
 
+  /**
+   * Posts a copy to the farm, without holding anything up. keepalive lets
+   * it finish even as WhatsApp takes over the tab.
+   */
+  const record = (everything: string) => {
+    if (!RECORD_URL) return;
+    const name = pick(values, fields, ["name"]);
+    const phone = pick(values, fields, ["phone", "whatsapp", "number"]);
+    const email = pick(values, fields, ["email"]);
+    if (!name || (!phone && !email)) return;
+
+    void fetch(RECORD_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        name,
+        phone,
+        email,
+        interest: pick(values, fields, ["livestock", "animal", "interested", "looking"]),
+        quantity: pick(values, fields, ["quantity", "how many", "number of"]),
+        budget: pick(values, fields, ["budget"]),
+        wantedFor: pick(values, fields, ["date", "when", "occasion"]),
+        destination: pick(values, fields, ["location", "deliver", "address", "where"]),
+        message: everything,
+        website: "",
+      }),
+    }).catch(() => {
+      /* the visitor is going to WhatsApp either way */
+    });
+  };
+
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) {
@@ -79,6 +132,7 @@ export function EnquiryForm({
       .filter(Boolean)
       .join("\n");
     const message = `${messageTitle}\n\n${lines}`;
+    record(lines);
     const url = `https://wa.me/${contact.whatsapp.e164}?text=${encodeURIComponent(message)}`;
     const win = window.open(url, "_blank", "noopener,noreferrer");
     if (win) setHandedOff(true);

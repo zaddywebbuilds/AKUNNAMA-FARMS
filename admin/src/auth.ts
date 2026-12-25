@@ -39,7 +39,7 @@ const SESSION_DAYS = 30;
 const MAX_ATTEMPTS = 8;
 const ATTEMPT_WINDOW_MINUTES = 15;
 
-export type Session = { email: string; name: string };
+export type Session = { email: string; name: string; role: "owner" | "staff" };
 
 /**
  * Twenty characters of randomness, in five readable groups.
@@ -151,20 +151,43 @@ export async function currentUser(
   if (!token) return null;
   const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare(
-    `SELECT s.email AS email, s.expires_at AS expires_at, u.name AS name
+    `SELECT s.email AS email, s.expires_at AS expires_at, u.name AS name,
+            u.role AS role, u.active AS active
        FROM sessions s JOIN users u ON u.email = s.email
       WHERE s.token_hash = ?`,
   )
     .bind(tokenHash)
-    .first<{ email: string; expires_at: string; name: string }>();
+    .first<{
+      email: string;
+      expires_at: string;
+      name: string;
+      role: string;
+      active: number;
+    }>();
   if (!row) return null;
+  // An account that has been switched off stops working at once, without
+  // waiting for its session to run out.
+  if (!row.active) {
+    await env.DB.prepare(`DELETE FROM sessions WHERE email = ?`).bind(row.email).run();
+    return null;
+  }
   if (new Date(row.expires_at).getTime() < Date.now()) {
     await env.DB.prepare(`DELETE FROM sessions WHERE token_hash = ?`)
       .bind(tokenHash)
       .run();
     return null;
   }
-  return { email: row.email, name: row.name };
+  return {
+    email: row.email,
+    name: row.name,
+    role: row.role === "staff" ? "staff" : "owner",
+  };
+}
+
+/** Refuses anybody but the owner. Accounts and settings are hers alone. */
+export function requireOwner(user: Session): Response | null {
+  if (user.role === "owner") return null;
+  return fail(403, "Only the owner can do that.");
 }
 
 export async function requireUser(
@@ -198,16 +221,23 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
   }
 
   const user = await env.DB.prepare(
-    `SELECT email, name, salt, hash FROM users WHERE email = ?`,
+    `SELECT email, name, salt, hash, role, active FROM users WHERE email = ?`,
   )
     .bind(email)
-    .first<{ email: string; name: string; salt: string; hash: string }>();
+    .first<{
+      email: string;
+      name: string;
+      salt: string;
+      hash: string;
+      role: string;
+      active: number;
+    }>();
 
   // The same work and the same answer whether or not the address exists, so
   // this cannot be used to find out who has an account.
   const salt = user?.salt ?? newSalt();
   const candidate = await serverHash(dk, salt);
-  const ok = !!user && timingSafeEqual(candidate, user.hash);
+  const ok = !!user && !!user.active && timingSafeEqual(candidate, user.hash);
 
   if (!ok) {
     await env.DB.prepare(`INSERT INTO login_attempts (email, at) VALUES (?, ?)`)
@@ -221,8 +251,18 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
     .run();
 
   const cookie = await startSession(env, email);
+  await env.DB.prepare(`UPDATE users SET last_seen_at = ? WHERE email = ?`)
+    .bind(nowIso(), email)
+    .run();
+
   return json(
-    { user: { email: user!.email, name: user!.name } },
+    {
+      user: {
+        email: user!.email,
+        name: user!.name,
+        role: user!.role === "staff" ? "staff" : "owner",
+      },
+    },
     { headers: { "set-cookie": cookie } },
   );
 }

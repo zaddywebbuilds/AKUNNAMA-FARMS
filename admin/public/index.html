@@ -196,15 +196,23 @@
       <div id="media-list" style="margin-top:1rem"></div>
     </section>
 
-    <!-- Enquiries, reservations, settings: next in the build -->
     <section class="screen" id="screen-enquiries" hidden>
-      <div class="card"><div class="card-body"><p class="empty" id="enquiries-empty"></p></div></div>
+      <div class="filters" id="enquiry-filters"></div>
+      <div id="enquiry-list" style="margin-top:1rem"></div>
     </section>
+
     <section class="screen" id="screen-reservations" hidden>
-      <div class="card"><div class="card-body"><p class="empty" id="reservations-empty"></p></div></div>
+      <div class="filters" id="reservation-filters"></div>
+      <div id="reservation-list" style="margin-top:1rem"></div>
     </section>
+
+    <section class="screen" id="screen-reviews" hidden>
+      <div id="review-list"></div>
+    </section>
+
     <section class="screen" id="screen-settings" hidden>
-      <div class="card"><div class="card-body"><p class="empty" id="settings-empty"></p></div></div>
+      <div id="settings-note"></div>
+      <div id="settings-body"></div>
     </section>
   </div>
 </div>
@@ -229,17 +237,48 @@
         <div class="field"><label for="l-status">Status</label><select id="l-status"></select></div>
       </div>
       <div class="field">
-        <label for="l-price">Price in naira
-          <span class="hint">Leave empty and the website says "On enquiry". Never put a price you are not ready to sell at.</span></label>
-        <input id="l-price" type="text" inputmode="numeric" maxlength="12" placeholder="Empty means on enquiry">
+        <label for="l-price-mode">How it is priced
+          <span class="hint">Never put a price you are not ready to sell at.</span></label>
+        <select id="l-price-mode"></select>
+      </div>
+      <div class="two">
+        <div class="field" id="l-price-field">
+          <label for="l-price">Price in naira</label>
+          <input id="l-price" type="text" inputmode="numeric" maxlength="12">
+        </div>
+        <div class="field" id="l-price-max-field" hidden>
+          <label for="l-price-max">Up to</label>
+          <input id="l-price-max" type="text" inputmode="numeric" maxlength="12">
+        </div>
       </div>
       <div class="field">
         <label for="l-price-note">Words after the price <span class="hint">Such as "per head". Optional.</span></label>
         <input id="l-price-note" type="text" maxlength="60" placeholder="per head">
       </div>
+      <div class="field" id="l-price-reason-field" hidden>
+        <label for="l-price-reason">Why the price changed
+          <span class="hint">Kept in the price history, so an old figure can be explained later.</span></label>
+        <input id="l-price-reason" type="text" maxlength="200" placeholder="Market prices rose">
+      </div>
+
       <div class="two">
-        <div class="field"><label for="l-breed">Breed <span class="hint">Optional.</span></label><input id="l-breed" type="text" maxlength="80"></div>
+        <div class="field"><label for="l-breed">Breed <span class="hint">Optional.</span></label>
+          <input id="l-breed" type="text" maxlength="80" list="breed-list">
+          <datalist id="breed-list"></datalist></div>
         <div class="field"><label for="l-size">Size <span class="hint">Optional.</span></label><input id="l-size" type="text" maxlength="80"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="l-sex">Male or female <span class="hint">Optional.</span></label>
+          <select id="l-sex"></select></div>
+        <div class="field"><label for="l-age">Age <span class="hint">Optional, in your own words.</span></label>
+          <input id="l-age" type="text" maxlength="60" placeholder="About two years"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="l-weight">Weight <span class="hint">Only if it has been weighed.</span></label>
+          <input id="l-weight" type="text" maxlength="60" placeholder="Around 300 kg"></div>
+        <div class="field"><label for="l-quantity">How many you have
+          <span class="hint">Leave empty if you are not counting.</span></label>
+          <input id="l-quantity" type="text" inputmode="numeric" maxlength="4"></div>
       </div>
       <div class="field">
         <label for="l-note">Description <span class="hint">Say only what is true of this animal.</span></label>
@@ -256,14 +295,22 @@
       </div>
       <div class="field">
         <label style="display:flex;gap:.6rem;align-items:center">
+          <input id="l-featured" type="checkbox" style="width:22px;height:22px;min-height:0">
+          <span>Show this one on the front page</span>
+        </label>
+      </div>
+      <div class="field">
+        <label style="display:flex;gap:.6rem;align-items:center">
           <input id="l-hidden" type="checkbox" style="width:22px;height:22px;min-height:0">
           <span>Keep as a draft
             <span class="hint">Leave this unticked and the animal goes on the
               website as soon as you save. Tick it to keep it here only.</span></span>
         </label>
       </div>
-      <div class="tools" style="display:flex;gap:.6rem">
-        <button class="btn primary" type="submit" id="l-save" style="flex:1">Save and put it on the website</button>
+      <div class="tools" style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn primary" type="submit" id="l-save" style="flex:1 1 100%">Save and put it on the website</button>
+        <button class="btn" type="button" id="l-history" hidden>Price history</button>
+        <button class="btn" type="button" id="l-archive" hidden>Archive</button>
         <button class="btn danger" type="button" id="l-delete" hidden>Delete</button>
       </div>
     </form>
@@ -299,6 +346,7 @@
     <div id="media-note"></div>
     <div id="media-preview" style="text-align:center;margin-bottom:1rem"></div>
     <dl id="media-facts" style="margin:0 0 1rem;color:var(--muted);font-size:.85rem"></dl>
+    <div id="media-extra"></div>
     <button class="btn danger" type="button" id="media-delete" style="width:100%">Delete this file</button>
   </div>
 </dialog>
@@ -330,6 +378,210 @@
 
     <hr style="border:0;border-top:1px solid var(--line-2);margin:1.2rem 0">
     <button class="btn" type="button" id="sign-out" style="width:100%">Sign out</button>
+  </div>
+</dialog>
+
+<dialog id="enquiry-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow" id="enquiry-sheet-title">Enquiry</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="enquiry-note"></div>
+    <div id="enquiry-detail"></div>
+  </div>
+</dialog>
+
+<dialog id="add-enquiry-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Write down an enquiry</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <p class="panel-sub" style="margin-bottom:.9rem">
+      For an enquiry that came by phone, WhatsApp or in person. Nothing here
+      reads WhatsApp on its own, so this is how those get onto the list.
+    </p>
+    <div id="add-enquiry-note"></div>
+    <form id="add-enquiry-form" novalidate>
+      <div class="two">
+        <div class="field"><label for="e-name">Name <span class="req">*</span></label>
+          <input id="e-name" type="text" maxlength="120" required></div>
+        <div class="field"><label for="e-source">How they got in touch</label>
+          <select id="e-source"></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="e-phone">Phone or WhatsApp</label>
+          <input id="e-phone" type="text" inputmode="tel" maxlength="40"></div>
+        <div class="field"><label for="e-email">Email</label>
+          <input id="e-email" type="email" maxlength="200"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="e-interest">What they want</label>
+          <input id="e-interest" type="text" maxlength="120" placeholder="A cow for a wedding"></div>
+        <div class="field"><label for="e-quantity">How many</label>
+          <input id="e-quantity" type="text" maxlength="60"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="e-budget">Budget</label>
+          <input id="e-budget" type="text" maxlength="60"></div>
+        <div class="field"><label for="e-wanted">When they need it</label>
+          <input id="e-wanted" type="text" maxlength="120"></div>
+      </div>
+      <div class="field"><label for="e-destination">Where it is going</label>
+        <input id="e-destination" type="text" maxlength="160"></div>
+      <div class="field"><label for="e-message">Anything else</label>
+        <textarea id="e-message" maxlength="1500"></textarea></div>
+      <button class="btn primary" type="submit" style="width:100%">Save the enquiry</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="reservation-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow" id="reservation-sheet-title">Reservation</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="reservation-note"></div>
+    <div id="reservation-detail"></div>
+  </div>
+</dialog>
+
+<dialog id="add-reservation-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Hold an animal for somebody</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="add-reservation-note"></div>
+    <form id="add-reservation-form" novalidate>
+      <div class="two">
+        <div class="field"><label for="r-name">Customer <span class="req">*</span></label>
+          <input id="r-name" type="text" maxlength="120" required></div>
+        <div class="field"><label for="r-phone">Phone</label>
+          <input id="r-phone" type="text" inputmode="tel" maxlength="40"></div>
+      </div>
+      <div class="field"><label for="r-listing">Which animal</label>
+        <select id="r-listing"></select></div>
+      <div class="two">
+        <div class="field"><label for="r-quantity">How many</label>
+          <input id="r-quantity" type="text" inputmode="numeric" maxlength="4" value="1"></div>
+        <div class="field"><label for="r-price">Agreed price in naira</label>
+          <input id="r-price" type="text" inputmode="numeric" maxlength="12"
+                 placeholder="Leave empty if not agreed"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="r-due">Collection or delivery date</label>
+          <input id="r-due" type="date"></div>
+        <div class="field"><label for="r-fulfilment">Collection or delivery</label>
+          <select id="r-fulfilment"></select></div>
+      </div>
+      <div class="field"><label for="r-notes">Notes</label>
+        <textarea id="r-notes" maxlength="800"></textarea></div>
+      <button class="btn primary" type="submit" style="width:100%">Hold it</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="review-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow" id="review-sheet-title">Customer review</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="review-note"></div>
+    <form id="review-form" novalidate>
+      <div class="two">
+        <div class="field"><label for="v-name">Customer's name <span class="req">*</span></label>
+          <input id="v-name" type="text" maxlength="80" required></div>
+        <div class="field"><label for="v-place">Where they are from</label>
+          <input id="v-place" type="text" maxlength="80" placeholder="Aba"></div>
+      </div>
+      <div class="field"><label for="v-words">What they said <span class="req">*</span>
+        <span class="hint">Their words, not a tidied up version.</span></label>
+        <textarea id="v-words" maxlength="900" required></textarea></div>
+      <div class="field"><label for="v-rating">Rating out of five <span class="hint">Optional.</span></label>
+        <select id="v-rating">
+          <option value="">No rating</option>
+          <option value="5">5</option><option value="4">4</option>
+          <option value="3">3</option><option value="2">2</option><option value="1">1</option>
+        </select></div>
+      <div class="field">
+        <label style="display:flex;gap:.6rem;align-items:flex-start">
+          <input id="v-consent" type="checkbox" style="width:22px;height:22px;min-height:0;margin-top:.15rem">
+          <span>This customer agreed to their words being shown on the website
+            <span class="hint">Nothing can be published without this. Using
+              somebody's words without asking is not worth the review.</span></span>
+        </label>
+      </div>
+      <div class="field">
+        <label style="display:flex;gap:.6rem;align-items:center">
+          <input id="v-published" type="checkbox" style="width:22px;height:22px;min-height:0">
+          <span>Show it on the website</span>
+        </label>
+      </div>
+      <div style="display:flex;gap:.6rem">
+        <button class="btn primary" type="submit" style="flex:1">Save</button>
+        <button class="btn danger" type="button" id="v-delete" hidden>Delete</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="bulk-price-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Change several prices at once</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="bulk-note"></div>
+    <p class="panel-sub" style="margin-bottom:.8rem">Tick the animals this applies to.</p>
+    <div id="bulk-list" style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:.5rem;margin-bottom:1rem"></div>
+    <div class="field"><label for="b-mode">How they are priced</label><select id="b-mode"></select></div>
+    <div class="two">
+      <div class="field"><label for="b-price">Price in naira</label>
+        <input id="b-price" type="text" inputmode="numeric" maxlength="12"></div>
+      <div class="field" id="b-max-field" hidden><label for="b-max">Up to</label>
+        <input id="b-max" type="text" inputmode="numeric" maxlength="12"></div>
+    </div>
+    <div class="field"><label for="b-reason">Why <span class="hint">Kept in the price history.</span></label>
+      <input id="b-reason" type="text" maxlength="200" placeholder="Market prices rose"></div>
+    <button class="btn primary" type="button" id="bulk-apply" style="width:100%">Change them</button>
+  </div>
+</dialog>
+
+<dialog id="price-history-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Price history</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto"><div id="price-history-list"></div></div>
+</dialog>
+
+<dialog id="add-user-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Add somebody who can sign in</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:74vh;overflow:auto">
+    <div id="add-user-note"></div>
+    <form id="add-user-form" novalidate>
+      <div class="field"><label for="u-name">Their name <span class="req">*</span></label>
+        <input id="u-name" type="text" maxlength="120" required></div>
+      <div class="field"><label for="u-email">Their email <span class="req">*</span></label>
+        <input id="u-email" type="email" maxlength="200" autocapitalize="off" required></div>
+      <div class="field"><label for="u-role">What they can do</label>
+        <select id="u-role">
+          <option value="staff">Staff: animals, enquiries, reservations and pictures</option>
+          <option value="owner">Owner: everything, including accounts and settings</option>
+        </select></div>
+      <div class="field"><label for="u-password">A password to start with <span class="req">*</span>
+        <span class="hint">At least 10 characters. Give it to them in person and
+          have them change it.</span></label>
+        <input id="u-password" type="text" maxlength="120" required></div>
+      <button class="btn primary" type="submit" style="width:100%">Create the account</button>
+    </form>
   </div>
 </dialog>
 

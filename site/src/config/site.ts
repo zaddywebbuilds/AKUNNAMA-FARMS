@@ -7,6 +7,8 @@
  * listed in docs/OPEN-QUESTIONS.md and is never invented on the page.
  */
 
+import { dialable, setting } from "@/content/managed";
+
 export const site = {
   name: "Akunnama Farms",
   legalName: "Akunnama Farms",
@@ -24,11 +26,11 @@ export const site = {
 } as const;
 
 export const location = {
-  village: "Umuajuju Village",
-  lga: "Isiala Ngwa South",
-  state: "Abia State",
+  village: setting("place.village", "Umuajuju Village"),
+  lga: setting("place.lga", "Isiala Ngwa South"),
+  state: setting("place.state", "Abia State"),
   country: "Nigeria",
-  landmark: "Nkwo Okpa Market, Umuikea Junction",
+  landmark: setting("place.landmark", "Nkwo Okpa Market, Umuikea Junction"),
   get short() {
     return `${this.village}, ${this.state}`;
   },
@@ -36,15 +38,30 @@ export const location = {
     return `${this.village}, ${this.lga}, ${this.state}, ${this.country}`;
   },
   /** No map coordinates confirmed yet, so no map is embedded. */
-  mapsQuery: "Nkwo Okpa Market, Umuikea Junction, Isiala Ngwa South, Abia State",
+  mapsQuery: setting(
+    "place.mapsQuery",
+    "Nkwo Okpa Market, Umuikea Junction, Isiala Ngwa South, Abia State",
+  ),
   coordinatesConfirmed: false,
 } as const;
 
-/** Numbers as printed on the farm's own promotional flyer. */
+/**
+ * Numbers as printed on the farm's own promotional flyer, unless the farm
+ * has changed them in the editor. Every button on the website dials or
+ * messages these, so they are the single place they are decided.
+ */
 export const contact = {
-  whatsapp: { display: "0916 946 7048", e164: "2349169467048", confirmed: true },
-  phone: { display: "0813 897 4395", e164: "2348138974395", confirmed: true },
-  email: { address: "", confirmed: false },
+  whatsapp: {
+    display: setting("contact.whatsapp", "0916 946 7048"),
+    e164: dialable("contact.whatsapp", "0916 946 7048"),
+    confirmed: true,
+  },
+  phone: {
+    display: setting("contact.phone", "0813 897 4395"),
+    e164: dialable("contact.phone", "0813 897 4395"),
+    confirmed: true,
+  },
+  email: { address: setting("contact.email", ""), confirmed: false },
   /**
    * Social profiles supplied by the owner. The tracking parameters that came
    * with the shared Facebook link are stripped, so we send nobody's referral

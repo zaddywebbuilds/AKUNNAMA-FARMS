@@ -18,6 +18,17 @@ import {
 } from "./listings";
 import { deleteMedia, listMedia, serveFile, uploadImage } from "./media";
 import { serveFeed } from "./publish";
+import { overview } from "./overview";
+import {
+  discardDraft,
+  listContent,
+  publishSection,
+  reorderSections,
+  restoreVersion,
+  saveDraft,
+  sectionHistory,
+  setVisible,
+} from "./content";
 import { fail, json } from "./util";
 
 // The photographs already on the website, so the editor can offer them as a
@@ -47,10 +58,14 @@ export default {
         return serveFile(request, env);
       }
 
-      // The live listings the website reads.
+      // What the website reads: the animals, and its own wording.
       if (path === "/feed/listings.json") {
         if (method === "OPTIONS") return preflight(request, env);
-        return serveFeed(request, env);
+        return serveFeed(request, env, "feed");
+      }
+      if (path === "/feed/content.json") {
+        if (method === "OPTIONS") return preflight(request, env);
+        return serveFeed(request, env, "content");
       }
 
       if (path.startsWith("/api/")) {
@@ -81,7 +96,11 @@ async function api(
   // How the browser must stretch a password before sending it. Asked for
   // before signing in, so it carries nothing about who has an account.
   if (path === "/api/kdf" && method === "GET") {
-    return json({ iterations: CLIENT_ITERATIONS, version: KDF_VERSION });
+    return json({
+      iterations: CLIENT_ITERATIONS,
+      version: KDF_VERSION,
+      siteUrl: env.SITE_URL,
+    });
   }
   if (path === "/api/me" && method === "GET") {
     const user = await currentUser(request, env);
@@ -109,6 +128,30 @@ async function api(
     const id = listingMatch[1];
     if (method === "PUT") return updateListing(request, env, who, id);
     if (method === "DELETE") return deleteListing(env, who, id);
+  }
+
+  if (path === "/api/overview" && method === "GET") return overview(env);
+
+  if (path === "/api/content" && method === "GET") return listContent(env);
+  if (path === "/api/content/reorder" && method === "POST") {
+    return reorderSections(request, env, who);
+  }
+  const sectionMatch = /^\/api\/content\/([a-z0-9-]+\.[a-zA-Z0-9-]+)(\/[a-z]+)?$/.exec(path);
+  if (sectionMatch) {
+    const id = sectionMatch[1];
+    const action = (sectionMatch[2] ?? "").slice(1);
+    if (!action && method === "PUT") return saveDraft(request, env, who, id);
+    if (action === "publish" && method === "POST") {
+      return publishSection(request, env, who, id);
+    }
+    if (action === "discard" && method === "POST") return discardDraft(env, who, id);
+    if (action === "visible" && method === "POST") {
+      return setVisible(request, env, who, id);
+    }
+    if (action === "history" && method === "GET") return sectionHistory(env, id);
+    if (action === "restore" && method === "POST") {
+      return restoreVersion(request, env, who, id);
+    }
   }
 
   if (path === "/api/media" && method === "GET") return listMedia(request, env);

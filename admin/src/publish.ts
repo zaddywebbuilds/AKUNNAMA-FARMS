@@ -62,15 +62,58 @@ export async function publish(env: Env): Promise<PublishResult> {
 
   const payload = JSON.stringify({ generatedAt: nowIso(), listings: visible });
 
-  await env.DB.prepare(
-    `INSERT INTO meta (key, value) VALUES ('feed', ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-  )
-    .bind(payload)
-    .run();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO meta (key, value) VALUES ('feed', ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    ).bind(payload),
+    env.DB.prepare(
+      `INSERT INTO meta (key, value) VALUES ('content', ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    ).bind(await buildContent(env)),
+  ]);
 
   const rebuild = await requestRebuild(env);
   return { feed: true, rebuild, count: visible.length };
+}
+
+/**
+ * The website's wording, as the site should render it.
+ *
+ * Only what has been published, and only sections that are switched on.
+ * A draft never appears here, which is the whole point of drafts.
+ */
+async function buildContent(env: Env): Promise<string> {
+  const { results } = await env.DB.prepare(
+    `SELECT id, page_slug, key, published, visible
+       FROM sections ORDER BY page_slug ASC, position ASC`,
+  ).all<{
+    id: string;
+    page_slug: string;
+    key: string;
+    published: string;
+    visible: number;
+  }>();
+
+  const pages: Record<string, Record<string, unknown>> = {};
+  const hidden: string[] = [];
+
+  for (const row of results ?? []) {
+    if (!row.visible) {
+      hidden.push(row.id);
+      continue;
+    }
+    let values: unknown = {};
+    try {
+      values = JSON.parse(row.published);
+    } catch {
+      values = {};
+    }
+    pages[row.page_slug] ??= {};
+    pages[row.page_slug][row.key] = values;
+  }
+
+  return JSON.stringify({ generatedAt: nowIso(), pages, hidden });
 }
 
 async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
@@ -109,9 +152,14 @@ async function requestRebuild(env: Env): Promise<PublishResult["rebuild"]> {
   return "queued";
 }
 
-/** Serves the feed to the website, from any of the addresses it runs on. */
-export async function serveFeed(request: Request, env: Env): Promise<Response> {
-  let row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
+/** Serves a published feed to the website, from any address it runs on. */
+export async function serveFeed(
+  request: Request,
+  env: Env,
+  key: "feed" | "content" = "feed",
+): Promise<Response> {
+  let row = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?`)
+    .bind(key)
     .first<{ value: string }>();
 
   // Nothing has been saved yet, which is what a database that was just
@@ -119,7 +167,8 @@ export async function serveFeed(request: Request, env: Env): Promise<Response> {
   // there are no animals.
   if (!row?.value) {
     await publish(env);
-    row = await env.DB.prepare(`SELECT value FROM meta WHERE key = 'feed'`)
+    row = await env.DB.prepare(`SELECT value FROM meta WHERE key = ?`)
+      .bind(key)
       .first<{ value: string }>();
   }
 
@@ -136,6 +185,10 @@ export async function serveFeed(request: Request, env: Env): Promise<Response> {
     headers.set("vary", "origin");
   }
 
-  const body = row?.value ?? JSON.stringify({ generatedAt: null, listings: [] });
+  const empty =
+    key === "content"
+      ? { generatedAt: null, pages: {}, hidden: [] }
+      : { generatedAt: null, listings: [] };
+  const body = row?.value ?? JSON.stringify(empty);
   return new Response(body, { headers });
 }

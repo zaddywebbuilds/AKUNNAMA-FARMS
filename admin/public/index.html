@@ -5,231 +5,292 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B3018">
-<title>Akunnama Farms editor</title>
+<title>Akunnama Farms Admin</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
-<!-- Sign in -->
+<!-- Icons, defined once and used by reference throughout. -->
+<svg class="sr" aria-hidden="true"><defs>
+  <g id="i-overview"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+  <g id="i-content"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 20h20"/></g>
+  <g id="i-livestock"><path d="M4 9V6l3 2h10l3-2v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M8 14v5M16 14v5"/></g>
+  <g id="i-enquiries"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></g>
+  <g id="i-reservations"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></g>
+  <g id="i-media"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 4 3 3-2 4 3"/></g>
+  <g id="i-settings"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.2A1.6 1.6 0 0 0 7.1 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.2A1.6 1.6 0 0 0 4.3 7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1Z"/></g>
+  <g id="i-person"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+  <g id="i-chevron"><path d="m9 6 6 6-6 6"/></g>
+  <g id="i-external"><path d="M14 4h6v6M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></g>
+  <g id="i-save"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></g>
+  <g id="i-eye"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g>
+  <g id="i-image"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 4 3 3-2 4 3"/></g>
+  <g id="i-upload"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></g>
+  <g id="i-trash"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13M9 7V4h6v3"/></g>
+  <g id="i-edit"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></g>
+  <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+  <g id="i-home"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></g>
+  <g id="i-leaf"><path d="M11 20A7 7 0 0 1 4 13c0-5 5-9 16-9 0 10-4 15-9 15Z"/><path d="M4 20c3-6 7-9 12-11"/></g>
+  <g id="i-search"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g>
+  <g id="i-price"><path d="M3 12V5a1 1 0 0 1 1-1h7l9 9-8 8-9-9Z"/><circle cx="7.5" cy="7.5" r="1.3"/></g>
+  <g id="i-shield"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6Z"/></g>
+  <g id="i-steps"><path d="M4 20h4v-5H4ZM10 20h4V9h-4ZM16 20h4V4h-4Z"/></g>
+  <g id="i-video"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/></g>
+  <g id="i-calendar"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></g>
+  <g id="i-truck"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g>
+  <g id="i-form"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g>
+  <g id="i-gallery"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></g>
+  <g id="i-question"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.6.2-1 .8-1 1.4v.4"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></g>
+  <g id="i-meat"><path d="M7 17a5 5 0 0 1 0-10c3 0 4-4 8-4s6 3 6 6-3 5-5 6-3 5-6 5a4 4 0 0 1-3-3Z"/></g>
+  <g id="i-box"><path d="m12 3 9 4.5v9L12 21 3 16.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></g>
+  <g id="i-phone"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3Z"/></g>
+  <g id="i-layers"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></g>
+  <g id="i-grip"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></g>
+  <g id="i-undo"><path d="M3 10h11a5 5 0 0 1 0 10H9"/><path d="m3 10 4-4M3 10l4 4"/></g>
+  <g id="i-history"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+</defs></svg>
+
+<!-- ============================ sign in ============================ -->
 <section id="signin" hidden>
   <div class="centred">
-    <p class="logo">Akunnama Farms<span>Website editor</span></p>
+    <p class="logo-in">
+      <img src="/mark.svg" alt="">
+      <b>AKUNNAMA FARMS</b>
+      <span>Website administration</span>
+    </p>
     <div id="signin-note"></div>
     <form id="signin-form" novalidate>
       <div class="field">
         <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="username"
-               inputmode="email" autocapitalize="off" spellcheck="false" required>
+        <input id="email" type="email" autocomplete="username" inputmode="email"
+               autocapitalize="off" spellcheck="false" required>
       </div>
       <div class="field">
         <label for="password">Password</label>
-        <input id="password" name="password" type="password"
-               autocomplete="current-password" required>
+        <input id="password" type="password" autocomplete="current-password" required>
       </div>
-      <button class="btn wide" type="submit">Sign in</button>
+      <button class="btn primary" type="submit" style="width:100%">Sign in</button>
     </form>
   </div>
 </section>
 
-<!-- The editor -->
-<section id="app" hidden>
-  <header class="bar">
-    <strong>Akunnama Farms</strong>
-    <span class="spacer"></span>
-    <button class="icon-btn" id="menu-button" type="button"
-            aria-label="Account and settings">&#9881;</button>
-  </header>
+<!-- ============================ the dashboard ============================ -->
+<div class="shell" id="app" hidden>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" id="tab-animals" aria-selected="true"
-            aria-controls="panel-animals">Animals</button>
-    <button role="tab" id="tab-pictures" aria-selected="false"
-            aria-controls="panel-pictures">Pictures</button>
-  </nav>
-
-  <main>
-    <div id="banner"></div>
-
-    <div id="panel-animals" role="tabpanel" aria-labelledby="tab-animals">
-      <button class="btn gold wide" id="add-listing" type="button">
-        Add an animal
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="/mark.svg" alt="">
+      <div class="name">AKUNNAMA<br>FARMS</div>
+      <span class="pill">ADMIN</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="who">
+      <span class="avatar"><svg><use href="#i-person"/></svg></span>
+      <span class="text"><b id="who-name">Farm Admin</b><span id="who-email"></span></span>
+      <button type="button" id="account-button" aria-label="Account and settings">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-chevron"/></svg>
       </button>
-      <div id="listing-list" style="margin-top:1rem"></div>
     </div>
+  </aside>
 
-    <div id="panel-pictures" role="tabpanel" aria-labelledby="tab-pictures" hidden>
-      <button class="btn gold wide" id="add-photo" type="button">Add a photo</button>
-      <input id="photo-input" type="file" accept="image/*" hidden multiple>
-      <p class="hint" id="storage-note" style="margin:.75rem 0 0"></p>
-      <div id="upload-progress" hidden>
-        <p class="note info" id="upload-text">Working...</p>
-        <div class="bar-progress"><i id="upload-bar"></i></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn icon burger" id="burger" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="grow">
+        <h1 id="screen-title">Overview</h1>
+        <p id="screen-sub"></p>
       </div>
-      <div id="media-list" style="margin-top:1rem"></div>
-    </div>
-  </main>
-</section>
+      <div class="tools" id="screen-tools"></div>
+    </header>
 
-<!-- Add or change an animal -->
-<dialog class="sheet" id="listing-sheet">
-  <form method="dialog" class="sheet-head">
-    <strong id="listing-sheet-title">Add an animal</strong>
-    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
-  </form>
-  <div class="sheet-body">
-    <div id="listing-note"></div>
-    <form id="listing-form" novalidate>
-      <div class="field">
-        <label for="l-title">Name
-          <span class="hint">What a buyer would call it, such as "Fulani White cow".</span>
-        </label>
-        <input id="l-title" type="text" maxlength="120" required>
+    <div id="banner" style="padding:0 1.75rem"></div>
+
+    <!-- Overview -->
+    <section class="screen" id="screen-overview">
+      <div class="stats" id="stats"></div>
+      <div class="card" style="margin-top:1.1rem">
+        <div class="card-head"><svg><use href="#i-plus"/></svg><span class="grow">Quick actions</span></div>
+        <div class="card-body"><div class="quick" id="quick"></div></div>
       </div>
+      <div class="card">
+        <div class="card-head"><svg><use href="#i-history"/></svg><span class="grow">Recent activity</span></div>
+        <div class="card-body"><div class="feed" id="activity"></div></div>
+      </div>
+    </section>
 
-      <div class="row">
-        <div class="field">
-          <label for="l-category">Kind</label>
-          <select id="l-category"></select>
+    <!-- Website content -->
+    <section class="screen" id="screen-content" hidden>
+      <div class="content-grid">
+        <div class="card">
+          <div class="card-head"><span class="grow">Pages / Sections</span></div>
+          <div class="pagelist" id="pagelist"></div>
         </div>
-        <div class="field">
-          <label for="l-status">Status</label>
-          <select id="l-status"></select>
+
+        <div id="editor-col">
+          <h2 class="panel-title" id="editor-title">Edit Homepage</h2>
+          <p class="panel-sub" id="editor-sub">Update the content, sections and visibility of your homepage.</p>
+          <div id="editor-note" style="margin-top:.9rem"></div>
+          <div id="editor" style="margin-top:.9rem"></div>
         </div>
-      </div>
 
-      <div class="field">
-        <label for="l-price">Price in naira
-          <span class="hint">Leave this empty and the website says "On enquiry".
-            Never put a price you are not ready to sell at.</span>
-        </label>
-        <input id="l-price" type="text" inputmode="numeric" maxlength="12"
-               placeholder="Empty means on enquiry">
-      </div>
-
-      <div class="field">
-        <label for="l-price-note">Words after the price
-          <span class="hint">Such as "per head" or "from". Leave empty if not needed.</span>
-        </label>
-        <input id="l-price-note" type="text" maxlength="60" placeholder="per head">
-      </div>
-
-      <div class="row">
-        <div class="field">
-          <label for="l-breed">Breed <span class="hint">Optional.</span></label>
-          <input id="l-breed" type="text" maxlength="80">
-        </div>
-        <div class="field">
-          <label for="l-size">Size <span class="hint">Optional.</span></label>
-          <input id="l-size" type="text" maxlength="80">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="l-note">Description
-          <span class="hint">A sentence or two. Say only what is true of this animal.</span>
-        </label>
-        <textarea id="l-note" maxlength="600"></textarea>
-      </div>
-
-      <div class="field">
-        <label>Picture</label>
-        <div class="picked">
-          <img id="l-image-preview" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-          <div style="flex:1">
-            <p class="hint" id="l-image-label" style="margin:0 0 .5rem">
-              No picture chosen yet.
-            </p>
-            <button class="btn secondary" id="choose-image" type="button">
-              Choose a picture
-            </button>
+        <div class="preview-col">
+          <div class="card">
+            <div class="card-head">
+              <svg><use href="#i-eye"/></svg>
+              <span class="grow">Preview</span>
+              <span class="panel-sub" style="margin:0;font-size:.78rem" id="preview-note">Your changes, as they will look</span>
+            </div>
+            <div class="card-body preview-body"><div class="site" id="preview"></div></div>
           </div>
         </div>
       </div>
+    </section>
 
+    <!-- Livestock -->
+    <section class="screen" id="screen-livestock" hidden>
+      <div id="listing-list"></div>
+    </section>
+
+    <!-- Media library -->
+    <section class="screen" id="screen-media" hidden>
+      <input id="photo-input" type="file" accept="image/*" hidden multiple>
+      <div id="upload-progress" hidden><p class="note info" id="upload-text">Working...</p></div>
+      <p class="panel-sub" id="storage-note"></p>
+      <div id="media-list" style="margin-top:1rem"></div>
+    </section>
+
+    <!-- Enquiries, reservations, settings: next in the build -->
+    <section class="screen" id="screen-enquiries" hidden>
+      <div class="card"><div class="card-body"><p class="empty" id="enquiries-empty"></p></div></div>
+    </section>
+    <section class="screen" id="screen-reservations" hidden>
+      <div class="card"><div class="card-body"><p class="empty" id="reservations-empty"></p></div></div>
+    </section>
+    <section class="screen" id="screen-settings" hidden>
+      <div class="card"><div class="card-body"><p class="empty" id="settings-empty"></p></div></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============================ dialogs ============================ -->
+
+<dialog id="listing-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow" id="listing-sheet-title">Add an animal</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:72vh;overflow:auto">
+    <div id="listing-note"></div>
+    <form id="listing-form" novalidate>
       <div class="field">
-        <label for="l-hidden" style="display:flex;gap:.6rem;align-items:center">
-          <input id="l-hidden" type="checkbox" style="width:24px;height:24px;min-height:0">
-          <span>Hide from the website
-            <span class="hint">Keeps it here without showing it to buyers.</span>
-          </span>
+        <label for="l-title">Name <span class="req">*</span>
+          <span class="hint">What a buyer would call it, such as "Fulani White cow".</span></label>
+        <input id="l-title" type="text" maxlength="120" required>
+      </div>
+      <div class="two">
+        <div class="field"><label for="l-category">Kind</label><select id="l-category"></select></div>
+        <div class="field"><label for="l-status">Status</label><select id="l-status"></select></div>
+      </div>
+      <div class="field">
+        <label for="l-price">Price in naira
+          <span class="hint">Leave empty and the website says "On enquiry". Never put a price you are not ready to sell at.</span></label>
+        <input id="l-price" type="text" inputmode="numeric" maxlength="12" placeholder="Empty means on enquiry">
+      </div>
+      <div class="field">
+        <label for="l-price-note">Words after the price <span class="hint">Such as "per head". Optional.</span></label>
+        <input id="l-price-note" type="text" maxlength="60" placeholder="per head">
+      </div>
+      <div class="two">
+        <div class="field"><label for="l-breed">Breed <span class="hint">Optional.</span></label><input id="l-breed" type="text" maxlength="80"></div>
+        <div class="field"><label for="l-size">Size <span class="hint">Optional.</span></label><input id="l-size" type="text" maxlength="80"></div>
+      </div>
+      <div class="field">
+        <label for="l-note">Description <span class="hint">Say only what is true of this animal.</span></label>
+        <textarea id="l-note" maxlength="600"></textarea>
+      </div>
+      <div class="field">
+        <label>Picture <span class="req">*</span></label>
+        <div class="imagebox">
+          <div class="frame"><img id="l-image-preview" alt=""></div>
+          <div class="row"><button class="btn" id="choose-image" type="button">
+            <svg><use href="#i-image"/></svg>Choose a picture</button></div>
+          <p class="note" id="l-image-label" style="all:unset;font-size:.78rem;color:var(--muted)">No picture chosen yet.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label style="display:flex;gap:.6rem;align-items:center">
+          <input id="l-hidden" type="checkbox" style="width:22px;height:22px;min-height:0">
+          <span>Keep as a draft <span class="hint">Saved here, not shown on the website.</span></span>
         </label>
       </div>
-
-      <div class="actions">
-        <button class="btn gold" type="submit" id="l-save">Save</button>
+      <div class="tools" style="display:flex;gap:.6rem">
+        <button class="btn primary" type="submit" id="l-save" style="flex:1">Save</button>
         <button class="btn danger" type="button" id="l-delete" hidden>Delete</button>
       </div>
     </form>
   </div>
 </dialog>
 
-<!-- Choose a picture -->
-<dialog class="sheet" id="picker-sheet">
-  <form method="dialog" class="sheet-head">
-    <strong>Choose a picture</strong>
-    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+<dialog id="picker-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Choose a picture</span>
+    <button class="btn small" value="cancel">Close</button>
   </form>
-  <div class="sheet-body">
-    <div class="field">
-      <label for="picker-source">Where from</label>
-      <select id="picker-source">
-        <option value="library">Photos already on the website</option>
-        <option value="uploads">Photos you have added</option>
-      </select>
+  <div class="card-body" style="max-height:72vh;overflow:auto">
+    <div class="two">
+      <div class="field"><label for="picker-source">Where from</label>
+        <select id="picker-source">
+          <option value="library">Photos already on the website</option>
+          <option value="uploads">Photos you have added</option>
+        </select></div>
+      <div class="field" id="picker-category-field"><label for="picker-category">Kind</label>
+        <select id="picker-category"></select></div>
     </div>
-    <div class="field" id="picker-category-field">
-      <label for="picker-category">Kind</label>
-      <select id="picker-category"></select>
-    </div>
-    <div class="grid" id="picker-grid"></div>
-    <div class="actions">
-      <button class="btn gold wide" type="button" id="picker-use">Use this picture</button>
-    </div>
+    <div id="picker-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.55rem"></div>
+    <button class="btn primary" type="button" id="picker-use" style="width:100%;margin-top:1rem">Use this picture</button>
   </div>
 </dialog>
 
-<!-- Details of an uploaded file -->
-<dialog class="sheet" id="media-sheet">
-  <form method="dialog" class="sheet-head">
-    <strong>Picture</strong>
-    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+<dialog id="media-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Picture</span>
+    <button class="btn small" value="cancel">Close</button>
   </form>
-  <div class="sheet-body">
+  <div class="card-body" style="max-height:72vh;overflow:auto">
     <div id="media-note"></div>
-    <div id="media-preview" style="text-align:center;margin:0 0 1rem"></div>
-    <dl id="media-facts" style="margin:0 0 1rem;color:var(--muted);font-size:.9rem"></dl>
-    <button class="btn danger wide" type="button" id="media-delete">
-      Delete this file
-    </button>
+    <div id="media-preview" style="text-align:center;margin-bottom:1rem"></div>
+    <dl id="media-facts" style="margin:0 0 1rem;color:var(--muted);font-size:.85rem"></dl>
+    <button class="btn danger" type="button" id="media-delete" style="width:100%">Delete this file</button>
   </div>
 </dialog>
 
-<!-- Account -->
-<dialog class="sheet" id="account-sheet">
-  <form method="dialog" class="sheet-head">
-    <strong>Your account</strong>
-    <button class="icon-btn" value="cancel" aria-label="Close">&#10005;</button>
+<dialog id="account-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Your account</span>
+    <button class="btn small" value="cancel">Close</button>
   </form>
-  <div class="sheet-body">
-    <p id="account-who" style="font-weight:700"></p>
+  <div class="card-body">
+    <p id="account-who" style="font-weight:700;margin-bottom:.8rem"></p>
     <div id="account-note"></div>
     <form id="password-form" novalidate>
-      <div class="field">
-        <label for="p-current">Current password</label>
-        <input id="p-current" type="password" autocomplete="current-password" required>
-      </div>
-      <div class="field">
-        <label for="p-next">New password
-          <span class="hint">At least 10 characters.</span>
-        </label>
-        <input id="p-next" type="password" autocomplete="new-password" required>
-      </div>
-      <button class="btn wide" type="submit">Change password</button>
+      <div class="field"><label for="p-current">Current password</label>
+        <input id="p-current" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="p-next">New password <span class="hint">At least 10 characters.</span></label>
+        <input id="p-next" type="password" autocomplete="new-password" required></div>
+      <button class="btn primary" type="submit" style="width:100%">Change password</button>
     </form>
-    <div class="actions">
-      <button class="btn secondary wide" type="button" id="sign-out">Sign out</button>
-    </div>
+    <button class="btn" type="button" id="sign-out" style="width:100%;margin-top:.7rem">Sign out</button>
   </div>
+</dialog>
+
+<dialog id="history-sheet">
+  <form method="dialog" class="card-head">
+    <span class="grow">Earlier versions</span>
+    <button class="btn small" value="cancel">Close</button>
+  </form>
+  <div class="card-body" style="max-height:72vh;overflow:auto"><div id="history-list"></div></div>
 </dialog>
 
 <script src="/app.js" type="module"></script>

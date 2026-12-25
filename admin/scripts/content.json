@@ -1,0 +1,125 @@
+{
+  "pages": [
+    { "slug": "home", "name": "Home", "path": "/", "position": 10 },
+    { "slug": "about", "name": "About us", "path": "/about/", "position": 20 },
+    { "slug": "livestock", "name": "Livestock pages", "path": "/livestock/", "position": 30 },
+    { "slug": "fresh-meat", "name": "Fresh meat", "path": "/fresh-meat/", "position": 40 },
+    { "slug": "bulk-orders", "name": "Bulk orders", "path": "/bulk-orders/", "position": 50 },
+    { "slug": "delivery", "name": "Delivery", "path": "/delivery/", "position": 60 },
+    { "slug": "keeping", "name": "Buy now, collect later", "path": "/keeping/", "position": 70 },
+    { "slug": "faqs", "name": "FAQs", "path": "/#faqs", "position": 80 },
+    { "slug": "contact", "name": "Contact", "path": "/contact/", "position": 90 },
+    { "slug": "footer", "name": "Footer", "path": "/", "position": 100 }
+  ],
+
+  "fieldSets": {
+    "hero": [
+      { "key": "headline", "label": "Headline", "type": "text", "max": 70, "required": true,
+        "hint": "The first thing a visitor reads. Keep it short." },
+      { "key": "description", "label": "Description", "type": "textarea", "max": 200, "required": true },
+      { "key": "ctaLabel", "label": "Button label", "type": "text", "max": 40, "required": true },
+      { "key": "ctaHref", "label": "Button goes to", "type": "link", "required": true },
+      { "key": "image", "label": "Hero image", "type": "image",
+        "hint": "Shown beside the headline. Nothing is cropped, so any shape works." }
+    ],
+    "heading": [
+      { "key": "eyebrow", "label": "Small label above the heading", "type": "text", "max": 40 },
+      { "key": "title", "label": "Heading", "type": "text", "max": 90, "required": true },
+      { "key": "lede", "label": "Introduction", "type": "textarea", "max": 400 }
+    ]
+  },
+
+  "sections": {
+    "home": [
+      { "key": "hero", "name": "Hero section", "icon": "image", "optional": false, "fields": "hero",
+        "hint": "The top of the homepage.",
+        "values": {
+          "headline": "Find the Right Livestock.",
+          "description": "Cattle, goats and pigs. Direct from our farm in Abia State.",
+          "ctaLabel": "Browse Livestock",
+          "ctaHref": "/marketplace",
+          "image": { "kind": "site", "src": "/assets/hero/hero-scene-920.webp", "alt": "Cattle, goats and pigs at Akunnama Farms" }
+        } },
+      { "key": "categories", "name": "Livestock categories", "icon": "livestock", "fields": "heading",
+        "hint": "Showcase your available cattle, goats and pigs.",
+        "values": {
+          "eyebrow": "",
+          "title": "Explore Our Livestock",
+          "lede": "From a single animal to a bulk order, find livestock for your household, your special occasion or your business."
+        } },
+      { "key": "story", "name": "Farm story", "icon": "leaf", "fields": "heading",
+        "hint": "Share the story behind Akunnama Farms.",
+        "values": { "eyebrow": "Our story", "title": "Bridging the Gap. Delivering Greater Value.", "lede": "" } },
+      { "key": "available", "name": "Looking for something specific", "icon": "search", "fields": "heading",
+        "hint": "Invites a buyer to say what they need.",
+        "values": { "eyebrow": "Available livestock", "title": "Looking for Something Specific?", "lede": "" } },
+      { "key": "pricing", "name": "Pricing", "icon": "price", "fields": "heading",
+        "hint": "How the farm talks about price.",
+        "values": { "eyebrow": "Pricing", "title": "Quality Livestock. Prices That Make Sense.", "lede": "" } },
+      { "key": "why", "name": "Why buy from us", "icon": "shield", "fields": "heading",
+        "hint": "The reasons to trust the farm.",
+        "values": { "eyebrow": "Why buy from us", "title": "Make Your Next Livestock Purchase With Confidence", "lede": "" } },
+      { "key": "steps", "name": "How it works", "icon": "steps", "fields": "heading",
+        "hint": "The four steps of buying.",
+        "values": { "eyebrow": "How it works", "title": "Buying From Akunnama Farms Is Simple", "lede": "" } },
+      { "key": "founder", "name": "Founder", "icon": "person", "fields": "heading",
+        "hint": "Introduce the founder and farm vision.",
+        "values": { "eyebrow": "Leadership", "title": "Meet the Woman Behind Akunnama Farms", "lede": "" } },
+      { "key": "farmLife", "name": "Farm life video", "icon": "video", "fields": "heading",
+        "hint": "The farm's own footage.",
+        "values": { "eyebrow": "Our own footage", "title": "Real Animals. Real People. Real Farm Life.", "lede": "" } },
+      { "key": "reservations", "name": "Reservations", "icon": "calendar", "fields": "heading",
+        "hint": "Encourages booking ahead for occasions.",
+        "values": { "eyebrow": "Reservations", "title": "Planning a Special Occasion? Don't Leave It Until the Last Minute.", "lede": "" } },
+      { "key": "delivery", "name": "Delivery", "icon": "truck", "fields": "heading",
+        "hint": "Explain your delivery options and coverage.",
+        "values": { "eyebrow": "Delivery", "title": "Serving Customers Across Southeastern Nigeria and Port Harcourt", "lede": "" } },
+      { "key": "request", "name": "Tell us what you need", "icon": "form", "fields": "heading",
+        "hint": "The enquiry form on the homepage.",
+        "values": { "eyebrow": "Start here", "title": "Tell Us What You're Looking For", "lede": "" } },
+      { "key": "gallery", "name": "Gallery preview", "icon": "gallery", "fields": "heading",
+        "hint": "A few photographs, linking to the full gallery.",
+        "values": { "eyebrow": "Gallery", "title": "A Closer Look at Our Farm", "lede": "" } },
+      { "key": "faqs", "name": "FAQs", "icon": "question", "fields": "heading",
+        "hint": "Answer common questions from customers.",
+        "values": { "eyebrow": "Questions", "title": "Before You Buy", "lede": "" } }
+    ],
+    "about": [
+      { "key": "intro", "name": "Page heading", "icon": "image", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "About", "title": "Our Farm and Our Story", "lede": "" } }
+    ],
+    "livestock": [
+      { "key": "intro", "name": "Page heading", "icon": "livestock", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Livestock", "title": "Cattle, Goats, Pigs and Rams", "lede": "" } }
+    ],
+    "fresh-meat": [
+      { "key": "intro", "name": "Page heading", "icon": "meat", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Fresh meat", "title": "Fresh Meat, Butchered to Order", "lede": "" } }
+    ],
+    "bulk-orders": [
+      { "key": "intro", "name": "Page heading", "icon": "box", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Bulk orders", "title": "Livestock in Quantity", "lede": "" } }
+    ],
+    "delivery": [
+      { "key": "intro", "name": "Page heading", "icon": "truck", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Delivery", "title": "Getting Your Animal to You", "lede": "" } }
+    ],
+    "keeping": [
+      { "key": "intro", "name": "Page heading", "icon": "calendar", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Buy now, collect later", "title": "We Keep Your Animal at the Farm", "lede": "" } }
+    ],
+    "faqs": [
+      { "key": "intro", "name": "Heading", "icon": "question", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Questions", "title": "Before You Buy", "lede": "" } }
+    ],
+    "contact": [
+      { "key": "intro", "name": "Page heading", "icon": "phone", "optional": false, "fields": "heading",
+        "values": { "eyebrow": "Contact", "title": "Talk to Akunnama Farms", "lede": "" } }
+    ],
+    "footer": [
+      { "key": "blurb", "name": "Footer wording", "icon": "layers", "optional": false, "fields": "heading",
+        "hint": "The short paragraph beneath the logo.",
+        "values": { "eyebrow": "", "title": "Akunnama Farms", "lede": "Quality livestock, direct from our farm in Umuajuju Village, Isiala Ngwa South, Abia State." } }
+    ]
+  }
+}

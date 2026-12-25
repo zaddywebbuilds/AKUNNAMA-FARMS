@@ -24,7 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy-policy", priority: 0.2 },
   ];
   return routes.map((r) => ({
-    url: `${site.url}${r.path}`,
+    // Trailing slash, because the site is built with trailingSlash and
+    // every page says so in its own canonical tag. Listing the address
+    // without it points search engines at a redirect, which turns up in
+    // Search Console as a page full of warnings about pages that are fine.
+    url: `${site.url}${r.path}${r.path.endsWith("/") ? "" : "/"}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: r.priority,

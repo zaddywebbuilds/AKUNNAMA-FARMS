@@ -11,7 +11,7 @@ import { placements } from "@/content/placements";
 import { location, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Fresh Meat Supply in Abia State | Homes, Events & Businesses",
+  title: "Fresh Meat Supply in Abia State",
   description:
     "Fresh meat supply from Akunnama Farms in Abia State, alongside live animals. Enquire about meat for your household, your event or your business.",
   alternates: { canonical: "/fresh-meat" },

@@ -32,7 +32,7 @@ const meta: Record<string, { title: string; description: string }> = {
       "Goats and rams for sale from Akunnama Farms in Abia State, for consumption, ceremonies and resale. Message the farm for current availability and prices.",
   },
   pigs: {
-    title: "Pigs for Sale in Abia State | Pig Farm in Isiala Ngwa South",
+    title: "Pigs for Sale in Abia State",
     description:
       "Pigs raised at Akunnama Farms in Abia State. See our pens, ask about available pigs and piglets, and buy direct from the farm.",
   },

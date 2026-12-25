@@ -9,7 +9,7 @@ import { placements } from "@/content/placements";
 import { founder, location, site, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Our Farm & Story | Livestock Farm in Isiala Ngwa South, Abia State",
+  title: "Our Story, a Livestock Farm in Abia State",
   description:
     "Akunnama Farms was founded in July 2025 by Alozie Akudo Clementina to connect northern livestock sources with buyers across southeastern Nigeria.",
   alternates: { canonical: "/about" },

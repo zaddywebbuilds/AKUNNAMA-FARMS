@@ -13,7 +13,7 @@ import { placements } from "@/content/placements";
 import { waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Bulk Livestock Supply in Abia State | Events & Businesses",
+  title: "Bulk Livestock Supply in Abia State",
   description:
     "Bulk livestock supply from Akunnama Farms in Abia State for ceremonies, restaurants, hotels, butchers and traders. Request a quotation for cattle, goats or pigs.",
   alternates: { canonical: "/bulk-orders" },

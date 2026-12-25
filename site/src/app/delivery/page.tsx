@@ -13,7 +13,7 @@ import { placements } from "@/content/placements";
 import { deliveryAreas, deliveryNote, location, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Livestock Delivery Across Southeastern Nigeria",
+  title: "Livestock Delivery, Southeast Nigeria",
   description:
     "Akunnama Farms arranges livestock delivery across Abia, Imo, Anambra, Enugu and Ebonyi states, and to Port Harcourt. Request a delivery quote for your location.",
   alternates: { canonical: "/delivery" },

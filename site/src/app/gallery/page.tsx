@@ -12,7 +12,7 @@ import { waLink } from "@/config/site";
 import { mediaEnquiry } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
-  title: "Gallery | Photographs & Video from Akunnama Farms",
+  title: "Photographs & Video from the Farm",
   description:
     "Photographs and video from Akunnama Farms in Abia State: cattle, goats, pigs, the farm and the people who run it. All original media from the farm.",
   alternates: { canonical: "/gallery" },

@@ -11,7 +11,7 @@ import { placements } from "@/content/placements";
 import { waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Livestock Marketplace | Buy Cattle, Goats & Pigs in Abia State",
+  title: "Buy Cattle, Goats & Pigs in Abia State",
   description:
     "Browse the livestock we keep at Akunnama Farms in Abia State. Every listing opens a direct conversation with the farm about availability and price.",
   alternates: { canonical: "/marketplace" },

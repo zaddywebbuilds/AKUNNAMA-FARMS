@@ -12,9 +12,9 @@ import { placements } from "@/content/placements";
 import { deliveryAreas, location, payment, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Buy Now, Collect Later | We Keep Your Animal at the Farm",
+  title: "Buy Now, Collect Later",
   description:
-    "Buy a cow, goat or ram from Akunnama Farms in Abia State and leave it with us. We feed and keep it free for up to twelve months, and if anything happens to it we replace it at our own cost.",
+    "Buy a cow, goat or ram from Akunnama Farms in Abia State and leave it with us. We feed and keep it free for up to twelve months, at no cost to you.",
   alternates: { canonical: "/keeping" },
   ...socialCard("keeping"),
 };

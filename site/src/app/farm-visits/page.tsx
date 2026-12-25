@@ -9,7 +9,7 @@ import { placements } from "@/content/placements";
 import { contact, location, telLink, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Visit the Farm & Inspect the Livestock | Akunnama Farms",
+  title: "Visit the Farm & See the Livestock",
   description:
     "Customers are welcome to visit Akunnama Farms in Isiala Ngwa South, Abia State, inspect the available livestock and speak to the team before buying.",
   alternates: { canonical: "/farm-visits" },

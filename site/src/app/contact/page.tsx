@@ -9,7 +9,7 @@ import { placements } from "@/content/placements";
 import { contact, location, telLink, waLink } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact Akunnama Farms | Livestock Enquiries, Abia State",
+  title: "Contact Us, Livestock Enquiries",
   description:
     "Contact Akunnama Farms in Umuajuju Village, Isiala Ngwa South, Abia State. WhatsApp or call the farm about cattle, goats, pigs, meat supply and bulk orders.",
   alternates: { canonical: "/contact" },

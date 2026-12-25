@@ -4,6 +4,8 @@ import {
   KDF_VERSION,
   currentUser,
   handleLogin,
+  handleNewRecoveryCode,
+  handleRecover,
   handleLogout,
   handlePasswordChange,
   requireUser,
@@ -93,6 +95,7 @@ async function api(
   // Open routes.
   if (path === "/api/login" && method === "POST") return handleLogin(request, env);
   if (path === "/api/logout" && method === "POST") return handleLogout(request, env);
+  if (path === "/api/recover" && method === "POST") return handleRecover(request, env);
   // How the browser must stretch a password before sending it. Asked for
   // before signing in, so it carries nothing about who has an account.
   if (path === "/api/kdf" && method === "GET") {
@@ -114,6 +117,9 @@ async function api(
 
   if (path === "/api/password" && method === "POST") {
     return handlePasswordChange(request, env, who);
+  }
+  if (path === "/api/recovery-code" && method === "POST") {
+    return handleNewRecoveryCode(env, who);
   }
 
   if (path === "/api/listings") {

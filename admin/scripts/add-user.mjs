@@ -59,6 +59,19 @@ async function deriveKey(address, password) {
   return b64(new Uint8Array(bits));
 }
 
+/**
+ * Twenty characters of randomness, in five readable groups. The alphabet
+ * leaves out anything misread off paper: no O against 0, no I or L
+ * against 1. This is how she gets back in if she forgets her password,
+ * because nothing here can send her an email.
+ */
+function makeRecoveryCode() {
+  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]);
+  return [0, 4, 8, 12, 16].map((i) => chars.slice(i, i + 4).join("")).join("-");
+}
+
 /** Readable out loud over the phone, and still hard to guess. */
 function makePassword() {
   const words = [
@@ -78,6 +91,23 @@ const password = makePassword();
 const address = email.trim().toLowerCase();
 const dk = await deriveKey(address, password);
 
+const recoveryCode = makeRecoveryCode();
+const recoverySalt = crypto.getRandomValues(new Uint8Array(16));
+const recoveryHash = b64(
+  new Uint8Array(
+    await crypto.subtle.digest(
+      "SHA-256",
+      (() => {
+        const text = new TextEncoder().encode(recoveryCode.replace(/-/g, ""));
+        const joined = new Uint8Array(recoverySalt.length + text.length);
+        joined.set(recoverySalt, 0);
+        joined.set(text, recoverySalt.length);
+        return joined;
+      })(),
+    ),
+  ),
+);
+
 const saltBytes = crypto.getRandomValues(new Uint8Array(16));
 const dkBytes = Buffer.from(dk, "base64");
 const combined = new Uint8Array(saltBytes.length + dkBytes.length);
@@ -87,13 +117,20 @@ const hash = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", combined))
 const salt = b64(saltBytes);
 
 const quote = (value) => `'${String(value).replace(/'/g, "''")}'`;
-const sql = `INSERT INTO users (email, name, salt, hash, iterations, created_at)
-VALUES (${quote(address)}, ${quote(name)}, ${quote(salt)}, ${quote(hash)}, ${CLIENT_ITERATIONS}, ${quote(new Date().toISOString())})
+const sql = `INSERT INTO users
+  (email, name, salt, hash, iterations, created_at,
+   recovery_salt, recovery_hash, recovery_set_at)
+VALUES (${quote(address)}, ${quote(name)}, ${quote(salt)}, ${quote(hash)},
+  ${CLIENT_ITERATIONS}, ${quote(new Date().toISOString())},
+  ${quote(b64(recoverySalt))}, ${quote(recoveryHash)}, ${quote(new Date().toISOString())})
 ON CONFLICT(email) DO UPDATE SET
   name = excluded.name,
   salt = excluded.salt,
   hash = excluded.hash,
-  iterations = excluded.iterations;
+  iterations = excluded.iterations,
+  recovery_salt = excluded.recovery_salt,
+  recovery_hash = excluded.recovery_hash,
+  recovery_set_at = excluded.recovery_set_at;
 DELETE FROM sessions WHERE email = ${quote(address)};`;
 
 /**
@@ -128,7 +165,14 @@ const credentials = [
   `  Email     ${address}`,
   `  Password  ${password}`,
   "",
-  "This password is not stored anywhere and cannot be shown again.",
+  `  Recovery code  ${recoveryCode}`,
+  "",
+  "The recovery code is how she gets back in if she forgets the password.",
+  "Nothing here can send her an email, so this is the way back. She should",
+  "keep it somewhere safe and away from the phone she signs in with. Using",
+  "it sets a new password and issues a fresh code.",
+  "",
+  "Neither of these is stored anywhere and neither can be shown again.",
   "Hand it over in person or by voice, not by email or WhatsApp, and have",
   "her change it from the gear icon in the editor once she is signed in.",
   "Then delete this file.",

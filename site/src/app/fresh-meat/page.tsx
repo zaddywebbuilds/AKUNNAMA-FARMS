@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
@@ -34,8 +35,8 @@ export default function FreshMeatPage() {
   return (
     <>
       <PageHero
-        eyebrow="Fresh meat supply"
-        title="Fresh Meat Supply for Homes, Events and Businesses"
+        eyebrow={copy("fresh-meat", "intro", "eyebrow", "Fresh meat supply")}
+        title={copy("fresh-meat", "intro", "title", "Fresh Meat Supply for Homes, Events and Businesses")}
         lede="Akunnama Farms sells fresh meat as well as live animals. Tell us what you need and we will discuss availability and pricing with you."
         imageId={p.hero}
         crumbs={[{ name: "Fresh Meat", href: "/fresh-meat" }]}

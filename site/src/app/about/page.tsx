@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
@@ -44,8 +45,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our farm"
-        title="Born From an Opportunity to Bring People and Livestock Together"
+        eyebrow={copy("about", "intro", "eyebrow", "Our farm")}
+        title={copy("about", "intro", "title", "Born From an Opportunity to Bring People and Livestock Together")}
         lede={`Founded by ${founder.name} in ${site.established}, Akunnama Farms connects northern livestock sources with buyers across southeastern Nigeria.`}
         imageId={p.hero}
         crumbs={[{ name: "Our Farm", href: "/about" }]}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
@@ -102,8 +103,8 @@ export default function KeepingPage() {
     <>
       <FaqSchema faqs={faqs} />
       <PageHero
-        eyebrow="Buy now, collect later"
-        title="Buy Your Animal Now. We Will Keep It for You."
+        eyebrow={copy("keeping", "intro", "eyebrow", "Buy now, collect later")}
+        title={copy("keeping", "intro", "title", "Buy Your Animal Now. We Will Keep It for You.")}
         lede="Pick your animal and pay for it today. We keep it here, fed and cared for, free of charge for up to twelve months, until the day you want it."
         imageId={p.hero}
         crumbs={[{ name: "Buy Now, Collect Later", href: "/keeping" }]}

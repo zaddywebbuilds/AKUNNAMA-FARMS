@@ -7,6 +7,7 @@ import {
   telLink,
   waLink,
 } from "@/config/site";
+import { copy } from "@/content/managed";
 import { WhatsAppIcon } from "./Button";
 import { SocialLinks } from "./SocialLinks";
 import { ProvenanceNote } from "./ProvenanceNote";
@@ -35,7 +36,7 @@ export function Footer() {
                 {site.name}
               </p>
               <p className="text-[0.7rem] uppercase tracking-[0.2em] text-gold">
-                {site.tagline}
+                {copy("footer", "blurb", "title", site.tagline)}
               </p>
             </div>
           </div>
@@ -152,7 +153,7 @@ export function Footer() {
           <p>
             &copy; {year} {site.legalName}. All rights reserved.
           </p>
-          <p>{site.strapline}.</p>
+          <p>{copy("footer", "blurb", "lede", `${site.strapline}.`)}</p>
         </div>
       </div>
     </footer>

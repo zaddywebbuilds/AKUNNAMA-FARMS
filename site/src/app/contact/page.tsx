@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
@@ -20,8 +21,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
-        title="Talk to the Farm"
+        eyebrow={copy("contact", "intro", "eyebrow", "Contact")}
+        title={copy("contact", "intro", "title", "Talk to the Farm")}
         lede="Message or call and you reach the people who keep these animals. Tell us what you need and we will tell you what we have."
         imageId={placements.contact.hero}
         crumbs={[{ name: "Contact", href: "/contact" }]}

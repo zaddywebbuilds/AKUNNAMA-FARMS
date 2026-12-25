@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
@@ -26,8 +27,8 @@ export default function BulkSupplyPage() {
     <>
       <FaqSchema faqs={bulkFaqs} />
       <PageHero
-        eyebrow="Bulk & commercial supply"
-        title="Livestock Supply for Businesses and Occasions"
+        eyebrow={copy("bulk-orders", "intro", "eyebrow", "Bulk & commercial supply")}
+        title={copy("bulk-orders", "intro", "title", "Livestock Supply for Businesses and Occasions")}
         lede="Ceremonies, restaurants, hotels, butchers, meat retailers and traders. Tell us the quantity, the size and the date, and we will quote you."
         imageId={p.hero}
         crumbs={[{ name: "Bulk Supply", href: "/bulk-orders" }]}

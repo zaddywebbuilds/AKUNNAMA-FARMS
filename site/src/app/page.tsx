@@ -18,6 +18,7 @@ import { categories, stockCategories, categoryBySlug } from "@/content/livestock
 import { generalFaqs } from "@/content/faqs";
 import { placements } from "@/content/placements";
 import { asset } from "@/lib/asset";
+import { copy, shown } from "@/content/managed";
 import {
   contact,
   deliveryAreas,
@@ -50,18 +51,23 @@ export default function HomePage() {
       <Curve from="var(--color-ivory)" />
 
       {/* B + C. Livestock categories and the service bar */}
+      {shown("home", "categories") && (
       <Section tone="ivory" className="pb-8 pt-5 md:pb-11">
         <div className="wrap-wide">
           <div className="flex items-center justify-center gap-4 md:gap-6">
             <span aria-hidden="true" className="h-px max-w-[9rem] flex-1 bg-gold/60" />
             <h2 className="text-center font-display text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-none text-forest">
-              Explore Our Livestock
+              {copy("home", "categories", "title", "Explore Our Livestock")}
             </h2>
             <span aria-hidden="true" className="h-px max-w-[9rem] flex-1 bg-gold/60" />
           </div>
           <p className="mx-auto mt-4 max-w-2xl text-center text-[0.98rem] leading-relaxed text-deep/70">
-            From a single animal to a bulk order, find livestock for your
-            household, your special occasion or your business.
+            {copy(
+              "home",
+              "categories",
+              "lede",
+              "From a single animal to a bulk order, find livestock for your household, your special occasion or your business.",
+            )}
           </p>
 
           <div className="mt-6 grid gap-5 md:mt-10 lg:grid-cols-3">
@@ -107,14 +113,16 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* D. Brand story */}
+      {shown("home", "story") && (
       <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="reveal">
             <SectionHead
-              eyebrow="Our story"
-              title="Bridging the Gap. Delivering Greater Value."
+              eyebrow={copy("home", "story", "eyebrow", "Our story")}
+              title={copy("home", "story", "title", "Bridging the Gap. Delivering Greater Value.")}
             />
             <div className="lede mt-6 space-y-5 text-deep/75">
               <p>
@@ -148,14 +156,16 @@ export default function HomePage() {
           />
         </div>
       </Section>
+      )}
 
       {/* E. What is available */}
+      {shown("home", "available") && (
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead
-              eyebrow="Available livestock"
-              title="Looking for Something Specific?"
+              eyebrow={copy("home", "available", "eyebrow", "Available livestock")}
+              title={copy("home", "available", "title", "Looking for Something Specific?")}
               lede="Tell us the type, size and quantity you need. We will send pictures of what we have and the price for each one."
             />
             <Button href="/marketplace" variant="outline" className="shrink-0">
@@ -191,15 +201,17 @@ export default function HomePage() {
           </p>
         </div>
       </Section>
+      )}
 
       {/* F. Affordability */}
+      {shown("home", "pricing") && (
       <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <SectionHead
               tone="light"
-              eyebrow="Pricing"
-              title="Quality Livestock. Prices That Make Sense."
+              eyebrow={copy("home", "pricing", "eyebrow", "Pricing")}
+              title={copy("home", "pricing", "title", "Quality Livestock. Prices That Make Sense.")}
               lede="Buying livestock should not mean paying more than you need to. Our pricing is based on the size of the animal you choose."
             />
             <p className="mt-5 leading-relaxed text-ivory/75">
@@ -226,14 +238,16 @@ export default function HomePage() {
           />
         </div>
       </Section>
+      )}
 
       {/* G. Why buy here */}
+      {shown("home", "why") && (
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             align="center"
-            eyebrow="Why buy from us"
-            title="Make Your Next Livestock Purchase With Confidence"
+            eyebrow={copy("home", "why", "eyebrow", "Why buy from us")}
+            title={copy("home", "why", "title", "Make Your Next Livestock Purchase With Confidence")}
             lede="These are the things buyers ask us before they pay, and where each one stands."
           />
           <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -276,13 +290,15 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* H. Purchase process */}
+      {shown("home", "steps") && (
       <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
-            eyebrow="How it works"
-            title="Buying From Akunnama Farms Is Simple"
+            eyebrow={copy("home", "steps", "eyebrow", "How it works")}
+            title={copy("home", "steps", "title", "Buying From Akunnama Farms Is Simple")}
             lede="Five steps, exactly as our customers buy today."
           />
           <div className="mt-9">
@@ -290,14 +306,16 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* I. Founder */}
+      {shown("home", "founder") && (
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           <div className="reveal">
             <SectionHead
-              eyebrow="Leadership"
-              title="Meet the Woman Behind Akunnama Farms"
+              eyebrow={copy("home", "founder", "eyebrow", "Leadership")}
+              title={copy("home", "founder", "title", "Meet the Woman Behind Akunnama Farms")}
             />
             <div className="lede mt-6 space-y-5 text-deep/75">
               <p>
@@ -330,14 +348,16 @@ export default function HomePage() {
           />
         </div>
       </Section>
+      )}
 
       {/* J. Farm life */}
+      {shown("home", "farmLife") && (
       <Section tone="forest" className="py-8 md:py-11">
         <div className="wrap">
           <SectionHead
             tone="light"
-            eyebrow="Our own footage"
-            title="Real Animals. Real People. Real Farm Life."
+            eyebrow={copy("home", "farmLife", "eyebrow", "Our own footage")}
+            title={copy("home", "farmLife", "title", "Real Animals. Real People. Real Farm Life.")}
             lede="Feeding, pens, handling and loading, filmed at the farm. Clips play as you reach them, and you can tap to ask about what you see."
           />
           <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -355,8 +375,10 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* K. Reservations */}
+      {shown("home", "reservations") && (
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <Img
@@ -367,8 +389,8 @@ export default function HomePage() {
           />
           <div className="order-1 lg:order-2">
             <SectionHead
-              eyebrow="Reservations"
-              title="Planning a Special Occasion? Don't Leave It Until the Last Minute."
+              eyebrow={copy("home", "reservations", "eyebrow", "Reservations")}
+              title={copy("home", "reservations", "title", "Planning a Special Occasion? Don't Leave It Until the Last Minute.")}
               lede="Weddings, funerals, traditional ceremonies, Christmas, Easter and business orders. If your date is fixed, reserve the animal now."
             />
             <p className="mt-5 leading-relaxed text-deep/72">
@@ -388,14 +410,16 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* L. Delivery */}
+      {shown("home", "delivery") && (
       <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
           <div>
             <SectionHead
-              eyebrow="Delivery"
-              title="Serving Customers Across Southeastern Nigeria and Port Harcourt"
+              eyebrow={copy("home", "delivery", "eyebrow", "Delivery")}
+              title={copy("home", "delivery", "title", "Serving Customers Across Southeastern Nigeria and Port Harcourt")}
               lede={deliveryNote}
             />
             <ul className="mt-7 flex flex-wrap gap-2.5">
@@ -426,6 +450,7 @@ export default function HomePage() {
           />
         </div>
       </Section>
+      )}
 
       {/*
         Customer testimonials.
@@ -434,12 +459,13 @@ export default function HomePage() {
       */}
 
       {/* M. Livestock request tool */}
+      {shown("home", "request") && (
       <Section tone="ivory" className="py-8 md:py-11" id="request">
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div>
             <SectionHead
-              eyebrow="Start here"
-              title="Tell Us What You're Looking For"
+              eyebrow={copy("home", "request", "eyebrow", "Start here")}
+              title={copy("home", "request", "title", "Tell Us What You're Looking For")}
               lede="One short form. We reply with pictures of what we have and what it costs."
             />
             <div className="mt-7 rounded-card bg-neutral-soft p-6">
@@ -458,14 +484,16 @@ export default function HomePage() {
           <LivestockRequest />
         </div>
       </Section>
+      )}
 
       {/* N. Gallery preview */}
+      {shown("home", "gallery") && (
       <Section tone="soft" className="py-8 md:py-11">
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHead
-              eyebrow="Gallery"
-              title="A Closer Look at Our Farm"
+              eyebrow={copy("home", "gallery", "eyebrow", "Gallery")}
+              title={copy("home", "gallery", "title", "A Closer Look at Our Farm")}
               lede="Our animals, our people and our land, photographed where they are."
             />
             <Button href="/gallery" variant="outline" className="shrink-0">
@@ -491,14 +519,16 @@ export default function HomePage() {
           </div>
         </div>
       </Section>
+      )}
 
       {/* O. FAQ */}
+      {shown("home", "faqs") && (
       <Section tone="ivory" className="py-8 md:py-11">
         <div className="wrap grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
             <SectionHead
-              eyebrow="Questions"
-              title="Before You Buy"
+              eyebrow={copy("home", "faqs", "eyebrow", "Questions")}
+              title={copy("home", "faqs", "title", "Before You Buy")}
               lede="The things buyers ask us most often, answered plainly."
             />
             <div className="mt-7 rounded-card bg-neutral-soft p-6">
@@ -520,6 +550,7 @@ export default function HomePage() {
           <Faq items={generalFaqs} />
         </div>
       </Section>
+      )}
 
       {/* P. Final conversion */}
       <Section tone="forest" className="py-8 md:py-11">

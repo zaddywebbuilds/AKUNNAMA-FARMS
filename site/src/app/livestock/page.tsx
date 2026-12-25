@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHead } from "@/components/Section";
@@ -20,8 +21,8 @@ export default function LivestockPage() {
   return (
     <>
       <PageHero
-        eyebrow="Livestock"
-        title="What We Sell"
+        eyebrow={copy("livestock", "intro", "eyebrow", "Livestock")}
+        title={copy("livestock", "intro", "title", "What We Sell")}
         lede="Three categories, one way of buying: tell us what you need, see the actual animal, agree the price with the farm."
         imageId={placements.livestock.hero}
         crumbs={[{ name: "Livestock", href: "/livestock" }]}

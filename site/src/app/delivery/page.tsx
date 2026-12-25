@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { copy } from "@/content/managed";
 import { socialCard } from "@/lib/social";
 import { PageHero } from "@/components/PageHero";
 import { Img } from "@/components/Img";
@@ -26,8 +27,8 @@ export default function DeliveryPage() {
     <>
       <FaqSchema faqs={deliveryFaqs} />
       <PageHero
-        eyebrow="Regional delivery"
-        title="From Our Farm to Your Destination"
+        eyebrow={copy("delivery", "intro", "eyebrow", "Regional delivery")}
+        title={copy("delivery", "intro", "title", "From Our Farm to Your Destination")}
         lede="You do not have to live near the farm to buy from us. Tell us where you are and we will confirm whether we can deliver and what it would cost."
         imageId={p.hero}
         crumbs={[{ name: "Delivery", href: "/delivery" }]}

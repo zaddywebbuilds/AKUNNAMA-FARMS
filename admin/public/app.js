@@ -165,6 +165,94 @@ $("signin-form").addEventListener("submit", async (event) => {
   }
 });
 
+/* ------------------------------------------------------------------ *
+ * getting back in
+ *
+ * There is no "we have sent you a link", because nothing here can send
+ * mail. The recovery code does the same job without pretending: she keeps
+ * it somewhere safe, and it sets a new password on its own.
+ * ------------------------------------------------------------------ */
+
+$("forgot-open").addEventListener("click", () => {
+  $("signin-form").hidden = true;
+  $("forgot-open").hidden = true;
+  $("recover-form").hidden = false;
+  $("r-email").value = $("email").value;
+  say("signin-note", "", "");
+  $("r-email").focus();
+});
+
+$("forgot-close").addEventListener("click", () => {
+  $("recover-form").hidden = true;
+  $("signin-form").hidden = false;
+  $("forgot-open").hidden = false;
+  say("recover-note", "", "");
+});
+
+$("recover-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const email = $("r-email").value.trim().toLowerCase();
+  const code = $("r-code").value.trim();
+  const password = $("r-next").value;
+  if (!email || !code) return say("recover-note", "bad", "Fill in your email and the code.");
+  if (password.length < 10) {
+    return say("recover-note", "bad", "The new password needs to be at least 10 characters.");
+  }
+  try {
+    const result = await busy(button, "Checking...", async () => {
+      const next = await derivePassword(email, password);
+      return api("/api/recover", { method: "POST", body: JSON.stringify({ email, code, next }) });
+    });
+    $("r-code").value = ""; $("r-next").value = "";
+    showCode("recover-note", result.recoveryCode,
+      "Password changed and you are signed in. Here is your new recovery code, shown once.");
+    const me = await api("/api/me");
+    state.user = me.user;
+    setTimeout(() => openDashboard(), 12000);
+  } catch (error) {
+    say("recover-note", "bad", error.message);
+  }
+});
+
+/** Shows a recovery code in a way that invites writing it down. */
+function showCode(target, code, message) {
+  const box = $(target);
+  box.innerHTML = "";
+  const note = el("div", { className: "note ok" });
+  note.append(el("p", { style: "margin:0 0 .5rem", textContent: message }));
+  note.append(el("code", {
+    textContent: code,
+    style: "display:block;font-size:1.15rem;font-weight:800;letter-spacing:.08em;" +
+           "background:#fff;border:1.5px solid var(--line);border-radius:10px;" +
+           "padding:.6rem .7rem;text-align:center;word-break:break-all",
+  }));
+  const copyButton = el("button", { className: "btn small", type: "button",
+    textContent: "Copy it", style: "margin-top:.6rem" });
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      copyButton.textContent = "Copied";
+    } catch {
+      copyButton.textContent = "Write it down by hand";
+    }
+  });
+  note.append(copyButton);
+  box.append(note);
+}
+
+$("new-code").addEventListener("click", async () => {
+  if (!confirm("Make a new recovery code? The old one stops working straight away.")) return;
+  try {
+    const result = await busy($("new-code"), "Making...", () =>
+      api("/api/recovery-code", { method: "POST" }));
+    showCode("code-note", result.recoveryCode,
+      "Your new recovery code. It is shown once, so write it down now.");
+  } catch (error) {
+    say("code-note", "bad", error.message);
+  }
+});
+
 $("sign-out").addEventListener("click", async () => {
   await api("/api/logout", { method: "POST" }).catch(() => {});
   location.reload();
@@ -850,6 +938,20 @@ function setPicked(image) {
   label.textContent = image.kind === "library" ? `From the website's photos (${image.id}).` : "One of your uploads.";
 }
 
+/**
+ * The save button says what pressing it will actually do.
+ *
+ * Saving puts an animal straight onto the website; the draft tick is the
+ * only thing that holds it back. A button marked only "Save" leaves that
+ * to be guessed, and the guess that costs you is the wrong one.
+ */
+function updateSaveLabel() {
+  const draft = $("l-hidden").checked;
+  $("l-save").textContent = draft ? "Save as a draft" : "Save and put it on the website";
+}
+
+$("l-hidden").addEventListener("change", updateSaveLabel);
+
 function editListing(listing) {
   state.editing = listing;
   say("listing-note", "", "");
@@ -863,6 +965,7 @@ function editListing(listing) {
   $("l-size").value = listing?.size || "";
   $("l-note").value = listing?.note || "";
   $("l-hidden").checked = !!listing?.hidden;
+  updateSaveLabel();
   $("l-delete").hidden = !listing;
   setPicked(listing?.image || null);
   $("listing-sheet").showModal();

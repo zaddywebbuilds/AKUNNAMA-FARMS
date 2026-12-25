@@ -24,13 +24,15 @@ import { dirname, resolve } from "node:path";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const target = resolve(here, "../src/content/listings.json");
+const contentTarget = resolve(here, "../src/content/site-content.json");
 const uploadDir = resolve(here, "../public/assets/uploads");
 
 const feedUrl = process.env.FEED_URL || "";
 if (!feedUrl) {
-  console.log("  No FEED_URL set, so the listings in the repository are used.");
+  console.log("  No FEED_URL set, so the wording in the repository is used.");
   process.exit(0);
 }
+const contentUrl = feedUrl.replace(/listings\.json$/, "content.json");
 
 const KNOWN_STATUSES = new Set([
   "Available",
@@ -95,6 +97,39 @@ async function localise(url) {
   }
 }
 
+/**
+ * The wording the farm has published.
+ *
+ * Written into the build as a snapshot. Every page keeps its own words in
+ * the source and uses this only where something has actually been
+ * published, so an unreachable editor costs nothing.
+ */
+async function pullContent() {
+  try {
+    const response = await fetch(contentUrl, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) throw new Error(`answered ${response.status}`);
+    const content = await response.json();
+    if (!content || typeof content.pages !== "object") {
+      throw new Error("came back in a shape we do not recognise");
+    }
+    const sections = Object.values(content.pages).reduce(
+      (n, page) => n + Object.keys(page).length,
+      0,
+    );
+    writeFileSync(contentTarget, JSON.stringify(content, null, 1) + "\n");
+    console.log(`  ${sections} published sections taken from the editor.`);
+    if (content.hidden?.length) {
+      console.log(`  ${content.hidden.length} section(s) are switched off.`);
+    }
+  } catch (error) {
+    console.log(`  Could not read the wording (${error.message}).`);
+    console.log("  The pages keep the words already in the repository.");
+  }
+}
+
 try {
   const response = await fetch(feedUrl, {
     headers: { accept: "application/json" },
@@ -137,3 +172,7 @@ try {
   console.log(`  Could not reach the editor (${error.message}).`);
   console.log("  Building with the listings already in the repository.");
 }
+
+// Always attempted, whatever happened to the listings. They are two
+// separate things and one failing is no reason to skip the other.
+await pullContent();

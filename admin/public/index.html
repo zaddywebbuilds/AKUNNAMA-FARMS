@@ -71,6 +71,41 @@
       </div>
       <button class="btn primary" type="submit" style="width:100%">Sign in</button>
     </form>
+    <button class="btn" type="button" id="forgot-open" style="width:100%;margin-top:.7rem">
+      Forgotten your password?
+    </button>
+
+    <form id="recover-form" novalidate hidden style="margin-top:1.25rem">
+      <div class="card">
+        <div class="card-head"><span class="grow">Use your recovery code</span></div>
+        <div class="card-body">
+          <p class="panel-sub" style="margin-bottom:.9rem">
+            The code you were given when the account was made. It is five
+            groups of four characters. Using it sets a new password and
+            gives you a fresh code.
+          </p>
+          <div id="recover-note"></div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input id="r-email" type="email" autocomplete="username" inputmode="email"
+                   autocapitalize="off" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="r-code">Recovery code</label>
+            <input id="r-code" type="text" autocapitalize="characters" spellcheck="false"
+                   placeholder="ABCD-EFGH-JKMN-PQRS-TUVW" required>
+          </div>
+          <div class="field">
+            <label for="r-next">New password <span class="hint">At least 10 characters.</span></label>
+            <input id="r-next" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="btn primary" type="submit" style="width:100%">Set a new password</button>
+          <button class="btn" type="button" id="forgot-close" style="width:100%;margin-top:.6rem">
+            Back to signing in
+          </button>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -222,11 +257,13 @@
       <div class="field">
         <label style="display:flex;gap:.6rem;align-items:center">
           <input id="l-hidden" type="checkbox" style="width:22px;height:22px;min-height:0">
-          <span>Keep as a draft <span class="hint">Saved here, not shown on the website.</span></span>
+          <span>Keep as a draft
+            <span class="hint">Leave this unticked and the animal goes on the
+              website as soon as you save. Tick it to keep it here only.</span></span>
         </label>
       </div>
       <div class="tools" style="display:flex;gap:.6rem">
-        <button class="btn primary" type="submit" id="l-save" style="flex:1">Save</button>
+        <button class="btn primary" type="submit" id="l-save" style="flex:1">Save and put it on the website</button>
         <button class="btn danger" type="button" id="l-delete" hidden>Delete</button>
       </div>
     </form>
@@ -281,7 +318,18 @@
         <input id="p-next" type="password" autocomplete="new-password" required></div>
       <button class="btn primary" type="submit" style="width:100%">Change password</button>
     </form>
-    <button class="btn" type="button" id="sign-out" style="width:100%;margin-top:.7rem">Sign out</button>
+    <hr style="border:0;border-top:1px solid var(--line-2);margin:1.2rem 0">
+    <p style="font-weight:800;color:var(--forest);margin-bottom:.3rem">Recovery code</p>
+    <p class="panel-sub" style="margin-bottom:.7rem">
+      If you forget your password, this code is the way back in. It is shown
+      once. Write it down and keep it somewhere safe, away from this device.
+      Making a new one cancels the old.
+    </p>
+    <div id="code-note"></div>
+    <button class="btn" type="button" id="new-code" style="width:100%">Make a new recovery code</button>
+
+    <hr style="border:0;border-top:1px solid var(--line-2);margin:1.2rem 0">
+    <button class="btn" type="button" id="sign-out" style="width:100%">Sign out</button>
   </div>
 </dialog>
 

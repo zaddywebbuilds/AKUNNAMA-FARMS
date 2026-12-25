@@ -41,6 +41,40 @@ const ATTEMPT_WINDOW_MINUTES = 15;
 
 export type Session = { email: string; name: string };
 
+/**
+ * Twenty characters of randomness, in five readable groups.
+ *
+ * The alphabet leaves out anything that is misread when it is written on
+ * paper and typed back in: no O against 0, no I or L against 1.
+ */
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+export function newRecoveryCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(20));
+  const chars = Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]);
+  return [0, 4, 8, 12, 16].map((i) => chars.slice(i, i + 4).join("")).join("-");
+}
+
+/** Letters and digits only, so a typed code is compared to a tidy one. */
+function tidyCode(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 40);
+}
+
+/**
+ * Hashes a recovery code. Fast on purpose: at ninety odd bits there is
+ * nothing to slow down, and the Worker has ten milliseconds to spend.
+ */
+export async function hashCode(code: string, saltB64: string): Promise<string> {
+  const salt = b64ToBytes(saltB64);
+  const text = new TextEncoder().encode(tidyCode(code));
+  const buffer = new Uint8Array(salt.length + text.length);
+  buffer.set(salt, 0);
+  buffer.set(text, salt.length);
+  const digest = await crypto.subtle.digest("SHA-256", buffer as BufferSource);
+  return bytesToB64(new Uint8Array(digest));
+}
+
 /** Salts the browser's derived key again and hashes it. Cheap on purpose. */
 export async function serverHash(dk: string, saltB64: string): Promise<string> {
   const salt = b64ToBytes(saltB64);
@@ -242,4 +276,100 @@ export async function handlePasswordChange(
   // rather than being bounced back to the sign-in page.
   const cookie = await startSession(env, user.email);
   return json({ ok: true }, { headers: { "set-cookie": cookie } });
+}
+
+
+/**
+ * Sets a new password from a recovery code.
+ *
+ * Open to anybody, so it is rate limited the same way signing in is, and
+ * it gives the same answer whether the address exists or the code is
+ * wrong. A code works once: using it issues a new one, which is returned
+ * here and shown to her once.
+ */
+export async function handleRecover(request: Request, env: Env): Promise<Response> {
+  const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+  const email = clean(body.email, 200).toLowerCase();
+  const code = clean(body.code, 60);
+  const next = readDerivedKey(body.next);
+  if (!email || !code || !next) {
+    return fail(400, "Fill in your email, your recovery code and a new password.");
+  }
+
+  const marker = `${email}:recover`;
+  const since = new Date(Date.now() - ATTEMPT_WINDOW_MINUTES * 60_000).toISOString();
+  const recent = await env.DB.prepare(
+    `SELECT COUNT(*) AS n FROM login_attempts WHERE email = ? AND at > ?`,
+  )
+    .bind(marker, since)
+    .first<{ n: number }>();
+  if ((recent?.n ?? 0) >= MAX_ATTEMPTS) {
+    return fail(429, `Too many tries. Wait ${ATTEMPT_WINDOW_MINUTES} minutes and try again.`);
+  }
+
+  const user = await env.DB.prepare(
+    `SELECT email, recovery_salt, recovery_hash FROM users WHERE email = ?`,
+  )
+    .bind(email)
+    .first<{ email: string; recovery_salt: string; recovery_hash: string }>();
+
+  const salt = user?.recovery_salt || newSalt();
+  const candidate = await hashCode(code, salt);
+  const ok = !!user && !!user.recovery_hash && timingSafeEqual(candidate, user.recovery_hash);
+
+  if (!ok) {
+    await env.DB.prepare(`INSERT INTO login_attempts (email, at) VALUES (?, ?)`)
+      .bind(marker, nowIso())
+      .run();
+    return fail(401, "That email and recovery code do not match.");
+  }
+
+  // The code is spent. A new one is issued in the same breath, so she is
+  // never left without a way back in.
+  const freshCode = newRecoveryCode();
+  const codeSalt = newSalt();
+  const passwordSalt = newSalt();
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE users SET salt = ?, hash = ?, iterations = ?,
+         recovery_salt = ?, recovery_hash = ?, recovery_set_at = ?
+       WHERE email = ?`,
+    ).bind(
+      passwordSalt,
+      await serverHash(next, passwordSalt),
+      CLIENT_ITERATIONS,
+      codeSalt,
+      await hashCode(freshCode, codeSalt),
+      nowIso(),
+      email,
+    ),
+    env.DB.prepare(`DELETE FROM sessions WHERE email = ?`).bind(email),
+    env.DB.prepare(`DELETE FROM login_attempts WHERE email IN (?, ?)`).bind(email, marker),
+    env.DB.prepare(
+      `INSERT INTO audit (at, email, action, target, detail) VALUES (?, ?, ?, ?, ?)`,
+    ).bind(nowIso(), email, "account.recover", email, "password reset with a recovery code"),
+  ]);
+
+  const cookie = await startSession(env, email);
+  return json({ ok: true, recoveryCode: freshCode }, { headers: { "set-cookie": cookie } });
+}
+
+/** Issues a new recovery code to somebody already signed in. */
+export async function handleNewRecoveryCode(
+  env: Env,
+  user: Session,
+): Promise<Response> {
+  const code = newRecoveryCode();
+  const salt = newSalt();
+  await env.DB.batch([
+    env.DB.prepare(
+      `UPDATE users SET recovery_salt = ?, recovery_hash = ?, recovery_set_at = ?
+       WHERE email = ?`,
+    ).bind(salt, await hashCode(code, salt), nowIso(), user.email),
+    env.DB.prepare(
+      `INSERT INTO audit (at, email, action, target, detail) VALUES (?, ?, ?, ?, ?)`,
+    ).bind(nowIso(), user.email, "account.code", user.email, "new recovery code issued"),
+  ]);
+  return json({ recoveryCode: code });
 }
